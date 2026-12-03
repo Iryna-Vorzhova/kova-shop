@@ -122,3 +122,48 @@ Plan „Pierwsze 30 dni” → `/konto/plan` · Opinie → `/#opinie` · Śledź
 ### E5. Próg mobile
 
 Tryb „Mobile” z kolekcji Value i style tekstu Mobile włączają się poniżej **768 px** (Figma ma tylko ramki 390 i 1440). OK?
+
+## F. Pytania z fazy 2 (baza danych)
+
+Projekt Supabase: **kova-shop** (`njcgpsgvhoyityxapgsw`, Frankfurt eu-central-1, plan Free). Dane z Figmy; brakujące oznaczone `TODO(Figma)` w `supabase/seed.sql`.
+
+### F1. Dane, których nie ma w Figmie (w seedzie roboczo)
+
+| Czego brakuje                                                         | Co jest w bazie teraz                                |
+| --------------------------------------------------------------------- | ---------------------------------------------------- |
+| Opisy produktów (jest tylko 16 kg — z „Admin — Edytuj produkt”)       | puste                                                |
+| Liczba opinii (jest tylko 16 kg: 847 i Performance: 312)              | 0                                                    |
+| Średnica uchwytu dla 8 / 12 / 24 kg (jest 16 kg: 35 mm, 20 kg: 38 mm) | brak                                                 |
+| Podtytuły i oceny Startera i Pełnego zestawu                          | puste                                                |
+| Stany magazynu (znane: 16 kg Czarny mat 42, 24 kg 3, Performance 18)  | 20 dla wag, 10 dla zestawów, 20 dla maty             |
+| Które wagi są w których wykończeniach                                 | każda waga i zestaw we wszystkich 3                  |
+| Kolory „Surowa stal”, „Kredowa biel” (E2.7)                           | brak                                                 |
+| Treść treningów 1–5 i 7–12 (jest tylko trening 6)                     | puste                                                |
+| Opisy alt zdjęć                                                       | roboczo: nazwa produktu, w galerii „— zdjęcie N z 5” |
+| Zdjęcia galerii dla 8 / 12 / 20 / 24 kg, maty, Startera i Pełnego     | tylko zdjęcie z kafla Sklepu                         |
+
+### F2. Sprzeczności w Figmie
+
+1. **Adres produktu**: Mapa nawigacji `/produkt/kova-kettlebell-16`, a „Admin — Edytuj produkt” pokazuje slug `kova-kettlebell-16-kg`. Zrobione wg Mapy nawigacji.
+2. **Mata**: w panelu admina „Brak · 0, Ukryty”, w Sklepie i PDP — w sprzedaży. W bazie: aktywna.
+3. **Wykończenie „Grafit”** w panelu admina (24 kg) — nie ma go w filtrach Sklepu (Czarny mat, Surowa stal, Kredowa biel). Pominięte.
+4. **Wymiana 16 → 12 kg**: ekran mówi „zwrócimy ci 70 zł różnicy”, a różnica cen to 90 zł (519 − 429).
+5. **PDP 16 kg**: „Zostały 3 sztuki”, a w adminie 16 kg Czarny mat ma 42 szt. (3 sztuki ma 24 kg).
+6. **FAQ**: przy produkcie część odpowiedzi jest dłuższa niż na stronie FAQ („Jaką wagę wybrać na start?”, „Czym różnią się wykończenia?”, „Kiedy dostanę paczkę?”), a strona FAQ mówi „Te same odpowiedzi widzisz przy produktach”. W bazie są obie wersje (tagi `strona-faq` i `kettlebell`). Ujednolicić?
+7. **Upsell na PDP zestawu**: kafel „Pełny zestaw” używa zdjęcia kafla Performance ze Sklepu. W bazie Pełny ma swoje zdjęcie ze Sklepu.
+
+### F3. Omnibus przy zestawach
+
+Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 zł”, czyli sumę cen osobno. Zestaw nigdy nie kosztował 1128 zł, więc to nie jest cena z 30 dni w rozumieniu Omnibusa. Propozycja: przy zestawie pokazywać „1128 zł osobno” (jak w sekcji „Cena i dla kogo”), a linię Omnibus tylko przy prawdziwej obniżce ceny zestawu. Baza liczy Omnibus z historii cen (`lowest_price_30d`).
+
+### F4. Statusy techniczne (poza Figmą)
+
+- Zamówienie: `oczekuje_na_platnosc` (przed płatnością) i `anulowane` — oprócz 4 statusów z Figmy.
+- Zwrot: `zgloszony`, `odebrany`, `zwrocony`, `odrzucony` — Figma nie ma ekranu zwrotu.
+- Wymiana: `zgloszona`, `nowa_wyslana`, `zakonczona`, `anulowana`.
+
+### F5. Bezpieczeństwo bazy
+
+- Zamówienia, zwroty, wymiany i newsletter zapisuje tylko serwer (service role) — po sprawdzeniu cen, stanów, terminów i limitu zapytań. Przeglądarka nie ma do tego uprawnień (sprawdzone testem).
+- Klient nie zmieni sobie roli (uprawnienia do kolumn + test). Rolę admina nadaje się w SQL: `update profiles set role = 'admin' where id = '…';` — po założeniu Twojego konta w fazie 7.
+- Testy RLS (`npm run test:rls`) działają na prawdziwej bazie, więc nie ma ich w CI (nie chcę dawać CI klucza service role do bazy produkcyjnej). Propozycja na fazę 9: osobny projekt Supabase do testów.
