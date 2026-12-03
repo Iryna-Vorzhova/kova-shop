@@ -58,7 +58,7 @@ function Srodek({
     <>
       <span
         className={cn(
-          "type-label rounded-control px-m flex h-(--size-control) items-center justify-center whitespace-nowrap",
+          "flex h-(--size-control) items-center justify-center rounded-control px-m type-label whitespace-nowrap",
           pelnaSzerokosc && "flex-1",
           disabled ? wylaczony.etykieta : etykieta[wariant],
         )}
@@ -68,7 +68,7 @@ function Srodek({
       <span
         aria-hidden
         className={cn(
-          "rounded-control relative flex size-(--size-control) shrink-0 items-center justify-center transition-colors duration-200",
+          "relative flex size-(--size-control) shrink-0 items-center justify-center rounded-control transition-colors duration-200",
           disabled ? wylaczony.kwadrat : kwadrat[wariant],
           disabled && (wariant === "ciemny" ? "text-text-inverse" : "text-text-primary"),
         )}

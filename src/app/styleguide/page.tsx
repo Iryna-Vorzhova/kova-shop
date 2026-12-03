@@ -20,17 +20,17 @@ const spis = [
 
 export default function Styleguide() {
   return (
-    <main className="gap-4xl px-m py-3xl md:px-3xl mx-auto flex w-full max-w-[1440px] flex-col">
-      <header className="gap-m flex flex-col">
+    <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-4xl px-m py-3xl md:px-3xl">
+      <header className="flex flex-col gap-m">
         <p className="type-label text-text-accent">Design system „Ślady”</p>
         <h1 className="type-h1">Styleguide</h1>
         <nav aria-label="Spis sekcji">
-          <ul className="gap-s flex flex-wrap">
+          <ul className="flex flex-wrap gap-s">
             {spis.map(([id, nazwa]) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="type-label rounded-pill border-border-default px-m hover:bg-surface-card inline-flex h-8 items-center border"
+                  className="inline-flex h-8 items-center rounded-pill border border-border-default px-m type-label hover:bg-surface-card"
                 >
                   {nazwa}
                 </a>

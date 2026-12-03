@@ -12,7 +12,7 @@ export function Sekcja({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-tytul`} className="gap-xl flex flex-col">
+    <section id={id} aria-labelledby={`${id}-tytul`} className="flex flex-col gap-xl">
       <h2 id={`${id}-tytul`} className="type-h2">
         {tytul}
       </h2>
@@ -50,16 +50,16 @@ export function Komponent({
     <article
       id={slug(nazwa)}
       data-figma={figma}
-      className="gap-m rounded-tile border-border-default bg-surface-card p-l flex flex-col border"
+      className="flex flex-col gap-m rounded-tile border border-border-default bg-surface-card p-l"
     >
-      <header className="gap-xs flex flex-col">
+      <header className="flex flex-col gap-xs">
         <h3 className="type-h4">{nazwa}</h3>
         <p className="type-label text-text-muted">Figma {figma}</p>
-        {opis && <p className="type-body-s text-text-secondary max-w-[72ch]">{opis}</p>}
+        {opis && <p className="max-w-[72ch] type-body-s text-text-secondary">{opis}</p>}
       </header>
       <div
         className={cn(
-          "gap-l rounded-control p-l flex flex-wrap items-start",
+          "flex flex-wrap items-start gap-l rounded-control p-l",
           ciemne ? "bg-surface-inverse text-text-inverse" : "bg-surface-page",
         )}
       >
@@ -72,7 +72,7 @@ export function Komponent({
 /** Podpis pod wariantem (nazwa stanu). */
 export function Wariant({ nazwa, children }: { nazwa: string; children: ReactNode }) {
   return (
-    <figure className="gap-s flex flex-col items-start">
+    <figure className="flex flex-col items-start gap-s">
       {children}
       <figcaption className="type-label text-text-muted">{nazwa}</figcaption>
     </figure>

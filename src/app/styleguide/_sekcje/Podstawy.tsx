@@ -18,17 +18,17 @@ export function Podstawy() {
   return (
     <Sekcja id="podstawy" tytul="Podstawy">
       <Komponent nazwa="Kolory — prymitywy" figma="996:1807">
-        <div className="gap-m flex flex-col">
+        <div className="flex flex-col gap-m">
           {Object.entries(skale).map(([skala, stopnie]) => (
-            <div key={skala} className="gap-xs flex flex-col">
+            <div key={skala} className="flex flex-col gap-xs">
               <p className="type-label">{nazwySkal[skala]}</p>
-              <div className="gap-xs flex flex-wrap">
+              <div className="flex flex-wrap gap-xs">
                 {Object.keys(stopnie)
                   .reverse()
                   .map((k) => (
-                    <div key={k} className="gap-xs flex w-20 flex-col">
+                    <div key={k} className="flex w-20 flex-col gap-xs">
                       <div
-                        className="rounded-control border-border-default h-12 border"
+                        className="h-12 rounded-control border border-border-default"
                         style={{ background: `var(--color-${skala}-${k})` }}
                       />
                       <span className="type-body-s">{k}</span>
@@ -41,11 +41,11 @@ export function Podstawy() {
       </Komponent>
 
       <Komponent nazwa="Kolory — role" figma="998:1814">
-        <div className="gap-s grid w-full grid-cols-[repeat(auto-fill,minmax(14rem,1fr))]">
+        <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-s">
           {Object.keys(tokeny.semantic).map((rola) => (
-            <div key={rola} className="gap-s flex items-center">
+            <div key={rola} className="flex items-center gap-s">
               <div
-                className="rounded-control border-border-default size-10 shrink-0 border"
+                className="size-10 shrink-0 rounded-control border border-border-default"
                 style={{ background: `var(--color-${rola})` }}
               />
               <span className="type-body-s">{rola}</span>
@@ -59,7 +59,7 @@ export function Podstawy() {
         figma="989:1787"
         opis="Style Desktop / Mobile przełączają się poniżej 768 px."
       >
-        <div className="gap-m flex flex-col">
+        <div className="flex flex-col gap-m">
           <p className="type-h1">H1 Space Grotesk</p>
           <p className="type-h2">H2 Space Grotesk</p>
           <p className="type-h3">H3 Space Grotesk</p>
@@ -72,19 +72,19 @@ export function Podstawy() {
       </Komponent>
 
       <Komponent nazwa="Odstępy i promienie" figma="978:1802">
-        <div className="gap-s flex flex-col">
+        <div className="flex flex-col gap-s">
           {Object.keys(tokeny.value.space).map((k) => (
-            <div key={k} className="gap-m flex items-center">
-              <span className="type-label w-28">space/{k}</span>
-              <div className="bg-action-primary h-4" style={{ width: `var(--spacing-${k})` }} />
+            <div key={k} className="flex items-center gap-m">
+              <span className="w-28 type-label">space/{k}</span>
+              <div className="h-4 bg-action-primary" style={{ width: `var(--spacing-${k})` }} />
             </div>
           ))}
         </div>
-        <div className="gap-m flex">
+        <div className="flex gap-m">
           {Object.keys(tokeny.value.radius).map((k) => (
             <Wariant key={k} nazwa={`radius/${k}`}>
               <div
-                className="border-border-strong bg-surface-card size-16 border"
+                className="size-16 border border-border-strong bg-surface-card"
                 style={{ borderRadius: `var(--radius-${k})` }}
               />
             </Wariant>
@@ -97,9 +97,9 @@ export function Podstawy() {
         figma="1018:3634"
         opis="Material Symbols Outlined · weight 400 · siatka 24. Własne: kettlebell, social."
       >
-        <div className="gap-m grid w-full grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">
+        <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-m">
           {(Object.keys(IKONY) as NazwaIkony[]).map((n) => (
-            <div key={n} className="gap-s flex items-center">
+            <div key={n} className="flex items-center gap-s">
               <Ikona nazwa={n} />
               <span className="type-body-s">{n}</span>
             </div>
@@ -113,7 +113,7 @@ export function Podstawy() {
         opis="Przycisk dzielony: etykieta + kwadrat ze strzałką, wysokość 40. Hover: strzałka skręca w górę, etykieta się wydłuża. Pressed: oba elementy w kolorze hover."
       >
         {(["primary", "secondary", "ciemny"] as const).map((w) => (
-          <div key={w} className="gap-l flex flex-wrap">
+          <div key={w} className="flex flex-wrap gap-l">
             <Wariant nazwa={`${w} · default (najedź, kliknij)`}>
               <ButtonSplit wariant={w}>Zobacz kettlebelle</ButtonSplit>
             </Wariant>
