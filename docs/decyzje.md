@@ -78,3 +78,47 @@ Zasada dla wszystkich: tylko istniejące komponenty z UI KIT i tokeny „Ślady�
 
 1. Utworzenie projektu Supabase (faza 2) i wklejenie kluczy do `.env.local` oraz do Vercel.
 2. Klucz Anthropic (faza 5): ustaw **limit wydatków** w konsoli Anthropic, zanim go wkleisz.
+
+## E. Pytania z fazy 1 (design system)
+
+### E1. Kontrast poniżej 4,5:1 (zgodny z Figmą, ale nie przejdzie Lighthouse/axe 100)
+
+Figma sama mówi, że `text/muted` jest „tylko dla dużego tekstu lub informacji nieistotnych (kontrast 3,7)”, a używa go na małym tekście. Test axe ma te miejsca na liście „do decyzji”:
+
+| Miejsce                                        | Para kolorów                | Kontrast | Propozycja                                           |
+| ---------------------------------------------- | --------------------------- | -------- | ---------------------------------------------------- |
+| Segment wagi — Niedostępny                     | muted na Betonie            | 3,66     | `text/secondary` (Asfalt) + przekreślenie            |
+| Stara cena (`<del>`)                           | muted na Kredzie            | 3,93     | `text/secondary`                                     |
+| Etap zamówienia — Przed, Trening — Zablokowany | muted na Betonie            | 3,66     | `text/secondary`                                     |
+| Komunikat błędu na tle błędu                   | error/text na error/surface | 3,94     | `color/Red/700` (#99291a) jako `feedback/error/text` |
+
+### E2. Sprzeczności opis ↔ wariant w UI KIT
+
+1. **Button — split**: `space/hairline` (1 px) opisany jako „przerwa w przycisku split”, a komponent ma 2 px; `radius/none` opisany jako „przycisk split”, a komponent ma promień 4. Zrobione jak w komponencie (2 px, promień 4).
+2. **Link tekstowy**: opis „podkreślony”, warianty bez podkreślenia. Zrobione z podkreśleniem (lepsze dla dostępności).
+3. **Segment wagi — Niedostępny**: opis „przekreślony”, wariant tylko wyszarzony. Zrobione z przekreśleniem.
+4. **Etap zamówienia**: opis „Zrobione = Żeliwo”, wariant ma Iskrę (wtedy Zrobione = Teraz). Zrobione jak w wariancie.
+5. **Kursor — przeciągnij**: opis 96 px, wariant 112 px. Zrobione 112.
+6. **Pasek zakupu (desktop)**: opis „pigułka”, wariant promień 8. Zrobione promień 8.
+7. **Próbka wykończenia**: opis „obrys na zewnątrz”, wariant w środku. Zrobione na zewnątrz. **Brakuje kolorów „Surowa stal” i „Kredowa biel”** (jest tylko Czarny mat #171717) — prośba o wartości.
+8. **Hotspot**: karta w wariancie (biały 24%, blur 8) ≠ opis i styl Szkło (czarny 24% + biały 16%, blur 16). Zrobione według stylu Szkło.
+9. **Nav mobile**: opis „panel na całą wysokość”, ramka 1044:4049 pokazuje kartę kończącą się nad dołem. Zrobione na całą wysokość.
+10. **Lista rozwijana — Disabled** ma tło surface/page, a Pole tekstowe — action/disabled. Zrobione jak w Figmie.
+11. **Komunikat Info** używa ikony „error” (wykrzyknik). Czy ma być ikona „info”?
+12. **Ikony z Figmy** `add, remove, lock, credit_card, error, play_arrow, visibility, mark_email_read` mają dodatkowy czarny obrys 1 px na wypełnieniu (artefakt?). W kodzie bez obrysu, jak Material Symbols weight 400.
+
+### E3. Teksty, których brakuje w Figmie (dodane roboczo, do akceptacji)
+
+- aria-label: „Menu”, „Zamknij menu”, nawigacja „Główna”, „Okruszki”, grupa wag „Waga”, × w quizie „Zamknij” (z nazwy warstwy).
+- Pole hasła: brak tekstu stanu „Ukryj hasło” (przycisk zostaje „Pokaż hasło” z `aria-pressed`), brak ikony `visibility_off`.
+- Pole wyboru: brak tekstu błędu. Newsletter: brak stanów focus/błąd i tekstu błędu.
+- „U ciebie w czwartek, 4 grudnia” — „ciebie” małą literą, przepisane dokładnie.
+- Kroki kasy nie mają wariantu mobile (przy ~340 px etykiety ledwo się mieszczą).
+
+### E4. Adresy w stopce spoza Mapy nawigacji (roboczo)
+
+Plan „Pierwsze 30 dni” → `/konto/plan` · Opinie → `/#opinie` · Śledź zamówienie → `/konto/zamowienia` · Pliki cookie → `/polityka-prywatnosci#cookie` · Instagram/TikTok/YouTube → brak adresów · Okruszki „Pomoc” → `/pomoc/dostawa`. E-mail w stopce „support@kovakettlebell.com” — do potwierdzenia z danymi firmy (A3).
+
+### E5. Próg mobile
+
+Tryb „Mobile” z kolekcji Value i style tekstu Mobile włączają się poniżej **768 px** (Figma ma tylko ramki 390 i 1440). OK?
