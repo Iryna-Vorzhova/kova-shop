@@ -122,10 +122,25 @@ describe("gość (anon)", () => {
       "newsletter",
       "training_plan",
       "training_progress",
+      "contact_messages",
+      "rate_limits",
     ] as const) {
       const { data } = await anon.from(t).select("*").limit(1);
       expect(data ?? [], t).toEqual([]);
     }
+  });
+
+  it("nie wyśle wiadomości kontaktowej ani nie nabije limitu z przeglądarki", async () => {
+    const wiadomosc = await anon
+      .from("contact_messages")
+      .insert({ name: "x", email: `x-${znacznik}@test.kova.invalid`, message: "x" });
+    expect(wiadomosc.error).not.toBeNull();
+    const limit = await anon.rpc("rate_limit_hit", {
+      p_key: `test:${znacznik}`,
+      p_limit: 1,
+      p_window_seconds: 60,
+    });
+    expect(limit.error).not.toBeNull();
   });
 
   it("nie może nic zapisać", async () => {
@@ -269,5 +284,42 @@ describe("admin", () => {
       .upload(sciezka, new Blob(["x"], { type: "image/webp" }), { contentType: "image/webp" });
     expect(plik.error).toBeNull();
     await admin.klient.storage.from("produkty").remove([sciezka]);
+  });
+});
+
+describe("serwer (service role)", () => {
+  it("limit zapytań przepuszcza do progu, potem blokuje", async () => {
+    const klucz = `test:${znacznik}`;
+    const wyniki: boolean[] = [];
+    for (let i = 0; i < 3; i++) {
+      const { data, error } = await serwis.rpc("rate_limit_hit", {
+        p_key: klucz,
+        p_limit: 2,
+        p_window_seconds: 3600,
+      });
+      expect(error).toBeNull();
+      wyniki.push(data as boolean);
+    }
+    expect(wyniki).toEqual([true, true, false]);
+    await serwis.from("rate_limits").delete().eq("key", klucz);
+  });
+
+  it("zapisuje wiadomość kontaktową, którą widzi tylko admin", async () => {
+    const { data, error } = await serwis
+      .from("contact_messages")
+      .insert({
+        name: "Test",
+        email: `k-${znacznik}@test.kova.invalid`,
+        message: "Test",
+        order_number: "KV-10482",
+      })
+      .select("id")
+      .single();
+    expect(error).toBeNull();
+    const klient = await anna.klient.from("contact_messages").select("id").eq("id", data!.id);
+    expect(klient.data).toEqual([]);
+    const adm = await admin.klient.from("contact_messages").select("id").eq("id", data!.id);
+    expect(adm.data).toHaveLength(1);
+    await serwis.from("contact_messages").delete().eq("id", data!.id);
   });
 });
