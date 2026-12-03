@@ -6,7 +6,12 @@ const t = JSON.parse(readFileSync(new URL("../src/styles/tokens.json", import.me
 const px = (n) => (n === 0 ? "0" : `${n}px`);
 const ref = (v) => (v.startsWith("#") ? v : `var(--color-${v.replace(".", "-")})`);
 
-const theme = ["  --color-*: initial;", "  --radius-*: initial;", "  --color-transparent: transparent;", "  --color-current: currentColor;"];
+const theme = [
+  "  --color-*: initial;",
+  "  --radius-*: initial;",
+  "  --color-transparent: transparent;",
+  "  --color-current: currentColor;",
+];
 const root = [];
 const mobile = [];
 
@@ -30,7 +35,11 @@ const utilities = [];
 for (const [k, s] of Object.entries(t.typography)) {
   const [ds, dl, dt] = s.desktop;
   const [ms, ml, mt] = s.mobile;
-  root.push(`  --type-${k}-size: ${px(ds)};`, `  --type-${k}-leading: ${px(dl)};`, `  --type-${k}-tracking: ${dt / 100}em;`);
+  root.push(
+    `  --type-${k}-size: ${px(ds)};`,
+    `  --type-${k}-leading: ${px(dl)};`,
+    `  --type-${k}-tracking: ${dt / 100}em;`,
+  );
   if (ds !== ms) mobile.push(`    --type-${k}-size: ${px(ms)};`);
   if (dl !== ml) mobile.push(`    --type-${k}-leading: ${px(ml)};`);
   if (dt !== mt) mobile.push(`    --type-${k}-tracking: ${mt / 100}em;`);
