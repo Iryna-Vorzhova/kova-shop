@@ -46,7 +46,7 @@ Opcje:
 
 ### A5. Konto GitHub i Vercel
 
-- `gh` ma dwa zalogowane konta: **Iryna-Vorzhova** (aktywne) i Ira-Vorzhova. Repo `kova-shop` zakładam na aktywnym, jako **prywatne**. Popraw mnie, jeśli ma być inaczej.
+- `gh` ma dwa zalogowane konta: **Iryna-Vorzhova** (aktywne) i Ira-Vorzhova. Repo `kova-shop` jest na koncie Iryna-Vorzhova, **publiczne** (decyzja 3.12.2026).
 - Vercel CLI jest zalogowane (konto iryna-vorzhova) — projekt łączę na tym koncie.
 
 ## B. Niejasności w Figmie
