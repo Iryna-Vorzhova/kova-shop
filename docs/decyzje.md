@@ -167,3 +167,10 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - Zamówienia, zwroty, wymiany i newsletter zapisuje tylko serwer (service role) — po sprawdzeniu cen, stanów, terminów i limitu zapytań. Przeglądarka nie ma do tego uprawnień (sprawdzone testem).
 - Klient nie zmieni sobie roli (uprawnienia do kolumn + test). Rolę admina nadaje się w SQL: `update profiles set role = 'admin' where id = '…';` — po założeniu Twojego konta w fazie 7.
 - Testy RLS (`npm run test:rls`) działają na prawdziwej bazie, więc nie ma ich w CI (nie chcę dawać CI klucza service role do bazy produkcyjnej). Propozycja na fazę 9: osobny projekt Supabase do testów.
+
+## G. Decyzje fazy 3 (3.12.2026)
+
+- **Baner cookie** — tekst roboczy (Figma ma tylko zasadę „Mały pasek na dole, „Odrzuć” na równi z „Akceptuj””): „Używamy plików cookie do analityki — tylko jeśli się zgodzisz. Szczegóły w polityce prywatności.” Przyciski „Odrzuć” i „Akceptuj”. Do podmiany, gdy tekst pojawi się w Figmie.
+- **Pomoc dla niezalogowanych** — ten sam układ co w „Moje konto”, ale w bocznym menu tylko grupa „Pomoc”, bez powitania i pozycji konta; okruszki „Strona główna / Pomoc / …”. Wersja z kontem — faza 7.
+- **Formularz kontaktowy** — wiadomości trafiają do tabeli `contact_messages` (zapis tylko serwer, odczyt admin). Mail z kopią — faza 6 (Resend).
+- **Limit zapytań** — liczniki w Postgresie (tabela + funkcja w Supabase), bez Upstash. Zmienne `UPSTASH_*` usunięte z `.env.example`.
