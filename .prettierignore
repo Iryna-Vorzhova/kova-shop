@@ -4,3 +4,5 @@ package-lock.json
 next-env.d.ts
 supabase/.temp
 .claude
+supabase/config.jsonc
+supabase/.temp
