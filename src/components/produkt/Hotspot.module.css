@@ -1,0 +1,20 @@
+/* Figma: Hotspot (920:2146) → „Puls”: co 2 s, scale 0.6 → 1.4, krycie 1 → 0 (80% czasu). */
+@keyframes puls {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+    animation-timing-function: ease-out;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Bez pulsu przy prefers-reduced-motion — wtedy pierścień stoi w miejscu. */
+@media (prefers-reduced-motion: no-preference) {
+  .puls {
+    animation: puls 2s infinite;
+  }
+}
