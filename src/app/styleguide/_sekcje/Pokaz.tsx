@@ -54,12 +54,15 @@ export function Komponent({
     >
       <header className="flex flex-col gap-xs">
         <h3 className="type-h4">{nazwa}</h3>
-        <p className="type-label text-text-muted">Figma {figma}</p>
+        <p className="type-label text-text-secondary">Figma {figma}</p>
         {opis && <p className="max-w-[72ch] type-body-s text-text-secondary">{opis}</p>}
       </header>
       <div
+        tabIndex={0}
+        role="region"
+        aria-label={`Przykłady: ${nazwa}`}
         className={cn(
-          "flex flex-wrap items-start gap-l rounded-control p-l",
+          "relative flex flex-wrap items-start gap-l overflow-x-auto rounded-control p-l [contain:paint]",
           ciemne ? "bg-surface-inverse text-text-inverse" : "bg-surface-page",
         )}
       >
@@ -74,7 +77,9 @@ export function Wariant({ nazwa, children }: { nazwa: string; children: ReactNod
   return (
     <figure className="flex flex-col items-start gap-s">
       {children}
-      <figcaption className="type-label text-text-muted">{nazwa}</figcaption>
+      <figcaption className="type-label text-text-secondary in-[.bg-surface-inverse]:text-text-inverse-muted">
+        {nazwa}
+      </figcaption>
     </figure>
   );
 }
