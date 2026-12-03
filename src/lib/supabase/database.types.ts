@@ -587,6 +587,60 @@ export type Database = {
           },
         ];
       };
+      reviews: {
+        Row: {
+          author_name: string;
+          avatar_path: string | null;
+          body: string;
+          city: string | null;
+          created_at: string;
+          id: string;
+          is_featured: boolean;
+          is_published: boolean;
+          product_id: string;
+          rating: number;
+          user_id: string | null;
+          verified_purchase: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_name: string;
+          avatar_path?: string | null;
+          body: string;
+          city?: string | null;
+          created_at?: string;
+          id?: string;
+          is_featured?: boolean;
+          is_published?: boolean;
+          product_id: string;
+          rating: number;
+          user_id?: string | null;
+          verified_purchase?: boolean;
+        };
+        Update: {
+          author_name?: string;
+          avatar_path?: string | null;
+          body?: string;
+          city?: string | null;
+          created_at?: string;
+          id?: string;
+          is_featured?: boolean;
+          is_published?: boolean;
+          product_id?: string;
+          rating?: number;
+          user_id?: string | null;
+          verified_purchase?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reviews_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       set_items: {
         Row: {
           product_id: string;
