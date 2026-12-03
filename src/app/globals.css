@@ -17,10 +17,12 @@
     outline-offset: 2px;
   }
 
+  /* Przy ograniczonym ruchu animacje stają, chyba że element ma data-ruch-ograniczony
+     (to już jest jego „spokojna” wersja, np. pulsowanie zamiast obrotu w Wskaźniku ładowania). */
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *:not([data-ruch-ograniczony]),
+    *:not([data-ruch-ograniczony])::before,
+    *:not([data-ruch-ograniczony])::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
