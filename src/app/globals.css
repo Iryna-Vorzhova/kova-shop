@@ -1,3 +1,36 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-/* Tokeny z Figmy (Primitive / Semantic / Value) dochodzą w fazie 1. */
+@layer base {
+  html {
+    background-color: var(--color-surface-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fokus z klawiatury: obrys Iskra 2 px, odstęp 2 px (Figma: Ślady/border/focus). */
+  :focus-visible {
+    outline: var(--border-width-focus) solid var(--color-action-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility glass {
+  background: var(--glass);
+  border: var(--border-width-default) solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+}
