@@ -16,14 +16,17 @@ export async function adresKlienta(): Promise<string> {
  */
 export async function wLimicie(nazwa: string, limit: number, oknoSekund: number): Promise<boolean> {
   const klucz = `${nazwa}:${await adresKlienta()}`;
-  const { data, error } = await klientAdmina().rpc("rate_limit_hit", {
-    p_key: klucz,
-    p_limit: limit,
-    p_window_seconds: oknoSekund,
-  });
-  if (error) {
-    console.error("rate_limit_hit", error.message);
+  try {
+    const { data, error } = await klientAdmina().rpc("rate_limit_hit", {
+      p_key: klucz,
+      p_limit: limit,
+      p_window_seconds: oknoSekund,
+    });
+    if (error) throw new Error(error.message);
+    return data;
+  } catch (e) {
+    // Także brak klucza service role (np. CI, gdzie celowo go nie ma — decyzja F5).
+    console.error("rate_limit_hit", e instanceof Error ? e.message : e);
     return true;
   }
-  return data;
 }

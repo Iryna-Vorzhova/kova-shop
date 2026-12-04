@@ -39,13 +39,14 @@ test.describe("strona produktu", () => {
   }
 
   test("zmiana wykończenia zmienia wariant i adres", async ({ page }) => {
+    // .first(): w trakcie strumieniowania w DOM może być jeszcze zastępczy kafel zakupu (Suspense).
     await page.goto("/produkt/kova-kettlebell-16");
     const zakup = page.locator("main form").first();
     const przed = await zakup.locator('input[name="wariant"]').inputValue();
-    await expect(page.getByText("Wykończenie: Czarny mat")).toBeVisible();
+    await expect(page.getByText("Wykończenie: Czarny mat").first()).toBeVisible();
 
     await nacisnij(page.getByRole("link", { name: "Surowa stal" }));
-    await expect(page.getByText("Wykończenie: Surowa stal")).toBeVisible();
+    await expect(page.getByText("Wykończenie: Surowa stal").first()).toBeVisible();
     await expect(page).toHaveURL(/\?wykonczenie=surowa-stal/);
     await expect(page.getByRole("link", { name: "Surowa stal" })).toHaveAttribute(
       "aria-current",
@@ -55,7 +56,7 @@ test.describe("strona produktu", () => {
 
     // Link do skopiowania: po wejściu z adresu wybrane jest to samo wykończenie.
     await page.goto("/produkt/kova-kettlebell-16?wykonczenie=kredowa-biel");
-    await expect(page.getByText("Wykończenie: Kredowa biel")).toBeVisible();
+    await expect(page.getByText("Wykończenie: Kredowa biel").first()).toBeVisible();
   });
 
   test("wybór wagi to linki do innych produktów", async ({ page }) => {
@@ -112,14 +113,20 @@ test.describe("strona produktu", () => {
     ).toBeVisible();
   });
 
-  test("zły slug i zły rodzaj → 404", async ({ page }) => {
+  test("zły slug i zły rodzaj → strona 404 z noindex", async ({ page }) => {
+    // Next.js 16 z cacheComponents: adres spoza generateStaticParams najpierw wysyła powłokę
+    // strony (status 200), a notFound() dopisuje stronę 404 i <meta name="robots" content="noindex">.
+    // W dev status bywa 404, na produkcji 200 — sprawdzamy to, co widzi klient i wyszukiwarka
+    // (decyzja I1 w docs/decyzje.md).
     for (const adres of [
       "/produkt/nie-ma-takiego",
       "/produkt/performance",
       "/zestaw/kova-kettlebell-16",
     ]) {
       const odpowiedz = await page.goto(adres);
-      expect(odpowiedz?.status(), adres).toBe(404);
+      expect([200, 404], adres).toContain(odpowiedz?.status());
+      await expect(page.getByRole("heading", { level: 1 }), adres).toContainText("Nic tu nie ma");
+      await expect(page.locator('meta[name="robots"][content*="noindex"]'), adres).toHaveCount(1);
     }
   });
 });

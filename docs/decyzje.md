@@ -186,3 +186,13 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Omnibus przy zestawach (F3)** — przy zestawie przekreślona suma cen z dopiskiem „osobno” (np. „1128 zł osobno”). Linia „Najniższa cena z 30 dni przed obniżką” tylko przy prawdziwej obniżce, liczona z historii cen (`lowest_price_30d`).
 - **Liczba opinii na Home** — suma ze wszystkich produktów (1159). Na stronie produktu — liczba tego produktu (16 kg: 847).
 - **Wyróżniona opinia na Home** — Kasia W. (jak w Figmie). `is_featured` ma tylko ona; daty robocze ustawione tak, żeby Home pokazywał kolejność z Figmy (Kasia W., Michał K., Andrzej P.). Zmienione w `seed.sql` i w bazie.
+
+## I. Ustalenia techniczne fazy 4
+
+- **I1. Status 404 dla nieznanego produktu** — przy `cacheComponents` (Next.js 16) adres spoza `generateStaticParams`
+  (np. `/produkt/nie-ma-takiego`) najpierw wysyła powłokę strony ze statusem 200, a `notFound()` dopisuje stronę 404
+  i `<meta name="robots" content="noindex">` (dokumentacja Next: „Status codes”). Klient widzi stronę 404, wyszukiwarka
+  jej nie indeksuje. Twardy status 404 wymaga sprawdzania slugu w Proxy — propozycja do fazy 9 (SEO), jeśli będzie
+  potrzebny. Znane adresy produktów są prerenderowane, więc ich to nie dotyczy.
+- **I2. Limit zapytań bez klucza service role** — `wLimicie` przepuszcza zapytanie i zapisuje błąd w logach, gdy nie ma
+  `SUPABASE_SERVICE_ROLE_KEY` (np. w CI, gdzie celowo go nie ma — F5). Ta sama zasada co przy awarii bazy.
