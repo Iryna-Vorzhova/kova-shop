@@ -51,3 +51,22 @@ test.describe("baner cookie", () => {
     await expect(page.getByRole("region", { name: "Pliki cookie" })).toBeHidden();
   });
 });
+
+test.describe("nawigacja", () => {
+  test("treść strony da się kliknąć myszą, panel Sklep zamyka klik w tło", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "panel Sklep jest tylko na desktopie");
+    await page.goto("/o-marce");
+    // Regresja z fazy 3: ukryta nakładka panelu Sklep łapała kliknięcia na całej stronie.
+    await page.getByRole("main").getByRole("link").first().click({ trial: true });
+
+    const sklep = page.getByRole("navigation", { name: "Główna" }).getByRole("button", {
+      name: "Sklep",
+    });
+    await sklep.click();
+    await expect(sklep).toHaveAttribute("aria-expanded", "true");
+    await page.mouse.click(10, 700);
+    await expect(sklep).toHaveAttribute("aria-expanded", "false");
+  });
+});
