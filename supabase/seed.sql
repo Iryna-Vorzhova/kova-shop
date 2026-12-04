@@ -199,24 +199,25 @@ set title = 'Swing i przysiad.',
 where workout_number = 6 and title is null;
 
 -- ─── Opinie (Figma: Home, PDP 16 kg, PDP zestawu Performance) ──────────────────
--- Awatary: bucket „awatary” (scripts/zdjecia.mjs). Daty robocze — Figma ich nie pokazuje.
+-- Awatary: bucket „awatary” (scripts/zdjecia.mjs). Daty robocze — Figma ich nie pokazuje; ustawione tak,
+-- żeby Home pokazywał kolejność z Figmy: Kasia W. (wyróżniona), Michał K., Andrzej P.
 
 insert into public.reviews
   (product_id, author_name, city, avatar_path, rating, body, verified_purchase, is_featured, is_published, created_at)
 select p.id, o.autor, o.miasto, o.awatar, 5, o.tresc, true, o.wyrozniona, true, now() - o.dni * interval '1 day'
 from (values
   ('kova-kettlebell-16', 'Michał K.', 'Wrocław', '914da543',
-   'Jedno narzędzie i naprawdę nic więcej nie potrzebuję. Karnet wypowiedziany. Uchwyt dobrze leży w dłoni nawet z magnezją.', true, 3),
+   'Jedno narzędzie i naprawdę nic więcej nie potrzebuję. Karnet wypowiedziany. Uchwyt dobrze leży w dłoni nawet z magnezją.', false, 3),
   ('starter', 'Kasia W.', 'Łódź', '80d99dda',
-   'Pracuję na zmiany i na siłownię nigdy nie zdążałam. Teraz trenuję w przedpokoju o szóstej rano. Po trzech miesiącach wzięłam drugi kettle.', false, 5),
+   'Pracuję na zmiany i na siłownię nigdy nie zdążałam. Teraz trenuję w przedpokoju o szóstej rano. Po trzech miesiącach wzięłam drugi kettle.', true, 2),
   ('kova-kettlebell-12', 'Andrzej P.', 'Gdańsk', 'd54573ab',
    'Mam 54 lata, jestem po operacji kolana. Fizjoterapeuta polecił kettlebell — czuję się silniejszy niż przed kontuzją.', false, 8),
   ('performance', 'Tomek L.', 'Gdynia', '914da543',
-   'Trenujemy z żoną w garażu. Ona na 16, ja na 20 — zero kłótni o sprzęt.', true, 4),
+   'Trenujemy z żoną w garażu. Ona na 16, ja na 20 — zero kłótni o sprzęt.', false, 10),
   ('performance', 'Magda R.', 'Kraków', '80d99dda',
-   'Po trzech miesiącach 16 kg zrobiło się za lekkie. Dobrze, że od razu wzięłam zestaw. Teraz 20 kg to moje swingi, a 16 kg — wyciskania.', false, 6),
+   'Po trzech miesiącach 16 kg zrobiło się za lekkie. Dobrze, że od razu wzięłam zestaw. Teraz 20 kg to moje swingi, a 16 kg — wyciskania.', false, 11),
   ('performance', 'Bartek S.', 'Lublin', 'd54573ab',
-   'Dwie ciężkie paczki przyszły następnego dnia, porządnie zapakowane.', false, 9)
+   'Dwie ciężkie paczki przyszły następnego dnia, porządnie zapakowane.', false, 12)
 ) as o (slug, autor, miasto, awatar, tresc, wyrozniona, dni)
 join public.products p on p.slug = o.slug
 where not exists (select 1 from public.reviews);
