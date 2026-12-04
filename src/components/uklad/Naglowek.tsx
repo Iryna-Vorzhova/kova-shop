@@ -26,7 +26,7 @@ export function Naglowek() {
   };
   return (
     <>
-      <div className="pointer-events-none absolute inset-x-0 top-6 z-40 hidden justify-center md:flex [&>*]:pointer-events-auto">
+      <div className="pointer-events-none absolute inset-x-0 top-6 z-40 hidden justify-center md:flex [&>nav]:pointer-events-auto">
         <NavBarB dane={dane} kartaQuizu={kartaQuizu} wymiana={wymiana} />
       </div>
       <div className="absolute inset-x-s top-4 z-40 md:hidden">
