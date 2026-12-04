@@ -1,0 +1,29 @@
+import "server-only";
+
+import { headers } from "next/headers";
+import { klientAdmina } from "@/lib/supabase/admin";
+
+/** Adres IP z nagłówków (Vercel ustawia x-forwarded-for). */
+export async function adresKlienta(): Promise<string> {
+  const h = await headers();
+  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "nieznany";
+}
+
+/**
+ * Limit zapytań (stałe okno, liczniki w Postgresie — rate_limit_hit).
+ * Zwraca true, gdy zapytanie się mieści. Przy błędzie bazy przepuszcza (nie blokujemy klientów
+ * przez awarię licznika), ale zapisuje błąd w logach.
+ */
+export async function wLimicie(nazwa: string, limit: number, oknoSekund: number): Promise<boolean> {
+  const klucz = `${nazwa}:${await adresKlienta()}`;
+  const { data, error } = await klientAdmina().rpc("rate_limit_hit", {
+    p_key: klucz,
+    p_limit: limit,
+    p_window_seconds: oknoSekund,
+  });
+  if (error) {
+    console.error("rate_limit_hit", error.message);
+    return true;
+  }
+  return data;
+}

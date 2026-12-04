@@ -8,6 +8,13 @@ on:
 permissions:
   contents: read
 
+# Publiczne dane Supabase (adres + klucz anon, chronione przez RLS) — zmienne repozytorium, nie sekrety.
+# Klucza service role w CI nie ma: akcje serwera, które go wymagają, nie są testowane w E2E.
+env:
+  NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+  NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

@@ -117,4 +117,21 @@ for (const [slug, z] of Object.entries(ZDJECIA)) {
   if (dodaj.error) throw new Error(dodaj.error.message);
 }
 
+// Awatary autorów opinii (Figma: sekcja Opinie) → bucket „awatary”, kwadrat 192 px (2× 48 px).
+for (const hash of ["914da543", "80d99dda", "d54573ab"]) {
+  const baza = sharp(plik(hash)).rotate().resize(192, 192, { fit: "cover", position: "attention" });
+  for (const [ext, bufor, typ] of [
+    ["avif", await baza.clone().avif({ quality: 55 }).toBuffer(), "image/avif"],
+    ["webp", await baza.clone().webp({ quality: 78 }).toBuffer(), "image/webp"],
+  ]) {
+    const { error } = await supabase.storage.from("awatary").upload(`${hash}.${ext}`, bufor, {
+      contentType: typ,
+      upsert: true,
+      cacheControl: "31536000",
+    });
+    if (error) throw new Error(`awatar ${hash}: ${error.message}`);
+  }
+  console.log(`awatary/${hash}`);
+}
+
 console.log("Gotowe.");

@@ -8,6 +8,40 @@ export type Database = {
   };
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          created_at: string;
+          email: string;
+          handled_at: string | null;
+          id: string;
+          message: string;
+          name: string;
+          order_number: string | null;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          email: string;
+          handled_at?: string | null;
+          id?: string;
+          message: string;
+          name: string;
+          order_number?: string | null;
+          user_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          email?: string;
+          handled_at?: string | null;
+          id?: string;
+          message?: string;
+          name?: string;
+          order_number?: string | null;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
       exchanges: {
         Row: {
           created_at: string;
@@ -492,6 +526,25 @@ export type Database = {
         };
         Relationships: [];
       };
+      rate_limits: {
+        Row: {
+          hits: number;
+          key: string;
+          window_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          hits?: number;
+          key: string;
+          window_start: string;
+        };
+        Update: {
+          hits?: number;
+          key?: string;
+          window_start?: string;
+        };
+        Relationships: [];
+      };
       returns: {
         Row: {
           created_at: string;
@@ -530,6 +583,60 @@ export type Database = {
             columns: ["order_id"];
             isOneToOne: false;
             referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      reviews: {
+        Row: {
+          author_name: string;
+          avatar_path: string | null;
+          body: string;
+          city: string | null;
+          created_at: string;
+          id: string;
+          is_featured: boolean;
+          is_published: boolean;
+          product_id: string;
+          rating: number;
+          user_id: string | null;
+          verified_purchase: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_name: string;
+          avatar_path?: string | null;
+          body: string;
+          city?: string | null;
+          created_at?: string;
+          id?: string;
+          is_featured?: boolean;
+          is_published?: boolean;
+          product_id: string;
+          rating: number;
+          user_id?: string | null;
+          verified_purchase?: boolean;
+        };
+        Update: {
+          author_name?: string;
+          avatar_path?: string | null;
+          body?: string;
+          city?: string | null;
+          created_at?: string;
+          id?: string;
+          is_featured?: boolean;
+          is_published?: boolean;
+          product_id?: string;
+          rating?: number;
+          user_id?: string | null;
+          verified_purchase?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reviews_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
             referencedColumns: ["id"];
           },
         ];
@@ -694,6 +801,10 @@ export type Database = {
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       lowest_price_30d: { Args: { p_variant_id: string }; Returns: number };
+      rate_limit_hit: {
+        Args: { p_key: string; p_limit: number; p_window_seconds: number };
+        Returns: boolean;
+      };
     };
     Enums: {
       rodzaj_produktu: "kettlebell" | "zestaw" | "akcesorium";
