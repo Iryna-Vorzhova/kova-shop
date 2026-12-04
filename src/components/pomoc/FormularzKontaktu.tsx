@@ -34,7 +34,7 @@ function PoleZamowienia({ blad, defaultValue }: { blad?: string; defaultValue?: 
           "flex h-12 items-center gap-xs px-m",
         )}
       >
-        <span aria-hidden className="type-body text-text-muted">
+        <span aria-hidden className="type-body text-text-secondary">
           #KV-
         </span>
         <input

@@ -49,7 +49,7 @@ export async function Strona404() {
       {/* Bento — 404 */}
       <div className="flex flex-col gap-s md:flex-row">
         <div className="flex flex-1 flex-col justify-end gap-xl rounded-tile bg-surface-card px-l pt-4xl pb-xl md:px-3xl md:pt-24 md:pb-3xl">
-          <p className="type-label text-action-primary">Błąd 404</p>
+          <p className="type-label text-text-accent">Błąd 404</p>
           <h1 className="type-h1 text-text-primary">
             Nic tu nie ma. <span className="text-text-muted">Nawet kettlebella.</span>
           </h1>
