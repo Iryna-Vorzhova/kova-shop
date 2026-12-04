@@ -24,6 +24,10 @@ export type KafelProduktuDane = {
   cenaPrzed: number | null;
   /** Liczba wykończeń w sprzedaży. */
   wykonczenia: number;
+  /** Id wykończeń w sprzedaży (filtr Sklepu). */
+  idWykonczen: string[];
+  /** Kolejność z panelu (sort_order) — sortowanie „Najpopularniejsze”. */
+  kolejnosc: number;
   /** Wagi w kg (kettlebell: jedna, zestaw: składowe). */
   wagi: number[];
   /** Skład zestawu, np. „16 + 20 kg + mata”. */
@@ -60,7 +64,7 @@ export async function pobierzKafle(): Promise<KafelProduktuDane[]> {
   const { data, error } = await klientPubliczny()
     .from("products")
     .select(
-      `slug, kind, name, short_name, tagline, badge, rating, review_count,
+      `slug, kind, name, short_name, tagline, badge, rating, review_count, sort_order,
        variants (price_grosze, compare_at_grosze, finish_id, is_active),
        product_images (storage_path, alt, width, height, is_tile),
        set_items!set_items_set_id_fkey (sort_order, component:products!set_items_product_id_fkey (kind, short_name))`,
@@ -81,6 +85,9 @@ export async function pobierzKafle(): Promise<KafelProduktuDane[]> {
     const zMata = skladowe.some((s) => s.component?.kind === "akcesorium");
     const kafel = p.product_images.find((z) => z.is_tile) ?? null;
     const w = waga(p.short_name);
+    const idWykonczen = [
+      ...new Set(warianty.map((v) => v.finish_id).filter((id): id is string => Boolean(id))),
+    ];
     return {
       slug: p.slug,
       rodzaj: p.kind,
@@ -93,7 +100,9 @@ export async function pobierzKafle(): Promise<KafelProduktuDane[]> {
       liczbaOpinii: p.review_count,
       cena: najtanszy?.price_grosze ?? 0,
       cenaPrzed: najtanszy?.compare_at_grosze ?? null,
-      wykonczenia: new Set(warianty.map((v) => v.finish_id).filter(Boolean)).size,
+      wykonczenia: idWykonczen.length,
+      idWykonczen,
+      kolejnosc: p.sort_order,
       wagi: p.kind === "zestaw" ? wagiZestawu : w ? [w] : [],
       sklad: p.kind === "zestaw" ? `${wagiZestawu.join(" + ")} kg${zMata ? " + mata" : ""}` : null,
       kafel: kafel
@@ -163,4 +172,26 @@ export async function pobierzOpinie(opcje: { produkt?: string; limit?: number } 
 /** Adres awatara autora opinii (bucket „awatary”). */
 export function adresAwatara(sciezka: string) {
   return adresZdjecia(sciezka, "webp").replace("/public/produkty/", "/public/awatary/");
+}
+
+/** Wykończenia (filtr Sklepu). `wSprzedazy`: czy jakiś aktywny produkt ma to wykończenie. */
+export async function pobierzWykonczenia(): Promise<
+  { id: string; nazwa: string; hex: string | null; wSprzedazy: boolean }[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("katalog");
+
+  const [{ data, error }, kafle] = await Promise.all([
+    klientPubliczny().from("finishes").select("id, name, hex").order("sort_order"),
+    pobierzKafle(),
+  ]);
+  if (error) throw new Error(`Wykończenia: ${error.message}`);
+  const wSprzedazy = new Set(kafle.flatMap((k) => k.idWykonczen));
+  return data.map((w) => ({
+    id: w.id,
+    nazwa: w.name,
+    hex: w.hex,
+    wSprzedazy: wSprzedazy.has(w.id),
+  }));
 }
