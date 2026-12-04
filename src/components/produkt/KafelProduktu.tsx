@@ -73,7 +73,9 @@ export function KafelProduktu({
     <Link
       href={href}
       className={cn(
-        "group relative isolate flex h-160 flex-col justify-between overflow-hidden rounded-tile bg-surface-inverse p-xl",
+        "group relative isolate flex flex-col justify-between overflow-hidden rounded-tile bg-surface-inverse p-xl",
+        // Domyślna wysokość 640 tylko, gdy className nie podaje własnej (cn nie scala konfliktów).
+        !/(^|\s)h-/.test(className ?? "") && "h-160",
         className,
       )}
     >
