@@ -91,7 +91,7 @@ export function NavBarB({
           aria-hidden
           className={cn(
             "fixed inset-0 z-40 bg-surface-inverse/40 transition-opacity duration-300",
-            otwarty ? "opacity-100" : "pointer-events-none opacity-0",
+            otwarty ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           )}
         />
       )}

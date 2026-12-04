@@ -1,0 +1,125 @@
+import { expect, test, type Locator } from "@playwright/test";
+import { naruszeniaDostepnosci, zrzut } from "./pomocnicy";
+
+// Faza 4: strona produktu (/produkt/[slug]) i strona zestawu (/zestaw/[slug]).
+const STRONY = [
+  { adres: "/produkt/kova-kettlebell-16", nazwa: "pdp-16" },
+  { adres: "/produkt/kova-kettlebell-8", nazwa: "pdp-8" }, // 1 zdjęcie
+  { adres: "/produkt/mata-kova", nazwa: "pdp-mata" },
+  { adres: "/zestaw/performance", nazwa: "zestaw-performance" },
+  { adres: "/zestaw/starter", nazwa: "zestaw-starter" },
+];
+
+// Interakcje z klawiatury (fokus + Enter): sprawdzają też dostępność, a na desktopie omijają
+// przezroczystą nakładkę nawigacji, która przechwytuje kliknięcia myszą (Naglowek.tsx — zgłoszone w raporcie).
+async function nacisnij(l: Locator) {
+  await l.focus();
+  await l.press("Enter");
+}
+
+test.describe("strona produktu", () => {
+  test.beforeEach(async ({ context, baseURL }) => {
+    // Zgoda już wybrana — baner nie zasłania zrzutów (baner ma własny test).
+    await context.addCookies([{ name: "kova_zgoda", value: "odrzucona", url: baseURL! }]);
+  });
+
+  for (const s of STRONY) {
+    test(`${s.adres}: status, h1, dostępność`, async ({ page }) => {
+      const odpowiedz = await page.goto(s.adres);
+      expect(odpowiedz?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+      expect(await naruszeniaDostepnosci(page)).toEqual([]);
+    });
+
+    test(`${s.adres}: zrzut`, async ({ page }, testInfo) => {
+      await page.goto(s.adres);
+      await zrzut(page, s.nazwa, testInfo.project.name);
+    });
+  }
+
+  test("zmiana wykończenia zmienia wariant i adres", async ({ page }) => {
+    await page.goto("/produkt/kova-kettlebell-16");
+    const zakup = page.locator("main form").first();
+    const przed = await zakup.locator('input[name="wariant"]').inputValue();
+    await expect(page.getByText("Wykończenie: Czarny mat")).toBeVisible();
+
+    await nacisnij(page.getByRole("link", { name: "Surowa stal" }));
+    await expect(page.getByText("Wykończenie: Surowa stal")).toBeVisible();
+    await expect(page).toHaveURL(/\?wykonczenie=surowa-stal/);
+    await expect(page.getByRole("link", { name: "Surowa stal" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(await zakup.locator('input[name="wariant"]').inputValue()).not.toBe(przed);
+
+    // Link do skopiowania: po wejściu z adresu wybrane jest to samo wykończenie.
+    await page.goto("/produkt/kova-kettlebell-16?wykonczenie=kredowa-biel");
+    await expect(page.getByText("Wykończenie: Kredowa biel")).toBeVisible();
+  });
+
+  test("wybór wagi to linki do innych produktów", async ({ page }) => {
+    await page.goto("/produkt/kova-kettlebell-16");
+    const wagi = page.getByRole("list", { name: "Waga", exact: true });
+    await expect(wagi.getByRole("link", { name: "16 kg" })).toHaveAttribute("aria-current", "page");
+    await expect(wagi.getByRole("link", { name: "8 kg" })).toHaveAttribute(
+      "href",
+      "/produkt/kova-kettlebell-8",
+    );
+  });
+
+  test("„Dodaj do koszyka” podbija licznik w nawigacji", async ({ page }, testInfo) => {
+    await page.goto("/produkt/kova-kettlebell-12");
+    const koszyk = page
+      .getByRole("link", { name: /Koszyk/ })
+      .filter({ visible: true })
+      .first();
+    const przed = Number((await koszyk.textContent())?.match(/\d+/)?.[0] ?? 0);
+    await nacisnij(
+      page
+        .locator("main form")
+        .first()
+        .getByRole("button", { name: /Dodaj do koszyka/ }),
+    );
+    await expect(page.getByText("Dodano do koszyka.")).toBeVisible();
+    await expect(koszyk).toContainText(String(przed + 1));
+    testInfo.annotations.push({ type: "koszyk", description: `${przed} → ${przed + 1}` });
+  });
+
+  test("galeria: miniatury i strzałki (desktop)", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "miniatury tylko na desktopie");
+    await page.goto("/produkt/kova-kettlebell-16");
+    const galeria = page.getByRole("region", { name: /Zdjęcia:/ });
+    const wstecz = galeria.getByRole("button", { name: "Poprzednie zdjęcie" }).first();
+    await expect(wstecz).toBeDisabled();
+    await nacisnij(galeria.getByRole("button", { name: "Następne zdjęcie" }).first());
+    // Strzałka w prawo, gdy galeria ma fokus.
+    await page.keyboard.press("ArrowRight");
+    await expect(wstecz).toBeEnabled();
+  });
+
+  test("pasek zakupu pojawia się po przewinięciu za przycisk", async ({ page }) => {
+    await page.goto("/zestaw/performance");
+    const pasek = page.getByRole("region", { name: /Pasek zakupu/, includeHidden: true });
+    await expect(pasek).toHaveAttribute("inert", "");
+    await page.evaluate(() => window.scrollTo(0, 2400));
+    await expect(pasek).not.toHaveAttribute("inert");
+    await expect(
+      pasek
+        .getByRole("button", { name: "Dodaj" })
+        .or(pasek.getByRole("button", { name: "Dodaj zestaw" }))
+        .first(),
+    ).toBeVisible();
+  });
+
+  test("zły slug i zły rodzaj → 404", async ({ page }) => {
+    for (const adres of [
+      "/produkt/nie-ma-takiego",
+      "/produkt/performance",
+      "/zestaw/kova-kettlebell-16",
+    ]) {
+      const odpowiedz = await page.goto(adres);
+      expect(odpowiedz?.status(), adres).toBe(404);
+    }
+  });
+});

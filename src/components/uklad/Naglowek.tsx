@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { NavBarB } from "@/components/nawigacja/NavBarB";
 import { NavMobile } from "@/components/nawigacja/NavMobile";
 import { daneNawigacji, kartaQuizu, kartaQuizuMobile, pomoc, wymiana } from "@/lib/nawigacja";
+import { useLiczbaKoszyka } from "./useLiczbaKoszyka";
 
 const SEKCJA_SKLEPU = ["/sklep", "/produkt", "/zestaw"];
 
@@ -13,6 +14,7 @@ const SEKCJA_SKLEPU = ["/sklep", "/produkt", "/zestaw"];
  */
 export function Naglowek() {
   const sciezka = usePathname();
+  const liczbaKoszyka = useLiczbaKoszyka();
   const dane = {
     ...daneNawigacji,
     sklep: {
@@ -20,10 +22,11 @@ export function Naglowek() {
       aktywny: SEKCJA_SKLEPU.some((s) => sciezka.startsWith(s)),
     },
     linki: daneNawigacji.linki.map((l) => ({ ...l, aktywny: sciezka.startsWith(l.href) })),
+    koszyk: { ...daneNawigacji.koszyk, liczba: liczbaKoszyka },
   };
   return (
     <>
-      <div className="pointer-events-none absolute inset-x-0 top-6 z-40 hidden justify-center md:flex [&>*]:pointer-events-auto">
+      <div className="pointer-events-none absolute inset-x-0 top-6 z-40 hidden justify-center md:flex [&>nav]:pointer-events-auto">
         <NavBarB dane={dane} kartaQuizu={kartaQuizu} wymiana={wymiana} />
       </div>
       <div className="absolute inset-x-s top-4 z-40 md:hidden">

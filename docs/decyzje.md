@@ -179,3 +179,10 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Korekta do fazy 2** — w bazie jest 25 wariantów (5 wag × 3 wykończenia, mata, 3 zestawy × 3 wykończenia), nie 39, jak napisałam w opisie PR #8.
 - **Newsletter** — po zapisie pokazujemy „Sprawdź skrzynkę.” (kartka „Stopka”), ale mail z potwierdzeniem wyjdzie dopiero w fazie 6. Teksty błędów robocze: „Podaj poprawny adres e-mail.”, „Za dużo prób. Spróbuj za chwilę.”, „Nie udało się zapisać. Spróbuj za chwilę.”
 - **CI** — adres Supabase i klucz anon są zmiennymi repozytorium GitHub (jawne, chronione przez RLS). Klucza service role w CI nie ma.
+
+## H. Decyzje fazy 4 (4.12.2026)
+
+- **„Dodaj do koszyka” działa już w fazie 4** — koszyk w ciasteczku po stronie serwera (akcja serwerowa sprawdza wariant, cenę i stan w bazie), licznik w nawigacji rośnie. Mini-koszyk, strona `/koszyk` i kasa — faza 6.
+- **Omnibus przy zestawach (F3)** — przy zestawie przekreślona suma cen z dopiskiem „osobno” (np. „1128 zł osobno”). Linia „Najniższa cena z 30 dni przed obniżką” tylko przy prawdziwej obniżce, liczona z historii cen (`lowest_price_30d`).
+- **Liczba opinii na Home** — suma ze wszystkich produktów (1159). Na stronie produktu — liczba tego produktu (16 kg: 847).
+- **Wyróżniona opinia na Home** — Kasia W. (jak w Figmie). `is_featured` ma tylko ona; daty robocze ustawione tak, żeby Home pokazywał kolejność z Figmy (Kasia W., Michał K., Andrzej P.). Zmienione w `seed.sql` i w bazie.

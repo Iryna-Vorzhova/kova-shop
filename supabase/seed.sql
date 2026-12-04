@@ -7,8 +7,8 @@
 
 insert into public.finishes (id, name, hex, sort_order) values
   ('czarny-mat', 'Czarny mat', '#171717', 1),
-  ('surowa-stal', 'Surowa stal', null, 2),   -- TODO(Figma): kolor
-  ('kredowa-biel', 'Kredowa biel', null, 3)  -- TODO(Figma): kolor
+  ('surowa-stal', 'Surowa stal', '#9e9e99', 2),   -- kolor z próbki w ramce „PDP — Ślady”
+  ('kredowa-biel', 'Kredowa biel', '#f0ede5', 3)  -- kolor z próbki w ramce „PDP — Ślady”
 on conflict (id) do nothing;
 
 -- ─── Kettlebelle ───────────────────────────────────────────────────────────────
@@ -146,7 +146,7 @@ select * from (values
    array['strona-faq'], 100),
   ('Produkt i trening', 'Czy kettlebell nie zniszczy podłogi?',
    'Płaski spód sprawia, że stoi stabilnie, ale żeliwo jest twarde. Odkładaj, nie upuszczaj. Na panelach i płytkach trenuj na macie albo gumowej podkładce.',
-   array['strona-faq', 'kettlebell'], 110),
+   array['strona-faq'], 110),
   ('Produkt i trening', 'Czym różnią się wykończenia?',
    'Tylko kolorem. Każde to powłoka proszkowa na tym samym odlewie: matowa, lekko szorstka, dobrze trzyma magnezję.',
    array['strona-faq'], 120),
@@ -161,6 +161,9 @@ select * from (values
   ('Produkt i trening', 'Jaką wagę wybrać na start?',
    'Kobiety najczęściej zaczynają od 8 kg, mężczyźni od 12–16 kg. Masz za sobą siłownię? Weź o krok cięższą. Nie wiesz? Quiz zajmie minutę, a wagę wymienisz za darmo w 30 dni.',
    array['kettlebell'], 200),
+  ('Produkt i trening', 'Czy kettlebell nie zniszczy podłogi?',
+   'Płaski spód sprawia, że stoi stabilnie, ale żeliwo jest twarde. Odkładaj, nie upuszczaj. Na panelach i płytkach trenuj na macie albo gumowej podkładce.',
+   array['kettlebell'], 210),
   ('Produkt i trening', 'Czym różnią się wykończenia?',
    'Tylko kolorem. Każde to powłoka proszkowa na tym samym odlewie: matowa, lekko szorstka, dobrze trzyma magnezję i nie ślizga się w spoconej dłoni.',
    array['kettlebell'], 220),
@@ -199,24 +202,25 @@ set title = 'Swing i przysiad.',
 where workout_number = 6 and title is null;
 
 -- ─── Opinie (Figma: Home, PDP 16 kg, PDP zestawu Performance) ──────────────────
--- Awatary: bucket „awatary” (scripts/zdjecia.mjs). Daty robocze — Figma ich nie pokazuje.
+-- Awatary: bucket „awatary” (scripts/zdjecia.mjs). Daty robocze — Figma ich nie pokazuje; ustawione tak,
+-- żeby Home pokazywał kolejność z Figmy: Kasia W. (wyróżniona), Michał K., Andrzej P.
 
 insert into public.reviews
   (product_id, author_name, city, avatar_path, rating, body, verified_purchase, is_featured, is_published, created_at)
 select p.id, o.autor, o.miasto, o.awatar, 5, o.tresc, true, o.wyrozniona, true, now() - o.dni * interval '1 day'
 from (values
   ('kova-kettlebell-16', 'Michał K.', 'Wrocław', '914da543',
-   'Jedno narzędzie i naprawdę nic więcej nie potrzebuję. Karnet wypowiedziany. Uchwyt dobrze leży w dłoni nawet z magnezją.', true, 3),
+   'Jedno narzędzie i naprawdę nic więcej nie potrzebuję. Karnet wypowiedziany. Uchwyt dobrze leży w dłoni nawet z magnezją.', false, 3),
   ('starter', 'Kasia W.', 'Łódź', '80d99dda',
-   'Pracuję na zmiany i na siłownię nigdy nie zdążałam. Teraz trenuję w przedpokoju o szóstej rano. Po trzech miesiącach wzięłam drugi kettle.', false, 5),
+   'Pracuję na zmiany i na siłownię nigdy nie zdążałam. Teraz trenuję w przedpokoju o szóstej rano. Po trzech miesiącach wzięłam drugi kettle.', true, 2),
   ('kova-kettlebell-12', 'Andrzej P.', 'Gdańsk', 'd54573ab',
    'Mam 54 lata, jestem po operacji kolana. Fizjoterapeuta polecił kettlebell — czuję się silniejszy niż przed kontuzją.', false, 8),
   ('performance', 'Tomek L.', 'Gdynia', '914da543',
-   'Trenujemy z żoną w garażu. Ona na 16, ja na 20 — zero kłótni o sprzęt.', true, 4),
+   'Trenujemy z żoną w garażu. Ona na 16, ja na 20 — zero kłótni o sprzęt.', false, 10),
   ('performance', 'Magda R.', 'Kraków', '80d99dda',
-   'Po trzech miesiącach 16 kg zrobiło się za lekkie. Dobrze, że od razu wzięłam zestaw. Teraz 20 kg to moje swingi, a 16 kg — wyciskania.', false, 6),
+   'Po trzech miesiącach 16 kg zrobiło się za lekkie. Dobrze, że od razu wzięłam zestaw. Teraz 20 kg to moje swingi, a 16 kg — wyciskania.', false, 11),
   ('performance', 'Bartek S.', 'Lublin', 'd54573ab',
-   'Dwie ciężkie paczki przyszły następnego dnia, porządnie zapakowane.', false, 9)
+   'Dwie ciężkie paczki przyszły następnego dnia, porządnie zapakowane.', false, 12)
 ) as o (slug, autor, miasto, awatar, tresc, wyrozniona, dni)
 join public.products p on p.slug = o.slug
 where not exists (select 1 from public.reviews);
