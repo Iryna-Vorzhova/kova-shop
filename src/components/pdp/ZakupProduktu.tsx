@@ -14,7 +14,7 @@ import { dodajDoKoszyka } from "@/lib/akcje/koszyk";
 import { formatujCene } from "@/lib/cena";
 import { cn } from "@/lib/cn";
 import type { Wariant, Wykonczenie } from "@/lib/produkt";
-import { KOLORY_PROBEK, KORZYSCI_KETTLEBELLA, KORZYSCI_ZESTAWU, ZESTAW } from "./dane";
+import { KORZYSCI_KETTLEBELLA, KORZYSCI_ZESTAWU, ZESTAW } from "./dane";
 import { formatujOcene, liczbaOpiniiTekst, stanMagazynu, wybierzWariant } from "./formaty";
 import { OkruszkiProduktu, type Okruszek } from "./OkruszkiProduktu";
 import { SegmentyWag, type OpcjaWagiLink } from "./SegmentyWag";
@@ -225,10 +225,7 @@ export function ZakupProduktu({
                       onClick={(e) => wybierzWykonczenie(e, w.id)}
                       className="block rounded-control"
                     >
-                      <ProbkaWykonczenia
-                        kolor={w.hex ?? KOLORY_PROBEK[w.id] ?? "transparent"}
-                        aktywna={aktywna}
-                      />
+                      <ProbkaWykonczenia kolor={w.hex ?? "transparent"} aktywna={aktywna} />
                     </Link>
                   </li>
                 );

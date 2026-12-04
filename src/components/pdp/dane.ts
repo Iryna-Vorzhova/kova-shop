@@ -9,13 +9,6 @@ import { adresZdjecia } from "@/lib/zdjecia";
 
 export type TekstRwd = { desktop: string; mobile?: string };
 
-/** Kolory próbek wykończeń. W bazie jest tylko „Czarny mat” (decyzje F1) — reszta z ramki PDP. */
-export const KOLORY_PROBEK: Record<string, string> = {
-  "czarny-mat": "#171717",
-  "surowa-stal": "#9e9e99",
-  "kredowa-biel": "#f0ede5",
-};
-
 // ─── Kafel zakupu ──────────────────────────────────────────────────────────────
 
 export const KORZYSCI_KETTLEBELLA = [

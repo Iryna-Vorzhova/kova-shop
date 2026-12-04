@@ -7,8 +7,8 @@
 
 insert into public.finishes (id, name, hex, sort_order) values
   ('czarny-mat', 'Czarny mat', '#171717', 1),
-  ('surowa-stal', 'Surowa stal', null, 2),   -- TODO(Figma): kolor
-  ('kredowa-biel', 'Kredowa biel', null, 3)  -- TODO(Figma): kolor
+  ('surowa-stal', 'Surowa stal', '#9e9e99', 2),   -- kolor z próbki w ramce „PDP — Ślady”
+  ('kredowa-biel', 'Kredowa biel', '#f0ede5', 3)  -- kolor z próbki w ramce „PDP — Ślady”
 on conflict (id) do nothing;
 
 -- ─── Kettlebelle ───────────────────────────────────────────────────────────────
@@ -146,7 +146,7 @@ select * from (values
    array['strona-faq'], 100),
   ('Produkt i trening', 'Czy kettlebell nie zniszczy podłogi?',
    'Płaski spód sprawia, że stoi stabilnie, ale żeliwo jest twarde. Odkładaj, nie upuszczaj. Na panelach i płytkach trenuj na macie albo gumowej podkładce.',
-   array['strona-faq', 'kettlebell'], 110),
+   array['strona-faq'], 110),
   ('Produkt i trening', 'Czym różnią się wykończenia?',
    'Tylko kolorem. Każde to powłoka proszkowa na tym samym odlewie: matowa, lekko szorstka, dobrze trzyma magnezję.',
    array['strona-faq'], 120),
@@ -161,6 +161,9 @@ select * from (values
   ('Produkt i trening', 'Jaką wagę wybrać na start?',
    'Kobiety najczęściej zaczynają od 8 kg, mężczyźni od 12–16 kg. Masz za sobą siłownię? Weź o krok cięższą. Nie wiesz? Quiz zajmie minutę, a wagę wymienisz za darmo w 30 dni.',
    array['kettlebell'], 200),
+  ('Produkt i trening', 'Czy kettlebell nie zniszczy podłogi?',
+   'Płaski spód sprawia, że stoi stabilnie, ale żeliwo jest twarde. Odkładaj, nie upuszczaj. Na panelach i płytkach trenuj na macie albo gumowej podkładce.',
+   array['kettlebell'], 210),
   ('Produkt i trening', 'Czym różnią się wykończenia?',
    'Tylko kolorem. Każde to powłoka proszkowa na tym samym odlewie: matowa, lekko szorstka, dobrze trzyma magnezję i nie ślizga się w spoconej dłoni.',
    array['kettlebell'], 220),
