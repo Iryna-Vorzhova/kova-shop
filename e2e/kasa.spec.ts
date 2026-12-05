@@ -12,13 +12,15 @@ async function nacisnij(l: Locator) {
 /** Dodaje kettlebell 16 kg z PDP; zwraca otwarty mini-koszyk. */
 async function dodaj16(page: Page) {
   await page.goto("/produkt/kova-kettlebell-16");
-  // Czekamy na hydratację — inaczej formularz wysyła się bez JS i mini-koszyk się nie otwiera.
-  await page.waitForLoadState("networkidle");
+  // Przed hydratacją formularz wysyła się bez JS i mini-koszyk się nie otwiera — wtedy ponawiamy.
+  // (Nie „networkidle”: na serwerze produkcyjnym prefetch linków nie daje ciszy w sieci.)
   const przycisk = page.getByRole("button", { name: /^Dodaj do koszyka/ }).first();
-  await expect(przycisk).toBeEnabled();
-  await nacisnij(przycisk);
   const mini = page.getByRole("dialog");
-  await expect(mini).toBeVisible();
+  await expect(async () => {
+    await expect(przycisk).toBeEnabled();
+    await nacisnij(przycisk);
+    await expect(mini).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
   return mini;
 }
 
