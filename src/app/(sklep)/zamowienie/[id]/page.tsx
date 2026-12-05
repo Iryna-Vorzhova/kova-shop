@@ -13,6 +13,10 @@ import { mojeZamowienia, potwierdzZamowienie } from "@/lib/zamowienia/serwer";
 // Dostęp tylko z przeglądarki, która złożyła zamówienie (ciasteczko „kova_zamowienia”) — inaczej 404.
 // Po zalogowaniu (faza 7) dojdzie dostęp z konta.
 
+// Adres zawsze dynamiczny (id zamówienia nieznane przy buildzie): strona blokująca, bez prerenderu
+// powłoki — inaczej nagłówek z usePathname() wymagałby <Suspense> w układzie całego sklepu.
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Potwierdzenie zamówienia",
   robots: { index: false },
