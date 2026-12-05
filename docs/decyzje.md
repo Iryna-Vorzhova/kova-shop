@@ -196,3 +196,15 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
   potrzebny. Znane adresy produktów są prerenderowane, więc ich to nie dotyczy.
 - **I2. Limit zapytań bez klucza service role** — `wLimicie` przepuszcza zapytanie i zapisuje błąd w logach, gdy nie ma
   `SUPABASE_SERVICE_ROLE_KEY` (np. w CI, gdzie celowo go nie ma — F5). Ta sama zasada co przy awarii bazy.
+
+## J. Decyzje fazy 5 (5.12.2026)
+
+- **Model** — Claude Haiku 5.5 (`claude-haiku-5-5`, $0,10 / $0,50 za 1 mln tokenów wejścia / wyjścia). Nazwę modelu
+  można zmienić zmienną `ANTHROPIC_MODEL` bez zmiany kodu.
+- **Gdzie działa AI** — akcja serwera Next.js (nie Supabase Edge Function z notatki w 💡UX). Klucz `ANTHROPIC_API_KEY`
+  tylko na serwerze (`import "server-only"`).
+- **Wynik quizu** — w krótkim ciasteczku httpOnly (1 dzień), sprawdzanym zod. Odpowiedzi i notatki nie zapisujemy
+  w bazie. Bez ciasteczka `/dobierz-wage/wynik` wraca do Wstępu.
+- **Zapasowe reguły** — gdy API nie odpowie, przekroczy czas, odmówi albo zwróci zły JSON, wagę liczą reguły
+  (`src/lib/dobor/reguly.ts`). Uzasadnienia dla wag 8–24 kg — szkic do akceptacji (w Figmie jest tylko tekst dla 12 kg).
+- **Limit** — 5 wyników AI na 10 minut z jednego adresu IP. Powyżej limitu odpowiadają zapasowe reguły (bez blokady).
