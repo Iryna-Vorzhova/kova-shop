@@ -133,6 +133,25 @@ export function dzienDostawy(id: IdDostawy, teraz: Date): Date {
   return dodajDniRobocze(dzienWPolsce(teraz), dni);
 }
 
+/** Godzina, do której pakujemy i nadajemy paczki (Figma: „Dziś do 18:00”). */
+export const GODZINA_NADANIA = 18;
+
+/**
+ * Dzień nadania: dzień zamówienia, jeśli to dzień roboczy przed 18:00, inaczej następny dzień roboczy
+ * (Figma: zamówienie w czwartek → „Dziś do 18:00” pakujemy, „Dziś wieczorem” kurier odbiera).
+ */
+export function dzienNadania(zamowiono: Date): Date {
+  const dzien = dzienWPolsce(zamowiono);
+  const dt = dzien.getUTCDay();
+  const roboczy = dt !== 0 && dt !== 6;
+  return roboczy && godzinaWPolsce(zamowiono) < GODZINA_NADANIA ? dzien : dodajDniRobocze(dzien, 1);
+}
+
+/** Ile dni kalendarzowych dzieli dzień od dziś (w Polsce): 0 — dziś, 1 — jutro. */
+export function dniOdDzis(dzien: Date, teraz: Date): number {
+  return Math.round((dzien.getTime() - dzienWPolsce(teraz).getTime()) / DZIEN_MS);
+}
+
 const DNI_W_BIERNIKU = [
   "niedzielę",
   "poniedziałek",
@@ -164,7 +183,7 @@ export function wDzien(dzien: Date): string {
   return `${przyimek} ${DNI_W_BIERNIKU[dt]}, ${dzien.getUTCDate()} ${MIESIACE_DOPELNIACZ[dzien.getUTCMonth()]}`;
 }
 
-function zWielkiej(tekst: string): string {
+export function zWielkiej(tekst: string): string {
   return tekst.charAt(0).toUpperCase() + tekst.slice(1);
 }
 
