@@ -14,6 +14,8 @@ type Props = {
   data: Date;
   /** Np. „Dziś” → „Dziś, czwartek 3 grudnia”. */
   przedrostek?: string;
+  /** Własny opis dnia zamiast daty, np. „Dziś do 18:00” (data zostaje w atrybucie dateTime). */
+  kiedy?: string;
   tytul: string;
   opis?: string;
   pokazLinie?: boolean;
@@ -24,6 +26,7 @@ export function OsCzasuKrok({
   stan,
   data,
   przedrostek,
+  kiedy,
   tytul,
   opis,
   pokazLinie = true,
@@ -63,7 +66,9 @@ export function OsCzasuKrok({
             stan === "teraz" ? "text-text-accent" : "text-text-secondary",
           )}
         >
-          <time dateTime={dataIso(data)}>{przedrostek ? `${przedrostek}, ${dzien}` : dzien}</time>
+          <time dateTime={dataIso(data)}>
+            {kiedy ?? (przedrostek ? `${przedrostek}, ${dzien}` : dzien)}
+          </time>
         </p>
         <p
           className={cn(

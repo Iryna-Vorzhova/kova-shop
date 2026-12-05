@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { ButtonSplit } from "@/components/ui/ButtonSplit";
 import { ogloszZmianeKoszyka } from "@/components/uklad/useLiczbaKoszyka";
-import { dodajDoKoszyka } from "@/lib/akcje/koszyk";
+import { MiniKoszyk } from "@/components/koszyk/MiniKoszyk";
+import { dodajDoKoszyka, type PodgladDodania } from "@/lib/akcje/koszyk";
 import { cn } from "@/lib/cn";
 
 // „Dodaj 12 kg do koszyka · 429 zł” na wyniku doboru wagi (ta sama akcja co na stronie produktu).
@@ -18,9 +19,14 @@ export function DodajWage({
   niedostepny?: boolean;
 }) {
   const [wynik, dodaj, trwa] = useActionState(dodajDoKoszyka, null);
+  const [zamkniety, ustawZamkniety] = useState<string | null>(null);
   useEffect(() => {
     if (wynik?.status === "ok") ogloszZmianeKoszyka();
   }, [wynik]);
+  const podglad: PodgladDodania | null =
+    wynik?.status === "ok" && wynik.podglad && wynik.podglad.znacznik !== zamkniety
+      ? wynik.podglad
+      : null;
 
   return (
     <form action={dodaj} className="flex w-full flex-col gap-s md:w-auto">
@@ -38,6 +44,7 @@ export function DodajWage({
       >
         {wynik?.komunikat}
       </p>
+      <MiniKoszyk podglad={podglad} onZamknij={() => ustawZamkniety(podglad?.znacznik ?? null)} />
     </form>
   );
 }

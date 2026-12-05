@@ -1,22 +1,39 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { z } from "zod";
-import {
-  CIASTECZKO_KOSZYKA,
-  CIASTECZKO_LICZBY,
-  MAKS_SZTUK,
-  dodajPozycje,
-  liczbaSztuk,
-  parsujKoszyk,
-} from "@/lib/koszyk";
+import { pobierzKatalogKoszyka } from "@/lib/kasa/katalog-koszyka";
+import { pozycjeKoszyka, zapiszKoszyk } from "@/lib/kasa/serwer";
+import { widokKoszyka } from "@/lib/kasa/widok";
+import { MAKS_POZYCJI, MAKS_SZTUK, dodajPozycje, liczbaSztuk } from "@/lib/koszyk";
 import { wLimicie } from "@/lib/limit";
 import { klientPubliczny } from "@/lib/supabase/publiczny";
 
-// „Dodaj do koszyka” (decyzja H). Stan i aktywność wariantu sprawdzane w bazie; koszyk w ciasteczku.
+// Akcje koszyka (decyzje H i K). Koszyk w ciasteczku httpOnly; stan i aktywność wariantu z bazy.
+// Komunikaty błędów robocze — Figma ich nie ma (notatka UX „Stany błędów”, zgłoszone w PR).
+
+/** Dane do mini-koszyka po dodaniu (Figma: „Mini-koszyk — Ślady”). */
+export type PodgladDodania = {
+  /** Inny przy każdym dodaniu — mini-koszyk otwiera się od nowa. */
+  znacznik: string;
+  nazwa: string;
+  opis: string;
+  cena: number;
+  ilosc: number;
+  href: string;
+  zdjecie: { src: string; alt: string } | null;
+  razem: number;
+  produkty: number;
+  /** „Pasuje do tego” — mata, gdy nie ma jej jeszcze w koszyku. */
+  mata: {
+    id: string;
+    nazwa: string;
+    cena: number;
+    zdjecie: { src: string; alt: string } | null;
+  } | null;
+};
 
 export type StanDodania =
-  | { status: "ok"; komunikat: string; liczba: number }
+  | { status: "ok"; komunikat: string; liczba: number; podglad: PodgladDodania | null }
   | { status: "blad"; komunikat: string }
   | null;
 
@@ -24,8 +41,6 @@ const dane = z.object({
   wariant: z.uuid(),
   ilosc: z.coerce.number().int().min(1).max(MAKS_SZTUK).default(1),
 });
-
-const MIESIAC = 60 * 60 * 24 * 30;
 
 export async function dodajDoKoszyka(
   _poprzedni: StanDodania,
@@ -35,12 +50,12 @@ export async function dodajDoKoszyka(
     wariant: form.get("wariant"),
     ilosc: form.get("ilosc") ?? undefined,
   });
-  // Teksty błędów robocze — Figma ich nie ma (zgłoszone w PR fazy 4).
   if (!wejscie.success) return { status: "blad", komunikat: "Wybierz wariant." };
   if (!(await wLimicie("koszyk", 60, 60))) {
     return { status: "blad", komunikat: "Za dużo prób. Spróbuj za chwilę." };
   }
 
+  // Stan na żywo (katalog koszyka jest w cache na kilka minut).
   const { data: wariant, error } = await klientPubliczny()
     .from("variants")
     .select("id, stock, product:products!inner (is_active)")
@@ -51,13 +66,7 @@ export async function dodajDoKoszyka(
     return { status: "blad", komunikat: "Tego wariantu nie ma już w sprzedaży." };
   }
 
-  const sloik = await cookies();
-  const wynik = dodajPozycje(
-    parsujKoszyk(sloik.get(CIASTECZKO_KOSZYKA)?.value),
-    wariant.id,
-    wejscie.data.ilosc,
-    wariant.stock,
-  );
+  const wynik = dodajPozycje(await pozycjeKoszyka(), wariant.id, wejscie.data.ilosc, wariant.stock);
   if (!wynik.ok) {
     return {
       status: "blad",
@@ -67,10 +76,115 @@ export async function dodajDoKoszyka(
           : "Koszyk jest pełny. Usuń coś, żeby dodać nowy produkt.",
     };
   }
+  await zapiszKoszyk(wynik.koszyk);
 
-  const liczba = liczbaSztuk(wynik.koszyk);
-  const wspolne = { path: "/", sameSite: "lax" as const, secure: true, maxAge: MIESIAC };
-  sloik.set(CIASTECZKO_KOSZYKA, JSON.stringify(wynik.koszyk), { ...wspolne, httpOnly: true });
-  sloik.set(CIASTECZKO_LICZBY, String(liczba), { ...wspolne, httpOnly: false });
-  return { status: "ok", komunikat: "Dodano do koszyka.", liczba };
+  const katalog = await pobierzKatalogKoszyka();
+  const widok = widokKoszyka(wynik.koszyk, katalog);
+  const w = katalog.warianty[wariant.id];
+  const mataWKoszyku = widok.linie.some((l) => l.id === katalog.mata?.id);
+  const podglad: PodgladDodania | null = w
+    ? {
+        znacznik: crypto.randomUUID(),
+        nazwa: w.nazwa,
+        opis: w.opis,
+        cena: w.cena * wejscie.data.ilosc,
+        ilosc: wejscie.data.ilosc,
+        href: w.href,
+        zdjecie: w.zdjecie,
+        razem: widok.suma,
+        produkty: widok.produkty,
+        mata:
+          katalog.mata && !mataWKoszyku && katalog.mata.stan > 0
+            ? {
+                id: katalog.mata.id,
+                nazwa: katalog.mata.nazwa,
+                cena: katalog.mata.cena,
+                zdjecie: katalog.mata.zdjecie,
+              }
+            : null,
+      }
+    : null;
+
+  return {
+    status: "ok",
+    komunikat: "Dodano do koszyka.",
+    liczba: liczbaSztuk(wynik.koszyk),
+    podglad,
+  };
+}
+
+// ─── Zmiany na stronie koszyka (bez przeładowania; akcja odświeża stronę) ─────
+
+export type WynikZmiany = { ok: true } | { ok: false; komunikat: string };
+
+const idWariantu = z.uuid();
+
+export async function zmienIlosc(wariant: string, ilosc: number): Promise<WynikZmiany> {
+  const id = idWariantu.safeParse(wariant);
+  const n = z.int().min(1).max(MAKS_SZTUK).safeParse(ilosc);
+  if (!id.success || !n.success) return { ok: false, komunikat: "Nie udało się zmienić ilości." };
+
+  const [koszyk, katalog] = await Promise.all([pozycjeKoszyka(), pobierzKatalogKoszyka()]);
+  const w = katalog.warianty[id.data];
+  if (!w) return { ok: false, komunikat: "Tego wariantu nie ma już w sprzedaży." };
+  if (n.data > w.stan) {
+    return { ok: false, komunikat: `Mamy tylko ${w.stan} szt. ${w.nazwa}.` };
+  }
+  await zapiszKoszyk(koszyk.map((p) => (p.wariant === id.data ? { ...p, ilosc: n.data } : p)));
+  return { ok: true };
+}
+
+export async function usunZKoszyka(wariant: string): Promise<WynikZmiany> {
+  const id = idWariantu.safeParse(wariant);
+  if (!id.success) return { ok: false, komunikat: "Nie udało się usunąć produktu." };
+  await zapiszKoszyk((await pozycjeKoszyka()).filter((p) => p.wariant !== id.data));
+  return { ok: true };
+}
+
+/** „Usunięto · Cofnij” — wraca pozycja na to samo miejsce. */
+export async function przywrocPozycje(
+  wariant: string,
+  ilosc: number,
+  indeks: number,
+): Promise<WynikZmiany> {
+  const id = idWariantu.safeParse(wariant);
+  const n = z.int().min(1).max(MAKS_SZTUK).safeParse(ilosc);
+  const i = z.int().min(0).max(MAKS_POZYCJI).safeParse(indeks);
+  if (!id.success || !n.success || !i.success)
+    return { ok: false, komunikat: "Nie udało się cofnąć." };
+
+  const koszyk = await pozycjeKoszyka();
+  if (koszyk.some((p) => p.wariant === id.data)) return { ok: true };
+  if (koszyk.length >= MAKS_POZYCJI) return { ok: false, komunikat: "Koszyk jest pełny." };
+  const nowy = [...koszyk];
+  nowy.splice(Math.min(i.data, nowy.length), 0, { wariant: id.data, ilosc: n.data });
+  await zapiszKoszyk(nowy);
+  return { ok: true };
+}
+
+/** „Zamień →” w podpowiedzi zestawu: kettlebell z koszyka → zestaw w tym samym wykończeniu. */
+export async function zamienNaZestaw(zamien: string, na: string): Promise<WynikZmiany> {
+  const a = idWariantu.safeParse(zamien);
+  const b = idWariantu.safeParse(na);
+  if (!a.success || !b.success) return { ok: false, komunikat: "Nie udało się zamienić." };
+
+  const [koszyk, katalog] = await Promise.all([pozycjeKoszyka(), pobierzKatalogKoszyka()]);
+  const podpowiedz = widokKoszyka(koszyk, katalog).podpowiedz;
+  if (podpowiedz?.zamien !== a.data || podpowiedz.na !== b.data) {
+    return { ok: false, komunikat: "Ta propozycja jest już nieaktualna." };
+  }
+  const indeks = koszyk.findIndex((p) => p.wariant === a.data);
+  const nowy = koszyk.filter((p) => p.wariant !== a.data);
+  nowy.splice(indeks, 0, { wariant: b.data, ilosc: 1 });
+  await zapiszKoszyk(nowy);
+  return { ok: true };
+}
+
+export type StanKodu = { status: "blad"; komunikat: string } | null;
+
+/** „+ Mam kod rabatowy”. W projekcie nie ma jeszcze kodów (TODO: zgłoszone w PR) — każdy odrzucamy. */
+export async function sprawdzKodRabatowy(_p: StanKodu, form: FormData): Promise<StanKodu> {
+  const kod = String(form.get("kod") ?? "").trim();
+  if (!kod) return { status: "blad", komunikat: "Wpisz kod rabatowy." };
+  return { status: "blad", komunikat: "Ten kod nie działa. Sprawdź, czy jest dobrze wpisany." };
 }

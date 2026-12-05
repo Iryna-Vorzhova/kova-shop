@@ -80,6 +80,11 @@ test.describe("dobór wagi", () => {
 
     await page.getByRole("button", { name: /Dodaj \d+ kg do koszyka/ }).click();
     await expect(page.getByText("Dodano do koszyka.")).toBeVisible();
+    // Faza 6: dodanie otwiera mini-koszyk (modal) — zamykamy go, zanim klikniemy dalej.
+    const mini = page.getByRole("dialog");
+    await expect(mini).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(mini).toBeHidden();
 
     await page.getByRole("link", { name: "↺ Zacznij od nowa" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Znajdźmy twoją wagę.");

@@ -48,6 +48,7 @@ export function KrokiKasy({ krok, kroki = DOMYSLNE, etykieta = "Kroki kasy", cla
               <span
                 className={cn(
                   "type-label whitespace-nowrap",
+                  !biezacy && "max-md:sr-only",
                   ukonczony || biezacy ? "text-text-primary" : "text-text-secondary",
                 )}
               >
