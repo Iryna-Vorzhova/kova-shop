@@ -10,7 +10,8 @@ import { ProbkaWykonczenia } from "@/components/produkt/ProbkaWykonczenia";
 import { StanMagazynu } from "@/components/produkt/StanMagazynu";
 import { ButtonSplit } from "@/components/ui/ButtonSplit";
 import { ogloszZmianeKoszyka } from "@/components/uklad/useLiczbaKoszyka";
-import { dodajDoKoszyka } from "@/lib/akcje/koszyk";
+import { MiniKoszyk } from "@/components/koszyk/MiniKoszyk";
+import { dodajDoKoszyka, type PodgladDodania } from "@/lib/akcje/koszyk";
 import { formatujCene } from "@/lib/cena";
 import { cn } from "@/lib/cn";
 import type { Wariant, Wykonczenie } from "@/lib/produkt";
@@ -82,9 +83,15 @@ export function ZakupProduktu({
   const zestaw = dane.rodzaj === "zestaw";
 
   const [wynik, dodaj, trwa] = useActionState(dodajDoKoszyka, null);
+  // Po dodaniu — mini-koszyk (szuflada). Zamknięcie zeruje podgląd.
+  const [zamkniety, ustawZamkniety] = useState<string | null>(null);
   useEffect(() => {
     if (wynik?.status === "ok") ogloszZmianeKoszyka();
   }, [wynik]);
+  const podglad: PodgladDodania | null =
+    wynik?.status === "ok" && wynik.podglad && wynik.podglad.znacznik !== zamkniety
+      ? wynik.podglad
+      : null;
 
   // Pasek zakupu: pojawia się, gdy przycisk w hero zniknie z ekranu; chowa się nad stopką.
   const przyciskHero = useRef<HTMLDivElement>(null);
@@ -363,6 +370,7 @@ export function ZakupProduktu({
           </div>
         </form>
       </div>
+      <MiniKoszyk podglad={podglad} onZamknij={() => ustawZamkniety(podglad?.znacznik ?? null)} />
     </>
   );
 }

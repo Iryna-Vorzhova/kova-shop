@@ -13,6 +13,8 @@ import { klientPubliczny } from "@/lib/supabase/publiczny";
 
 /** Dane do mini-koszyka po dodaniu (Figma: „Mini-koszyk — Ślady”). */
 export type PodgladDodania = {
+  /** Inny przy każdym dodaniu — mini-koszyk otwiera się od nowa. */
+  znacznik: string;
   nazwa: string;
   opis: string;
   cena: number;
@@ -82,6 +84,7 @@ export async function dodajDoKoszyka(
   const mataWKoszyku = widok.linie.some((l) => l.id === katalog.mata?.id);
   const podglad: PodgladDodania | null = w
     ? {
+        znacznik: crypto.randomUUID(),
         nazwa: w.nazwa,
         opis: w.opis,
         cena: w.cena * wejscie.data.ilosc,
