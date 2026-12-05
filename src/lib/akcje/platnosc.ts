@@ -7,6 +7,7 @@ import { pobierzWidokKoszyka, stanKasy, wyczyscKoszykIKase } from "@/lib/kasa/se
 import { wLimicie } from "@/lib/limit";
 import { stripe } from "@/lib/platnosci/stripe";
 import { klientAdmina } from "@/lib/supabase/admin";
+import { klientSerwera } from "@/lib/supabase/serwer";
 import {
   potwierdzZamowienie,
   utworzZamowienie,
@@ -62,7 +63,10 @@ export async function przygotujPlatnosc(
   if (!stan.dostawa) return { ok: false, komunikat: "Wybierz dostawę.", wroc: "/checkout/dostawa" };
 
   await anulujPoprzednia();
-  const zam = await utworzZamowienie(widok, stan.dane, stan.dostawa);
+  // Zalogowana osoba z potwierdzonym e-mailem: zamówienie od razu trafia na konto.
+  const { data: sesja } = await (await klientSerwera()).auth.getUser();
+  const konto = sesja.user?.email_confirmed_at ? sesja.user.id : null;
+  const zam = await utworzZamowienie(widok, stan.dane, stan.dostawa, konto);
   if (!zam.ok) return { ok: false, komunikat: zam.komunikat, wroc: "/koszyk" };
 
   try {

@@ -53,6 +53,8 @@ export async function utworzZamowienie(
   widok: WidokKoszyka,
   dane: DaneKasy,
   dostawa: DostawaKasy,
+  /** Id konta (zalogowana osoba) albo null — zakup jako gość. */
+  uzytkownik: string | null = null,
 ): Promise<WynikZamowienia> {
   const db = klientAdmina();
   const ids = widok.linie.map((l) => l.id);
@@ -89,6 +91,7 @@ export async function utworzZamowienie(
   const { data: zamowienie, error: bladZam } = await db
     .from("orders")
     .insert({
+      user_id: uzytkownik,
       email: dane.email,
       first_name: dane.imie,
       last_name: dane.nazwisko,
