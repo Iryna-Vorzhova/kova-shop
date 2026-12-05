@@ -11,3 +11,10 @@ export function bezpiecznyAdres(dalej: unknown, domyslny = PO_ZALOGOWANIU): stri
   if (a.startsWith("/auth/") || a === "/logowanie" || a === "/rejestracja") return domyslny;
   return a.slice(0, 500);
 }
+
+/** Publiczny adres zdjęcia profilowego (bucket „zdjecia-profilowe”). */
+export function adresZdjeciaProfilowego(sciezka: string | null): string | undefined {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!sciezka || !url) return undefined;
+  return `${url.replace(/\/+$/, "")}/storage/v1/object/public/zdjecia-profilowe/${sciezka}`;
+}

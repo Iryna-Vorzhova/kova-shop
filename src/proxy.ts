@@ -54,5 +54,9 @@ export const config = {
     "/reset-hasla/:path*",
     "/reset-hasla",
     "/zamowienie/:path*",
+    "/pomoc/:path*",
+    "/kontakt",
+    "/regulamin",
+    "/polityka-prywatnosci",
   ],
 };

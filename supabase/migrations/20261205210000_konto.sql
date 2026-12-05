@@ -47,3 +47,33 @@ begin
   return new;
 end;
 $$;
+
+-- ─── Dane konta (Figma „Dane konta — Ślady” 1103:12317) ───────────────────────
+-- Domyślny adres dostawy ({ street, postal_code, city }) i zdjęcie profilowe (ścieżka w Storage).
+alter table public.profiles
+  add column default_address jsonb,
+  add column avatar_path text;
+
+grant update (default_address, avatar_path) on public.profiles to authenticated;
+
+-- ─── Śledzenie paczki ─────────────────────────────────────────────────────────
+-- Link do śledzenia u przewoźnika. Ustawia admin (faza 8); bez linku przycisk „Śledź paczkę” się nie pokazuje.
+alter table public.orders
+  add column tracking_url text check (tracking_url is null or tracking_url ~ '^https://');
+
+-- ─── Zdjęcia profilowe (Storage) ──────────────────────────────────────────────
+-- Publiczny odczyt (adres zawiera losowy identyfikator konta), zapis tylko do własnego folderu.
+-- JPG albo PNG, do 2 MB — jak w Figmie („JPG albo PNG, do 2 MB.”).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('zdjecia-profilowe', 'zdjecia-profilowe', true, 2097152, array['image/jpeg', 'image/png'])
+on conflict (id) do nothing;
+
+create policy "zdjęcia profilowe: zapis do własnego folderu" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'zdjecia-profilowe' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "zdjęcia profilowe: zmiana własnych" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'zdjecia-profilowe' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy "zdjęcia profilowe: usuwanie własnych" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'zdjecia-profilowe' and (storage.foldername(name))[1] = (select auth.uid())::text);

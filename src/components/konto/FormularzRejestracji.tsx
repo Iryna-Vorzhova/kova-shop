@@ -69,7 +69,12 @@ function FormularzRejestracji({
       {stan.komunikat && (
         <Komunikat typ="blad" tytul={stan.komunikat.tytul} opis={stan.komunikat.opis} />
       )}
-      <form action={akcja} noValidate className="flex flex-col gap-xl" aria-busy={trwa || undefined}>
+      <form
+        action={akcja}
+        noValidate
+        className="flex flex-col gap-xl"
+        aria-busy={trwa || undefined}
+      >
         <div className="flex flex-col gap-l">
           <PoleTekstowe
             name="email"
