@@ -219,3 +219,15 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Paczkomat** — proste pole „Kod paczkomatu” (np. WAW01M) z walidacją formatu, bez mapy InPost.
 - **Dane firmy (A3)** — fikcyjne, z dopiskiem „projekt demonstracyjny”, bez prawdziwego NIP i adresu.
 - **Maile** — Resend w trybie testowym, szablony React Email (potwierdzenie zamówienia).
+
+## L. Decyzje fazy 7 (5.12.2026)
+
+- **Logowanie — desktop (B2)** — budujemy z ramki „Logowanie — błąd — Ślady” (1096:9854) bez komunikatu błędu.
+  Stara ramka „Logowanie — Desktop” (1089:15312) nie jest źródłem.
+- **Nowe hasło (B4)** — adres `/reset-hasla/nowe`.
+- **Maile auth** (potwierdzenie konta, magic link, reset hasła) — Supabase wysyła przez SMTP Resend.
+  Polskie szablony w stylu KOVA przygotowuje Claude; ustawienia SMTP i szablony wkleja właścicielka w panelu Supabase.
+- **Zamówienia gościa → konto** — po potwierdzeniu e-maila zamówienia złożone wcześniej na ten sam adres
+  dołączają do konta. Przed potwierdzeniem nic się nie łączy.
+- **Zakres** — w fazie 7 także „Wymiana wagi” (formularz klienta) i „Mój plan 30 dni”.
+  Obsługa wymian w panelu admina — faza 8.
