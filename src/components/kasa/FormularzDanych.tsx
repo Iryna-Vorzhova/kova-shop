@@ -12,7 +12,14 @@ import type { DaneKasy } from "@/lib/kasa/dane";
 // Figma: „Kasa — 1 Dane — Desktop/Mobile” (1079:6957 / 1079:7550). Etykiety z Figmy.
 // „Kupuję na firmę” → Nazwa firmy + NIP (decyzja C, suma kontrolna NIP na serwerze).
 
-export function FormularzDanych({ poczatkowe }: { poczatkowe?: DaneKasy }) {
+export function FormularzDanych({
+  poczatkowe,
+  zalogowany,
+}: {
+  poczatkowe?: Partial<DaneKasy>;
+  /** Zalogowana osoba: bez paska „Kupujesz bez zakładania konta”, dane z konta w polach. */
+  zalogowany?: boolean;
+}) {
   const [stan, wyslij, trwa] = useActionState(zapiszDane, null);
   const w = (pole: keyof DaneKasy) => {
     const z = stan?.wartosci[pole];
@@ -25,20 +32,22 @@ export function FormularzDanych({ poczatkowe }: { poczatkowe?: DaneKasy }) {
 
   return (
     <>
-      <div className="flex flex-col gap-m rounded-control bg-surface-page p-l md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-xs">
-          <p className="type-body text-text-primary">Kupujesz bez zakładania konta.</p>
-          <p className="type-body-s text-text-secondary">
-            Konto możesz założyć po zapłacie, jednym kliknięciem.
-          </p>
+      {!zalogowany && (
+        <div className="flex flex-col gap-m rounded-control bg-surface-page p-l md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-xs">
+            <p className="type-body text-text-primary">Kupujesz bez zakładania konta.</p>
+            <p className="type-body-s text-text-secondary">
+              Konto możesz założyć po zapłacie, jednym kliknięciem.
+            </p>
+          </div>
+          <Link
+            href="/logowanie?dalej=%2Fcheckout"
+            className="shrink-0 py-s type-label text-text-primary transition-colors duration-200 hover:text-text-accent"
+          >
+            Masz konto? Zaloguj się →
+          </Link>
         </div>
-        <Link
-          href="/logowanie"
-          className="shrink-0 py-s type-label text-text-primary transition-colors duration-200 hover:text-text-accent"
-        >
-          Masz konto? Zaloguj się →
-        </Link>
-      </div>
+      )}
 
       <form action={wyslij} noValidate className="flex flex-col gap-l">
         <h1 className="type-h3 text-text-primary">Dane i adres</h1>

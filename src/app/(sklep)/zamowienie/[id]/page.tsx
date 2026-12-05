@@ -6,12 +6,13 @@ import { Komunikat } from "@/components/formularze/Komunikat";
 import { LinkTekstowy } from "@/components/nawigacja/LinkTekstowy";
 import { PotwierdzenieZamowienia } from "@/components/zamowienie/PotwierdzenieZamowienia";
 import { pobierzKatalogKoszyka } from "@/lib/kasa/katalog-koszyka";
+import { zamowienieZalogowanego } from "@/lib/konto/zamowienia";
 import { pobierzZamowienie } from "@/lib/zamowienia/odczyt";
 import { mojeZamowienia, potwierdzZamowienie } from "@/lib/zamowienia/serwer";
 
 // Potwierdzenie zamówienia (Figma 1088:7680 / 1088:7954).
-// Dostęp tylko z przeglądarki, która złożyła zamówienie (ciasteczko „kova_zamowienia”) — inaczej 404.
-// Po zalogowaniu (faza 7) dojdzie dostęp z konta.
+// Dostęp z przeglądarki, która złożyła zamówienie (ciasteczko „kova_zamowienia”), albo dla
+// zalogowanego właściciela zamówienia — inaczej 404.
 
 // Adres zawsze dynamiczny (id zamówienia nieznane przy buildzie): strona blokująca, bez prerenderu
 // powłoki — inaczej nagłówek z usePathname() wymagałby <Suspense> w układzie całego sklepu.
@@ -26,7 +27,7 @@ type Props = { params: Promise<{ id: string }> };
 
 async function Tresc({ params }: Props) {
   const { id } = await params;
-  if (!(await mojeZamowienia()).includes(id)) notFound();
+  if (!(await mojeZamowienia()).includes(id) && !(await zamowienieZalogowanego(id))) notFound();
 
   let z = await pobierzZamowienie(id);
   if (!z) notFound();

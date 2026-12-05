@@ -94,7 +94,7 @@ const STREFA = "Europe/Warsaw";
 const DZIEN_MS = 24 * 60 * 60 * 1000;
 
 /** Data kalendarzowa w Polsce jako UTC-północ (do liczenia dni). */
-function dzienWPolsce(chwila: Date): Date {
+export function dzienWPolsce(chwila: Date): Date {
   const [r, m, d] = new Intl.DateTimeFormat("sv-SE", { timeZone: STREFA })
     .format(chwila)
     .split("-")
@@ -112,7 +112,7 @@ function godzinaWPolsce(chwila: Date): number {
   );
 }
 
-function dodajDniRobocze(dzien: Date, ile: number): Date {
+export function dodajDniRobocze(dzien: Date, ile: number): Date {
   let wynik = dzien;
   let zostalo = ile;
   while (zostalo > 0) {

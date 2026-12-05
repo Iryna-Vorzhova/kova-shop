@@ -5,6 +5,7 @@ import { NavBarB } from "@/components/nawigacja/NavBarB";
 import { NavMobile } from "@/components/nawigacja/NavMobile";
 import { daneNawigacji, kartaQuizu, kartaQuizuMobile, pomoc, wymiana } from "@/lib/nawigacja";
 import { useLiczbaKoszyka } from "./useLiczbaKoszyka";
+import { useZalogowany } from "./useZalogowany";
 
 const SEKCJA_SKLEPU = ["/sklep", "/produkt", "/zestaw"];
 
@@ -15,6 +16,7 @@ const SEKCJA_SKLEPU = ["/sklep", "/produkt", "/zestaw"];
 export function Naglowek() {
   const sciezka = usePathname();
   const liczbaKoszyka = useLiczbaKoszyka();
+  const zalogowany = useZalogowany();
   const dane = {
     ...daneNawigacji,
     sklep: {
@@ -23,6 +25,7 @@ export function Naglowek() {
     },
     linki: daneNawigacji.linki.map((l) => ({ ...l, aktywny: sciezka.startsWith(l.href) })),
     koszyk: { ...daneNawigacji.koszyk, liczba: liczbaKoszyka },
+    zalogowany,
   };
   return (
     <>
