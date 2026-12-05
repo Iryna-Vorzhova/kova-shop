@@ -208,3 +208,14 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Zapasowe reguły** — gdy API nie odpowie, przekroczy czas, odmówi albo zwróci zły JSON, wagę liczą reguły
   (`src/lib/dobor/reguly.ts`). Uzasadnienia dla wag 8–24 kg — szkic do akceptacji (w Figmie jest tylko tekst dla 12 kg).
 - **Limit** — 5 wyników AI na 10 minut z jednego adresu IP. Powyżej limitu odpowiadają zapasowe reguły (bez blokady).
+
+## K. Decyzje fazy 6 (5.12.2026)
+
+- **Płatność (A1)** — Stripe w trybie testowym, Payment Element: BLIK, karta, Apple Pay / Google Pay. Pola karty są
+  w ramce Stripe (iframe), więc wyglądem zbliżone do Figmy, nie identyczne. Baner „To sklep demonstracyjny” z kartą
+  4242 4242 4242 4242 jak w Figmie. Zamówienie przechodzi na „opłacone” tylko po webhooku Stripe (podpis sprawdzany).
+- **Dostawa (A2)** — opcje z Figmy: Kurier InPost (gratis), Paczkomat InPost (gratis), Kurier ekspres (39 zł).
+  Paczkomat do 25 kg: powyżej jest wyszarzony z dopiskiem. Kurierzy dzielą zamówienie na paczki do 30 kg bez dopłaty.
+- **Paczkomat** — proste pole „Kod paczkomatu” (np. WAW01M) z walidacją formatu, bez mapy InPost.
+- **Dane firmy (A3)** — fikcyjne, z dopiskiem „projekt demonstracyjny”, bez prawdziwego NIP i adresu.
+- **Maile** — Resend w trybie testowym, szablony React Email (potwierdzenie zamówienia).
