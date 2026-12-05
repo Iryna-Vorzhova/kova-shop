@@ -155,3 +155,17 @@ export async function planTreningow(): Promise<Trening[]> {
     wideo: t.video_url,
   }));
 }
+
+/** Czy zamówienie należy do zalogowanej osoby (RLS + filtr user_id). */
+export async function zamowienieZalogowanego(id: string): Promise<boolean> {
+  const supabase = await klientSerwera();
+  const { data: u } = await supabase.auth.getUser();
+  if (!u.user) return false;
+  const { data } = await supabase
+    .from("orders")
+    .select("id")
+    .eq("id", id)
+    .eq("user_id", u.user.id)
+    .maybeSingle();
+  return Boolean(data);
+}
