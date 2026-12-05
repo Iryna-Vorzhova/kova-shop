@@ -87,9 +87,10 @@ export async function pobierzKatalogKoszyka(): Promise<KatalogKoszyka> {
       const jednej = s.component?.kind === "kettlebell" && w ? Number(w) : WAGA_AKCESORIUM_KG;
       return Array.from({ length: s.quantity }, () => jednej);
     });
-    const zdjecia = [...(p.product_images ?? [])]
-      .filter((z) => !z.is_tile)
-      .sort((a, b) => a.position - b.position);
+    // Zdjęcia galerii (bez kafla); produkt bez galerii — zdjęcie kafla.
+    const wszystkie = [...(p.product_images ?? [])].sort((a, b) => a.position - b.position);
+    const galeria = wszystkie.filter((z) => !z.is_tile);
+    const zdjecia = galeria.length > 0 ? galeria : wszystkie;
 
     const aktywne = (p.variants ?? [])
       .filter((v) => v.is_active)

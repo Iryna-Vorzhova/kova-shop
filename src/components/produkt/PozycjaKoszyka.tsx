@@ -11,7 +11,8 @@ import { cn } from "@/lib/cn";
 
 type Wspolne = {
   href: string;
-  src: string;
+  /** Brak zdjęcia → kwadrat w kolorze Żeliwa. */
+  src: string | null;
   alt: string;
   nazwa: string;
   /** Np. „Czarny mat”. */
@@ -33,8 +34,8 @@ type Pelna = Wspolne & {
 type Kompaktowa = Wspolne & {
   wariant: "kompaktowa";
   ilosc: number;
-  /** Np. „Ilość:”. */
-  etykietaIlosc: string;
+  /** Np. „Ilość:”. Bez etykiety — ilość w opisie wariantu (kasa: „Czarny mat · 1 szt.”). */
+  etykietaIlosc?: string;
 };
 
 export function PozycjaKoszyka(props: Pelna | Kompaktowa) {
@@ -54,17 +55,19 @@ export function PozycjaKoszyka(props: Pelna | Kompaktowa) {
         tabIndex={-1}
         aria-hidden
         className={cn(
-          "relative shrink-0 overflow-hidden rounded-control",
+          "relative shrink-0 overflow-hidden rounded-control bg-surface-inverse",
           kompaktowa ? "size-20" : "size-30",
         )}
       >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={kompaktowa ? "80px" : "120px"}
-          className="object-cover"
-        />
+        {src && (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={kompaktowa ? "80px" : "120px"}
+            className="object-cover"
+          />
+        )}
       </Link>
       <div className={cn("flex min-w-0 flex-1 flex-col", kompaktowa ? "gap-s" : "gap-m")}>
         <div className="flex items-start justify-between gap-m">
@@ -90,9 +93,11 @@ export function PozycjaKoszyka(props: Pelna | Kompaktowa) {
           </p>
         </div>
         {props.wariant === "kompaktowa" ? (
-          <p className="type-label text-text-secondary">
-            {props.etykietaIlosc} {props.ilosc}
-          </p>
+          props.etykietaIlosc && (
+            <p className="type-label text-text-secondary">
+              {props.etykietaIlosc} {props.ilosc}
+            </p>
+          )
         ) : (
           <div className="flex items-center justify-between gap-m">
             {props.licznik}
