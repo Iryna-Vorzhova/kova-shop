@@ -20,9 +20,7 @@ export function FormularzDanych({ poczatkowe }: { poczatkowe?: DaneKasy }) {
     const p = poczatkowe?.[pole];
     return typeof p === "string" ? p : "";
   };
-  const [naFirme, ustawNaFirme] = useState(
-    Boolean(stan?.wartosci.naFirme ?? poczatkowe?.naFirme),
-  );
+  const [naFirme, ustawNaFirme] = useState(Boolean(stan?.wartosci.naFirme ?? poczatkowe?.naFirme));
   const b = (pole: string) => stan?.bledy[pole];
 
   return (

@@ -283,6 +283,7 @@ export type Database = {
           nip: string | null;
           number: string;
           paid_at: string | null;
+          payment_label: string | null;
           payment_provider: string | null;
           payment_reference: string | null;
           phone: string | null;
@@ -309,6 +310,7 @@ export type Database = {
           nip?: string | null;
           number?: string;
           paid_at?: string | null;
+          payment_label?: string | null;
           payment_provider?: string | null;
           payment_reference?: string | null;
           phone?: string | null;
@@ -334,6 +336,7 @@ export type Database = {
           nip?: string | null;
           number?: string;
           paid_at?: string | null;
+          payment_label?: string | null;
           payment_provider?: string | null;
           payment_reference?: string | null;
           phone?: string | null;
@@ -801,6 +804,7 @@ export type Database = {
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       lowest_price_30d: { Args: { p_variant_id: string }; Returns: number };
+      oplac_zamowienie: { Args: { p_order: string; p_reference: string }; Returns: boolean };
       rate_limit_hit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;

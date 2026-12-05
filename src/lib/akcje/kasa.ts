@@ -34,10 +34,7 @@ export async function zapiszDane(_p: BledyFormularza, form: FormData): Promise<B
   redirect("/checkout/dostawa");
 }
 
-export async function zapiszDostawe(
-  _p: BledyFormularza,
-  form: FormData,
-): Promise<BledyFormularza> {
+export async function zapiszDostawe(_p: BledyFormularza, form: FormData): Promise<BledyFormularza> {
   const wejscie = {
     metoda: String(form.get("metoda") ?? ""),
     paczkomat: String(form.get("paczkomat") ?? ""),

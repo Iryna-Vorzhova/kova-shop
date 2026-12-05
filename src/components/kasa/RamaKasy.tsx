@@ -71,7 +71,11 @@ export function RamaKasy({ krok, widok, dostawa, children }: Props) {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-m px-l py-l [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-s type-label text-text-primary">
             Pokaż zamówienie ({widok.produkty})
-            <Ikona nazwa="chevron-down" rozmiar={16} className="transition-transform group-open:rotate-180" />
+            <Ikona
+              nazwa="chevron-down"
+              rozmiar={16}
+              className="transition-transform group-open:rotate-180"
+            />
           </span>
           <span className="type-h4 text-text-primary">{formatujCene(razem)}</span>
         </summary>
