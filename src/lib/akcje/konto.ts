@@ -89,25 +89,20 @@ export async function wyslijLinkLogowania(
 // ─── Rejestracja ──────────────────────────────────────────────────────────────
 
 const rejestracja = z.object({
-  imie: z.string().trim().min(1, K.imie).max(100, K.imie),
   email,
   haslo: z.string().min(MIN_HASLO, K.hasloKrotkie).max(72, K.hasloDlugie),
-  zgoda: z.literal("on", { error: K.zgoda }),
 });
 
-export type PoleRejestracji = "imie" | "email" | "haslo" | "zgoda";
+// Figma 1093:8668: e-mail, hasło i opcjonalna zgoda na porady. Regulamin akceptuje się
+// samym założeniem konta (notka pod przyciskiem), imię uzupełnia się w Danych konta.
+export type PoleRejestracji = "email" | "haslo";
 
 export async function zarejestruj(
   _: StanFormularza<PoleRejestracji>,
   dane: FormData,
 ): Promise<StanFormularza<PoleRejestracji>> {
-  const wartosci = { imie: tekst(dane, "imie"), email: tekst(dane, "email").trim() };
-  const w = rejestracja.safeParse({
-    imie: wartosci.imie,
-    email: wartosci.email,
-    haslo: tekst(dane, "haslo"),
-    zgoda: dane.get("zgoda") ?? undefined,
-  });
+  const wartosci = { email: tekst(dane, "email").trim() };
+  const w = rejestracja.safeParse({ email: wartosci.email, haslo: tekst(dane, "haslo") });
   if (!w.success) {
     const bledy: Partial<Record<PoleRejestracji, string>> = {};
     for (const b of w.error.issues) bledy[b.path[0] as PoleRejestracji] ??= b.message;
@@ -120,7 +115,10 @@ export async function zarejestruj(
   const { error } = await supabase.auth.signUp({
     email: w.data.email,
     password: w.data.haslo,
-    options: { data: { first_name: w.data.imie }, emailRedirectTo: powrot("/konto") },
+    options: {
+      data: { marketing_consent: dane.get("porady") === "on" },
+      emailRedirectTo: powrot("/konto"),
+    },
   });
   if (error) {
     if (error.code === "weak_password") {
@@ -133,6 +131,26 @@ export async function zarejestruj(
     return { status: "blad", wartosci, komunikat: K.ogolny };
   }
   return { status: "wyslano", email: w.data.email };
+}
+
+/** „Wyślij link jeszcze raz” na ekranie „Sprawdź skrzynkę” (Figma 1093:9013). */
+export async function wyslijPotwierdzenieRaz(
+  _: StanFormularza<"email">,
+  dane: FormData,
+): Promise<StanFormularza<"email">> {
+  const e = email.safeParse(tekst(dane, "email").trim());
+  if (!e.success) return { status: "blad", komunikat: K.ogolny };
+  if (!(await wLimicie("potwierdzenie-ponownie", 3, 3600))) {
+    return { status: "blad", komunikat: K.limit };
+  }
+  const supabase = await klientSerwera();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: e.data,
+    options: { emailRedirectTo: powrot("/konto") },
+  });
+  if (error && error.status === 429) return { status: "blad", komunikat: K.limit };
+  return { status: "wyslano", email: e.data };
 }
 
 // ─── Reset hasła ──────────────────────────────────────────────────────────────

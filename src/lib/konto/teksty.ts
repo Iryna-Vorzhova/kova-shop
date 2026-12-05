@@ -5,14 +5,12 @@ export const MIN_HASLO = 8;
 
 export const KOMUNIKATY_KONTA = {
   email: "Podaj poprawny adres e-mail.",
-  imie: "Podaj imię.",
   hasloPuste: "Wpisz hasło.",
   hasloKrotkie: `Hasło musi mieć co najmniej ${MIN_HASLO} znaków.`,
   hasloDlugie: "Hasło może mieć do 72 znaków.",
   hasloSlabe: "To hasło jest zbyt łatwe. Dodaj cyfry albo znaki specjalne.",
   hasloRozne: "Hasła się różnią.",
   hasloTakieSamo: "Nowe hasło musi być inne niż poprzednie.",
-  zgoda: "Zaakceptuj Regulamin i Politykę prywatności.",
   zleDane: {
     tytul: "Zły e-mail albo hasło.",
     opis: "Sprawdź, czy nie masz włączonego Caps Locka. Możesz też zalogować się linkiem na maila.",
@@ -26,5 +24,6 @@ export const KOMUNIKATY_KONTA = {
     opis: "Poproś o nowy link do zmiany hasła.",
   },
   limit: { tytul: "Za dużo prób.", opis: "Spróbuj za kilka minut." },
+  wyslanoPonownie: { tytul: "Wysłane.", opis: "Nowy link jest już w drodze." },
   ogolny: { tytul: "Coś poszło nie tak.", opis: "Spróbuj za chwilę." },
 } as const;

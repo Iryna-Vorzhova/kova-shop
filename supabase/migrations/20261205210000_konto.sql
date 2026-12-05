@@ -28,3 +28,22 @@ revoke execute on function public.dolacz_zamowienia_goscia() from public, anon, 
 create trigger auth_dolacz_zamowienia
   after insert or update of email_confirmed_at on auth.users
   for each row execute function public.dolacz_zamowienia_goscia();
+
+-- Rejestracja (Figma 1093:8668): opcjonalna zgoda „Wysyłajcie mi porady treningowe i nowości”
+-- przychodzi w metadanych konta — profil zapisuje ją od razu.
+create or replace function public.utworz_profil()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, first_name, marketing_consent)
+  values (
+    new.id,
+    nullif(new.raw_user_meta_data ->> 'first_name', ''),
+    coalesce((new.raw_user_meta_data ->> 'marketing_consent')::boolean, false)
+  );
+  return new;
+end;
+$$;
