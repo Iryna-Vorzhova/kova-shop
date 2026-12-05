@@ -1,0 +1,93 @@
+import { expect, test, type Page } from "@playwright/test";
+import { naruszeniaDostepnosci, zrzut } from "./pomocnicy";
+
+// Faza 5: Dobór wagi (/dobierz-wage → /dobierz-wage/wynik).
+// W CI nie ma klucza Anthropic, więc wynik liczą zapasowe reguły — ścieżka bez AI też jest testowana.
+
+async function sprawdzKrok(page: Page, nazwa: string, projekt: string) {
+  expect(await naruszeniaDostepnosci(page)).toEqual([]);
+  await zrzut(page, nazwa, projekt);
+}
+
+test.describe("dobór wagi", () => {
+  test.beforeEach(async ({ context, baseURL }) => {
+    await context.addCookies([{ name: "kova_zgoda", value: "odrzucona", url: baseURL! }]);
+  });
+
+  test("cała ścieżka: wstęp, 3 pytania, wynik, koszyk", async ({ page }, testInfo) => {
+    const projekt = testInfo.project.name;
+    const odpowiedz = await page.goto("/dobierz-wage");
+    expect(odpowiedz?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Znajdźmy twoją wagę.");
+    await sprawdzKrok(page, "dobor-1-wstep", projekt);
+
+    await page.getByRole("button", { name: "Zaczynamy" }).click();
+
+    // Pytanie 1: „Dalej” nieaktywne do wyboru; fokus na nagłówku pytania.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Jak często teraz trenujesz?");
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+    const dalej = page.getByRole("button", { name: "Dalej" });
+    await expect(dalej).toBeDisabled();
+    await page.getByRole("radio", { name: "2–3 razy w tygodniu" }).click();
+    await expect(page.getByRole("radio", { name: "2–3 razy w tygodniu" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await sprawdzKrok(page, "dobor-2-pytanie-1", projekt);
+    await dalej.click();
+
+    // Pytanie 2: wybór strzałkami (radiogroup), „← Wstecz” wraca z zachowaną odpowiedzią.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Jakie masz doświadczenie z kettlebellem?",
+    );
+    await page.getByRole("radio", { name: "Żadne" }).click();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("radio", { name: "Kilka prób" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await page.keyboard.press("ArrowUp");
+    await sprawdzKrok(page, "dobor-3-pytanie-2", projekt);
+    await page.getByRole("button", { name: "← Wstecz" }).click();
+    await expect(page.getByRole("radio", { name: "2–3 razy w tygodniu" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await page.getByRole("button", { name: "Dalej" }).click();
+    await expect(page.getByRole("radio", { name: "Żadne" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await page.getByRole("button", { name: "Dalej" }).click();
+
+    // Pytanie 3 z polem na notatkę.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Na czym zależy ci najbardziej?",
+    );
+    await page.getByRole("radio", { name: "Więcej siły" }).click();
+    await page.getByLabel("Coś, o czym warto wiedzieć? (opcjonalnie)").fill("bolące kolano");
+    await sprawdzKrok(page, "dobor-4-pytanie-3", projekt);
+    await page.getByRole("button", { name: "Pokaż moją wagę" }).click();
+
+    // Wynik (bez klucza: zapasowe reguły → 8 kg).
+    await page.waitForURL("**/dobierz-wage/wynik");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Wybierz \d+ kg\./);
+    await expect(
+      page.getByText("To podpowiedź, nie porada medyczna.", { exact: false }),
+    ).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await sprawdzKrok(page, "dobor-6-wynik", projekt);
+
+    await page.getByRole("button", { name: /Dodaj \d+ kg do koszyka/ }).click();
+    await expect(page.getByText("Dodano do koszyka.")).toBeVisible();
+
+    await page.getByRole("link", { name: "↺ Zacznij od nowa" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Znajdźmy twoją wagę.");
+  });
+
+  test("wynik bez odpowiedzi wraca do wstępu", async ({ page }) => {
+    await page.goto("/dobierz-wage/wynik");
+    await page.waitForURL("**/dobierz-wage");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Znajdźmy twoją wagę.");
+  });
+});
