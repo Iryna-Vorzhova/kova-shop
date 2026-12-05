@@ -118,7 +118,7 @@ async function Tresc({ params, searchParams }: PageProps<"/konto/zamowienia/[num
         </ol>
       </section>
 
-      <div className="flex flex-col gap-s md:flex-row md:items-stretch">
+      <div className="flex flex-col gap-s md:flex-row md:items-start">
         <section className="flex min-w-0 flex-1 flex-col gap-m rounded-tile bg-surface-card px-l py-xl md:p-2xl">
           <h2 className="type-label text-text-secondary">W paczce</h2>
           <ul>

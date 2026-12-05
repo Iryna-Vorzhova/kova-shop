@@ -95,7 +95,7 @@ async function Tresc({ params, searchParams }: PageProps<"/konto/zamowienia/[num
             opisWariantu={[pozycja.opis, `dostarczona ${dostarczona}`].filter(Boolean).join(" · ")}
             cena={pozycja.cenaSztuki}
             ilosc={1}
-            className="border-t-0 py-0"
+            className="pb-0"
           />
         </>
       }

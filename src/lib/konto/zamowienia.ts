@@ -3,6 +3,7 @@ import "server-only";
 import type { StatusZamowienia } from "@/components/procesy/zamowienie";
 import { dzienDostawy, metodaDostawy, type IdDostawy } from "@/lib/kasa/dostawa";
 import { klientSerwera } from "@/lib/supabase/serwer";
+import { io } from "next/cache";
 
 // Zamówienia w Moim koncie. Czytane klientem z sesją (RLS) i dodatkowo filtrowane po user_id —
 // admin przez RLS widzi wszystkie, a w swoim koncie ma widzieć tylko własne.
@@ -158,6 +159,7 @@ export async function planTreningow(): Promise<Trening[]> {
 
 /** Czy zamówienie należy do zalogowanej osoby (RLS + filtr user_id). */
 export async function zamowienieZalogowanego(id: string): Promise<boolean> {
+  await io();
   const supabase = await klientSerwera();
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) return false;

@@ -16,15 +16,15 @@ Teksty maili są **robocze** (Figma nie ma maili) — do akceptacji razem z PR f
 
 ## 2. Supabase → Authentication → Emails → SMTP Settings
 
-| Pole            | Wartość                                   |
-| --------------- | ----------------------------------------- |
-| Enable custom SMTP | włączone                               |
-| Sender email    | `onboarding@resend.dev` (do czasu własnej domeny) |
-| Sender name     | `KOVA`                                    |
-| Host            | `smtp.resend.com`                         |
-| Port            | `465`                                     |
-| Username        | `resend`                                  |
-| Password        | klucz API Resend (wklejasz tylko w panelu Supabase — nie do repo) |
+| Pole               | Wartość                                                           |
+| ------------------ | ----------------------------------------------------------------- |
+| Enable custom SMTP | włączone                                                          |
+| Sender email       | `onboarding@resend.dev` (do czasu własnej domeny)                 |
+| Sender name        | `KOVA`                                                            |
+| Host               | `smtp.resend.com`                                                 |
+| Port               | `465`                                                             |
+| Username           | `resend`                                                          |
+| Password           | klucz API Resend (wklejasz tylko w panelu Supabase — nie do repo) |
 
 Potem w **Authentication → Rate Limits** podnieś „Rate limit for sending emails” (np. 30/h).
 
@@ -78,13 +78,27 @@ Tytuł: `Potwierdź nowy adres.` Tekst: `Kliknij, żeby zmienić e-mail konta na
 ```html
 <div style="background:#f5f5f0;padding:24px 8px;font-family:Helvetica,Arial,sans-serif">
   <div style="max-width:560px;margin:0 auto;background:#fdfdfc;border-radius:8px;padding:40px">
-    <p style="margin:0 0 24px;font-family:Menlo,monospace;font-size:12px;letter-spacing:0.96px;text-transform:uppercase;color:#626260">KOVA</p>
-    <h1 style="margin:0 0 16px;font-size:32px;line-height:40px;font-weight:400;color:#111111">TYTUŁ</h1>
+    <p
+      style="margin:0 0 24px;font-family:Menlo,monospace;font-size:12px;letter-spacing:0.96px;text-transform:uppercase;color:#626260"
+    >
+      KOVA
+    </p>
+    <h1 style="margin:0 0 16px;font-size:32px;line-height:40px;font-weight:400;color:#111111">
+      TYTUŁ
+    </h1>
     <p style="margin:0 0 32px;font-size:16px;line-height:24px;color:#626260">TEKST</p>
-    <a href="LINK" style="display:inline-block;background:#ff4400;color:#111111;padding:12px 20px;border-radius:4px;font-family:Menlo,monospace;font-size:12px;letter-spacing:0.96px;text-transform:uppercase;text-decoration:none">PRZYCISK</a>
-    <p style="margin:32px 0 0;font-size:14px;line-height:20px;color:#626260">Przycisk nie działa? Skopiuj ten adres do przeglądarki:<br>LINK</p>
+    <a
+      href="LINK"
+      style="display:inline-block;background:#ff4400;color:#111111;padding:12px 20px;border-radius:4px;font-family:Menlo,monospace;font-size:12px;letter-spacing:0.96px;text-transform:uppercase;text-decoration:none"
+      >PRZYCISK</a
+    >
+    <p style="margin:32px 0 0;font-size:14px;line-height:20px;color:#626260">
+      Przycisk nie działa? Skopiuj ten adres do przeglądarki:<br />LINK
+    </p>
   </div>
-  <p style="margin:16px 0 0;text-align:center;font-size:12px;line-height:16px;color:#626260">KOVA — projekt demonstracyjny. Pomoc: support@kovakettlebell.com</p>
+  <p style="margin:16px 0 0;text-align:center;font-size:12px;line-height:16px;color:#626260">
+    KOVA — projekt demonstracyjny. Pomoc: support@kovakettlebell.com
+  </p>
 </div>
 ```
 

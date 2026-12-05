@@ -72,38 +72,40 @@ function ZdjecieProfilowe({ dane }: { dane: Dane }) {
 
   return (
     <div className="flex flex-col gap-m">
-      <div className="flex flex-wrap items-center gap-l">
+      <div className="flex items-center gap-l">
         <Awatar inicjaly={dane.inicjaly} src={dane.zdjecie} alt="Twoje zdjęcie profilowe" />
-        <div className="flex flex-wrap items-center gap-m">
-          <input
-            ref={plik}
-            type="file"
-            accept="image/jpeg,image/png"
-            className="sr-only"
-            tabIndex={-1}
-            aria-hidden
-            onChange={(e) => wybrano(e.target.files?.[0])}
-          />
-          <ButtonSplit
-            type="button"
-            wariant="secondary"
-            disabled={trwa}
-            onClick={() => plik.current?.click()}
-          >
-            Dodaj zdjęcie
-          </ButtonSplit>
-          {dane.zdjecie && (
-            <button
+        <div className="flex min-w-0 flex-col gap-s">
+          <div className="flex flex-wrap items-center gap-m">
+            <input
+              ref={plik}
+              type="file"
+              accept="image/jpeg,image/png"
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden
+              onChange={(e) => wybrano(e.target.files?.[0])}
+            />
+            <ButtonSplit
               type="button"
-              className={klasyLinkuTekstowego}
+              wariant="secondary"
               disabled={trwa}
-              onClick={() => startTransition(async () => void (await usunZdjecie()))}
+              onClick={() => plik.current?.click()}
             >
-              Usuń
-            </button>
-          )}
+              Dodaj zdjęcie
+            </ButtonSplit>
+            {dane.zdjecie && (
+              <button
+                type="button"
+                className={klasyLinkuTekstowego}
+                disabled={trwa}
+                onClick={() => startTransition(async () => void (await usunZdjecie()))}
+              >
+                Usuń
+              </button>
+            )}
+          </div>
+          <p className="type-body-s text-text-secondary">JPG albo PNG, do 2 MB.</p>
         </div>
-        <p className="w-full type-body-s text-text-secondary">JPG albo PNG, do 2 MB.</p>
       </div>
       {blad && <Komunikat typ="blad" tytul={blad.tytul} opis={blad.opis} />}
     </div>
@@ -173,7 +175,7 @@ export function FormularzDanych({ dane }: { dane: Dane }) {
         aria-busy={trwa || undefined}
         className="flex flex-col gap-xl"
       >
-        <div aria-live="polite">
+        <div aria-live="polite" className="empty:hidden">
           {stan.komunikat && (
             <Komunikat
               typ={stan.status === "ok" ? "sukces" : "blad"}

@@ -6,12 +6,14 @@ Teksty skopiowane 1:1. „/” w nagłówkach H = druga część w kolorze `text
 ## Wspólne wzorce
 
 **Ekrany auth (Rejestracja, sprawdź skrzynkę, Reset, Nowe hasło)** — desktop:
+
 - `Bento — konto`: pt `space/section` (160), pb `space/4xl` (64), wyśrodkowane.
 - `Kafel — formularz`: 640 px, bg `surface/card`, padding `space/xl` (32), radius `radius/tile` (8); wewnątrz `Kolumna` 400 px, gap `space/xl` (32).
 - Nagłówek: H2 (Space Grotesk 48/56, -2%), druga część `text/muted`. Lead: Body L `text/secondary`. Notki: Body S `text/secondary`.
 - Button — split na pełną szerokość kolumny (400).
 
 **Ekrany konta (desktop)** — `Bento — konto` (pt 160 w `Treść`, gap `space/s` 8):
+
 - `Kafel — menu konta` 320 px, px `space/l` (24), py `space/xl` (32), gap `space/xl`, bg `surface/card`, radius tile.
   - Nagłówek: `Awatar` 56 px (inicjały „AN”, bg `surface/accent`, Space Grotesk Medium 16,8) + „Cześć, Anna.” (H4: Space Grotesk Medium 24/32) + „anna@email.com” (Body S `text/secondary`), gap `space/m`, pl `space/s`.
   - `Menu` (gap `space/xs` 4): `Menu konta — pozycja` „Zamówienia”, „Mój plan 30 dni”, „Dane konta”; `Menu konta — grupa` „Pomoc” (stan Zwinięta, chevron-down).
@@ -25,6 +27,7 @@ Teksty skopiowane 1:1. „/” w nagłówkach H = druga część w kolorze `text
 ---
 
 ## Logowanie — mobile 1093:8501 (desktop już zrobiony)
+
 - Ta sama struktura co desktop: Zakładki → nagłówek („Welcome message”) → E-mail + Pole hasła → Button — split → Divider → magic link (Button — split + „Link działa przez godzinę. Bez hasła.”) → blok gościa (tekst + Link tekstowy).
 - `Kafel — formularz` na całą szerokość (374, margines 8), padding `space/m` (16), kolumna 342; kafel zaczyna się 96 px pod górą `Treść` (pod pigułką nav).
 - Nagłówek 80 px wysokości = 2 linie Mobile H2/H3 (24–32 px zamiast 48).
@@ -33,9 +36,11 @@ Teksty skopiowane 1:1. „/” w nagłówkach H = druga część w kolorze `text
 ---
 
 ## Rejestracja — 1093:8668 / 1093:8848
+
 Layout: wspólny wzorzec auth. Kolumna gap 32; blok pól gap `space/l` (24); blok „Co daje konto” pt `space/s`.
 
 Teksty (kolejność):
+
 - `Zakładki` (aktywna = Druga): „Zaloguj się” | **„Załóż konto”** (aktywna: bg `surface/card` + obrys `border/default`, tło grupy `surface/page`, Label).
 - H2: „Załóż konto. ” / „Zajmie minutę.”
 - `Pole tekstowe`: etykieta „E-mail”, wartość przykładowa „anna@email.com”.
@@ -55,7 +60,9 @@ Mobile: kafel full width, padding 16; nagłówek 2 linie (80 px); etykieta check
 ---
 
 ## Rejestracja — sprawdź skrzynkę — 1093:9013 / 1093:9160
+
 Layout: wzorzec auth.
+
 - Ikona `mark_email_read` 56 px (Material Symbols Outlined).
 - H2: „Prawie gotowe. ” / „Sprawdź skrzynkę.”
 - Body L `text/secondary`: „Wysłaliśmy maila na anna@email.com. Kliknij link w środku, żeby potwierdzić adres. Link działa przez 24 godziny.” (adres = dynamiczny)
@@ -69,7 +76,9 @@ Mobile: full width, padding 16; nagłówek 80 px (2 linie); teksty bez zmian.
 ---
 
 ## Reset hasła — 1093:9292 / 1093:9447
+
 Layout: wzorzec auth.
+
 - `Link tekstowy`: „← Wróć do logowania”
 - H2: „Nie pamiętasz hasła? ” / „Zdarza się.”
 - Body L `text/secondary`: „Wpisz e-mail, a wyślemy ci link do ustawienia nowego hasła.”
@@ -83,7 +92,9 @@ Mobile: jak wyżej (full width, padding 16, nagłówek 2 linie); teksty bez zmia
 ---
 
 ## Nowe hasło — 1093:9586 / 1093:9750
+
 Layout: wzorzec auth; pola gap `space/l`.
+
 - H2: „Ustaw nowe hasło. ” / „I wracaj do treningu.”
 - `Pole hasła` (pokazLink = false): etykieta „Nowe hasło”, komunikat „Minimum 8 znaków.”
 - `Pole hasła` (pokazLink = false): etykieta „Powtórz hasło”, komunikat „Wpisz to samo hasło jeszcze raz.”
@@ -96,7 +107,9 @@ Mobile: full width, padding 16, nagłówek 2 linie; teksty bez zmian.
 ---
 
 ## Moje konto — start (tylko mobile) — 1135:16668; widok admina 1137:16678
+
 Ekran startowy `/konto` na mobile (na desktopie odpowiednikiem jest Zamówienia z menu po lewej).
+
 - `Kafel — powitanie` (px 24, py 32): `Awatar` 56 („AN”) + Mobile H3 „Cześć, Anna. ” / „Co dziś robimy?” + Body S `text/secondary` „anna@email.com”.
 - `Kafel — ostatnie zamówienie` (padding 24, gap 8):
   - Label `text/secondary`: „Ostatnie zamówienie”
@@ -116,7 +129,9 @@ Zdjęcia: brak.
 ---
 
 ## Zamówienia — 1103:10567 / 1103:10771
+
 Menu: aktywna „Zamówienia”.
+
 - `Kafel — progres` (gradient `Ślady/Gradient/Żeliwo → Iskra`: #111 14% → #992900 54% → #FF4500 86%, ~169°; padding 40, gap `space/l`):
   - H3 `text/inverse`: „Czas na cięższą wagę? ” / „15% taniej.” (`text/inverse-muted`)
   - Body `text/inverse-muted`: „Masz już KOVA, więc kolejną wagę kupisz taniej. Kod PROGRES15 działa przez 30 dni.”
@@ -133,6 +148,7 @@ Menu: aktywna „Zamówienia”.
 Komponenty: Menu konta (pozycja/grupa), Awatar, Button — split (Primary), Wiersz zamówienia (Desktop/Mobile), Plakietka (Świt/Żeliwo), Link tekstowy.
 Zdjęcia: brak (gradient z CSS).
 Mobile:
+
 - Brak menu; `Kafel — powrót` „← Moje konto” u góry, `Kafel — wyloguj` „Wyloguj” na dole.
 - Progres: H3 24/32, gradient ~146°, przycisk na pełną szerokość.
 - Brak rzędu nagłówków kolumn. `Wiersz zamówienia` Mobile = karta: linia 1 numer + plakietka (space-between), linia 2 data (secondary) + kwota (space-between), linia 3 link „Zobacz zamówienie →”; gap 8, py 16, border-t.
@@ -140,7 +156,9 @@ Mobile:
 ---
 
 ## Zamówienia — brak zamówień — 1103:12706 / 1103:12872
+
 Menu: aktywna „Zamówienia”. Kolumna zawiera tylko jeden kafel (bez kafla progres).
+
 - `Kafel — zamówienia` (card, padding 40, gap 24):
   - H3: „Twoje zamówienia. ” / „Jeszcze pusto.”
   - Body L `text/secondary`: „Twój pierwszy kettlebell jest o jedno kliknięcie stąd. Nie wiesz, jaką wagę wybrać? Quiz zajmie minutę.”
@@ -152,7 +170,9 @@ Mobile: powrót/wyloguj jak wyżej; przyciski jeden pod drugim na pełną szerok
 ---
 
 ## Szczegóły zamówienia — 1103:10951 / 1103:11178
+
 Menu: aktywna „Zamówienia”.
+
 - `Kafel — status` (card, padding 40, gap `space/xl`):
   - `Link tekstowy`: „← Wszystkie zamówienia”
   - H2: „Zamówienie #KV-10482. ” / „W drodze.”; Body `text/secondary`: „Wysłane 12 listopada. Kurier dostarczy je w czwartek, 14 listopada.”
@@ -177,8 +197,10 @@ Mobile: powrót/wyloguj; nagłówek 2–3 linie, przycisk „Śledź paczkę” 
 ---
 
 ## Wymiana wagi — 1103:11386 / 1103:11620
+
 Menu: aktywna „Zamówienia” (zakładam — patrz pytania).
 `Bento — wymiana` (gap 8): formularz FILL (688) + `Kafel — jak to działa` 400 px.
+
 - `Kafel — formularz wymiany` (card, padding 40, gap `space/xl`):
   - `Link tekstowy`: „← Zamówienie #KV-10482”
   - H2: „Na jaką wagę ” / „wymieniamy?”; Body L `text/secondary`: „Wybierz nową wagę i dzień odbioru obecnej. Nową wysyłamy od razu — nie czekasz na zwrot.”
@@ -201,7 +223,9 @@ Mobile: powrót/wyloguj; „Co dalej” pod formularzem; segmenty wagi 4 w rzęd
 ---
 
 ## Mój plan 30 dni — 1103:11835 / 1103:12087
+
 Menu: aktywna „Mój plan 30 dni” (zakładam).
+
 - `Kafel — plan` (card, padding 40, gap 24):
   - H2: „Pierwsze 30 dni. ” / „Trening 6 z 12.”
   - Label: „Postęp” (`text/secondary`) … „5 z 12” (`text/primary`); `Pasek postępu` 8 px, radius 4, tor `progress/track`, wypełnienie `progress/done` (423/1016 ≈ 5/12).
@@ -221,14 +245,17 @@ Menu: aktywna „Mój plan 30 dni” (zakładam).
 
 Komponenty: Pasek postępu, Button — split, Trening — kafel (Ukończony/Dziś/Zablokowany).
 Zdjęcia:
+
 - `Wideo` 1103:11874 (desktop 400×240) / 1103:12115 (mobile 326×200): dwie osoby w siłowni podnoszą kettlebelle nad głowę (jednorącz). → `public/zdjecia/konto/plan-trening-dzis-wideo.jpg` (3840×2160; plik z Figmy to JPEG, więc rozszerzenie .jpg).
-Mobile: powrót/wyloguj; wideo nad tekstem (326×200); przycisk pełna szer.; siatka treningów 2 kolumny (159 px), 6 rzędów.
+  Mobile: powrót/wyloguj; wideo nad tekstem (326×200); przycisk pełna szer.; siatka treningów 2 kolumny (159 px), 6 rzędów.
 
 ---
 
 ## Dane konta — 1103:12317 / 1103:12521
+
 Menu: aktywna „Dane konta” (zakładam).
 `Bento — dane` (gap 8): `Kafel — dane konta` FILL (728) + `Kafel — stany` 360 px.
+
 - `Kafel — dane konta` (card, padding 40, gap `space/xl`):
   - H2: „Dane konta. ” / „Wszystko w jednym miejscu.”
   - `Zdjęcie profilowe` (gap 24): `Awatar` 80 px (Inicjały „AN”, H4) + [`Button — split` Secondary „Dodaj zdjęcie” + `Link tekstowy` „Usuń” (gap 16)] + Body S `text/secondary` „JPG albo PNG, do 2 MB.”
@@ -246,20 +273,24 @@ Mobile: powrót/wyloguj; nagłówek 3 linie; „Dodaj zdjęcie” 222 px — lin
 ---
 
 ## Zamówienia — widok admina (desktop) — 1137:16629
+
 Identyczny jak Zamówienia, różnice tylko w `Kafel — menu konta` (445 → 501 px):
+
 - W dolnej sekcji (border-t, pt 8, gap 8) **nad** „Wyloguj” wiersz `Panel admina (tylko rola admin)`: bg `surface/inverse`, radius 4, pr 12; `Menu konta — pozycja` „Panel admina” (`text/inverse`) + `Plakietka` Iskra „Admin”.
 - Mobile odpowiednik: patrz Moje konto — widok admina (1137:16678), wiersz z dodatkową strzałką →.
 
 ---
 
 ## Zdjęcia — podsumowanie
-| Plik | Node | Slot | Co |
-|---|---|---|---|
+
+| Plik                                               | Node                    | Slot                                                                | Co                                   |
+| -------------------------------------------------- | ----------------------- | ------------------------------------------------------------------- | ------------------------------------ |
 | `public/zdjecia/konto/plan-trening-dzis-wideo.jpg` | 1103:11874 / 1103:12115 | Mój plan — Kafel dziś, Wideo 400×240 (mobile 326×200), object-cover | Para w siłowni, kettlebell nad głową |
 
 Pozostałe rastry = zdjęcia produktów w `Pozycja koszyka` (z bazy), nie pobierane. Ikony = Material Symbols (już w projekcie / do dodania: mark_email_read, visibility, check-circle-outline, error, lock, play_arrow, chevron-down/up, arrow-right, check).
 
 ## Pytania / niejasności
+
 1. **Mój plan**: nagłówek „Trening 6 z 12.” vs pasek „5 z 12” — celowe (5 ukończonych, 6. dziś)? Do jakiej liczby odnosić tekst?
 2. **Pozycja koszyka** w Szczegółach: wariant „Czarny mat · 1 szt.” i jednocześnie linia „Ilość: 1” (domyślna z komponentu) — pokazujemy oba, czy usunąć „Ilość: 1”? Obie pozycje mają nazwę „KOVA Kettlebell 16 kg” i 519 zł — to dane przykładowe.
 3. **Wymiana — Pozycja koszyka** pokazuje „519 zł” i „Ilość: 1” — czy cena ma być widoczna w kontekście wymiany?

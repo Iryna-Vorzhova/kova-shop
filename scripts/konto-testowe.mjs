@@ -11,7 +11,9 @@ const klucz = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const email = process.env.KOVA_E2E_EMAIL;
 const haslo = process.env.KOVA_E2E_HASLO;
 if (!url || !klucz || !email || !haslo) {
-  console.error("Brak NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, KOVA_E2E_EMAIL albo KOVA_E2E_HASLO.");
+  console.error(
+    "Brak NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, KOVA_E2E_EMAIL albo KOVA_E2E_HASLO.",
+  );
   process.exit(1);
 }
 const db = createClient(url, klucz, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -38,7 +40,11 @@ if (process.argv.includes("--usun")) {
 }
 
 if (!konto) {
-  const { data, error } = await db.auth.admin.createUser({ email, password: haslo, email_confirm: true });
+  const { data, error } = await db.auth.admin.createUser({
+    email,
+    password: haslo,
+    email_confirm: true,
+  });
   if (error) throw error;
   konto = data.user;
 } else {
@@ -126,4 +132,6 @@ await db
   .update({ created_at: new Date(teraz - 1 * DZIEN).toISOString() })
   .eq("order_id", wyslane.id);
 
-console.log(`Konto testowe gotowe: ${email}. Zamówienia: #${dostarczone.number}, #${wyslane.number}.`);
+console.log(
+  `Konto testowe gotowe: ${email}. Zamówienia: #${dostarczone.number}, #${wyslane.number}.`,
+);

@@ -104,7 +104,7 @@ export function FormularzWymiany({
               setDzien(d);
               setZmianaPo(stan);
             }}
-            className="grid grid-cols-2 gap-xs md:flex md:flex-wrap [&>button]:w-auto md:[&>button]:px-m"
+            className="grid grid-cols-2 gap-xs md:grid-cols-4 [&>button]:w-auto"
           />
           {bledy?.dzien && (
             <p role="alert" className="type-body-s text-feedback-error-text">

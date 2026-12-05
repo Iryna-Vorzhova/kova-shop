@@ -1,5 +1,6 @@
 import "server-only";
 
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { klientSerwera } from "@/lib/supabase/serwer";
@@ -25,6 +26,8 @@ export type Uzytkownik = {
 };
 
 export const pobierzUzytkownika = cache(async (): Promise<Uzytkownik | null> => {
+  // Klient Auth czyta Date.now() (ważność tokenu) — najpierw io(), żeby to było w czasie żądania.
+  await io();
   const supabase = await klientSerwera();
   const { data } = await supabase.auth.getUser();
   const u = data.user;
