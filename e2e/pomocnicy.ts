@@ -7,9 +7,16 @@ const ZNANE_DO_DECYZJI = [
   "line-through", // Segment wagi — Niedostępny (text/muted na Betonie, 3,66)
   "Trening 6", // Trening — kafel — Zablokowany (text/muted, 3,66)
   "Zablokowany",
+  "text-text-muted.p-m.border", // Trening — kafel — Zablokowany w siatce planu (selektor axe)
   "Dostarczone", // Etap zamówienia — Przed (text/muted, 3,66)
   "<del", // Stara cena (text/muted na Kredzie, 3,93)
   "text-feedback-error-text", // feedback/error/text na feedback/error/surface (3,94)
+  // Moje konto (faza 7): nagłówki kolumn listy zamówień i druga część powitania — text/muted (3,66)
+  "<span>Zamówienie</span>",
+  "<span>Data</span>",
+  "<span>Status</span>",
+  "<span>Razem</span>",
+  "Co dziś robimy?",
 ];
 
 /** Naruszenia WCAG 2.2 AA (axe) poza znanymi przypadkami z decyzji E1. */
@@ -44,3 +51,6 @@ export async function zrzut(page: Page, nazwa: string, projekt: string) {
   await page.waitForLoadState("networkidle");
   await page.screenshot({ path: `zrzuty/${nazwa}-${projekt}.png`, fullPage: true });
 }
+
+/** Sesja konta testowego (e2e/konto.setup.ts), wspólna dla projektów desktop i mobile. */
+export const SESJA_KONTA = "test-results/.sesja-konta.json";

@@ -43,6 +43,9 @@ export function FormularzWymiany({
   const [stan, akcja, trwa] = useActionState(zglosWymiane.bind(null, numer), START);
   const [wariant, setWariant] = useState<string>();
   const [dzien, setDzien] = useState<string>(dni[0]?.wartosc ?? "");
+  // Błąd z serwera znika, gdy po nim zmienisz wybór (do kolejnego wysłania).
+  const [zmianaPo, setZmianaPo] = useState<object | null>(null);
+  const bledy = zmianaPo === stan ? undefined : stan.bledy;
   const wybrana = opcje.find((o) => o.wariant === wariant);
   const wybranyDzien = dni.find((d) => d.wartosc === dzien);
 
@@ -72,12 +75,15 @@ export function FormularzWymiany({
               dostepna: o.dostepna,
             }))}
             wartosc={wariant}
-            onZmiana={(w) => setWariant(w)}
+            onZmiana={(w) => {
+              setWariant(w);
+              setZmianaPo(stan);
+            }}
             className="grid grid-cols-4 gap-xs [&>button]:w-auto"
           />
-          {stan.bledy?.wariant ? (
+          {bledy?.wariant ? (
             <p role="alert" className="type-body-s text-feedback-error-text">
-              {stan.bledy.wariant}
+              {bledy.wariant}
             </p>
           ) : wybrana ? (
             <p className="type-body-s text-text-secondary" aria-live="polite">
@@ -94,12 +100,15 @@ export function FormularzWymiany({
             etykieta={`Kiedy kurier ma odebrać ${staraWaga} kg?`}
             opcje={dni.map((d) => ({ wartosc: d.wartosc, etykieta: d.etykieta }))}
             wartosc={dzien}
-            onZmiana={setDzien}
+            onZmiana={(d) => {
+              setDzien(d);
+              setZmianaPo(stan);
+            }}
             className="grid grid-cols-2 gap-xs md:flex md:flex-wrap [&>button]:w-auto md:[&>button]:px-m"
           />
-          {stan.bledy?.dzien && (
+          {bledy?.dzien && (
             <p role="alert" className="type-body-s text-feedback-error-text">
-              {stan.bledy.dzien}
+              {bledy.dzien}
             </p>
           )}
         </div>

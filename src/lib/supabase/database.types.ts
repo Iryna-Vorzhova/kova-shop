@@ -322,6 +322,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["status_zamowienia"];
           subtotal_grosze: number;
           total_grosze: number;
+          tracking_url?: string | null;
           updated_at?: string;
           user_id?: string | null;
         };
