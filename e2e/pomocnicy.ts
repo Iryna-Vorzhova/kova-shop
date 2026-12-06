@@ -17,6 +17,15 @@ const ZNANE_DO_DECYZJI = [
   "<span>Status</span>",
   "<span>Razem</span>",
   "Co dziś robimy?",
+  // Panel admina (faza 8): nagłówki kolumn tabel — text/muted (3,66), jak w Moim koncie
+  'w-75">Produkt<',
+  'w-30">Cena<',
+  'w-35">Stan<',
+  'w-35">Status<',
+  'w-31">Zamówienie<',
+  'w-48">Klient<',
+  'w-31">Data<',
+  'w-25">Razem<',
 ];
 
 /** Naruszenia WCAG 2.2 AA (axe) poza znanymi przypadkami z decyzji E1. */
@@ -54,3 +63,4 @@ export async function zrzut(page: Page, nazwa: string, projekt: string) {
 
 /** Sesja konta testowego (e2e/konto.setup.ts), wspólna dla projektów desktop i mobile. */
 export const SESJA_KONTA = "test-results/.sesja-konta.json";
+export const SESJA_ADMINA = "test-results/.sesja-admina.json";
