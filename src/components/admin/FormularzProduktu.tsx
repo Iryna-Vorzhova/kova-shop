@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Komunikat } from "@/components/formularze/Komunikat";
 import { ListaRozwijana } from "@/components/formularze/ListaRozwijana";
 import { PoleTekstowe } from "@/components/formularze/PoleTekstowe";
@@ -48,6 +48,21 @@ const NAZWY_ZMIAN: Record<keyof Pola, string> = {
   stan: "stan magazynu",
   aktywny: "widoczność",
 };
+
+function polaZFormularza(f: FormData): Pola {
+  const t = (k: string) => String(f.get(k) ?? "");
+  const zdjecia = JSON.parse(t("zdjecia") || "[]") as Omit<ZdjecieFormularza, "url">[];
+  return {
+    nazwa: t("nazwa"),
+    slug: t("slug"),
+    opis: t("opis"),
+    cena: t("cena"),
+    cenaPrzed: t("cenaPrzed"),
+    stan: t("stan"),
+    aktywny: f.get("aktywny") === "on",
+    zdjecia: zdjecia.map((z) => ({ ...z, url: "" })),
+  };
+}
 
 function zmiany(a: Pola, b: Pola): string[] {
   return (Object.keys(NAZWY_ZMIAN) as (keyof Pola)[])
@@ -108,14 +123,11 @@ export function FormularzProduktu({
   const [szkic, ustawSzkic] = useState<{ trwa: boolean; blad?: { tytul: string; opis: string } }>({
     trwa: false,
   });
-  const migawka = useRef(pola);
-  migawka.current = pola;
-
   const akcjaSerwera = produkt ? zapiszProdukt.bind(null, produkt.wariantId) : dodajProdukt;
   const [stan, akcja, trwa] = useActionState(async (prev: StanProduktu, dane: FormData) => {
-    const zapis = migawka.current;
     const wynik = await akcjaSerwera(prev, dane);
-    if (wynik.status === "zapisano") ustawPoczatek(zapis);
+    // Po zapisie wysłane wartości stają się nowym punktem odniesienia dla „Niezapisane zmiany”.
+    if (wynik.status === "zapisano") ustawPoczatek(polaZFormularza(dane));
     return wynik;
   }, START);
 
