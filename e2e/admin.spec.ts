@@ -46,15 +46,17 @@ test.describe("panel admina — konto bez roli", () => {
 });
 
 test.describe("panel admina — admin", () => {
-  test.skip(!ADMIN || !existsSync(SESJA_ADMINA), "Brak konta testowego admina");
+  test.skip(!ADMIN, "Brak KOVA_E2E_ADMIN_EMAIL / KOVA_E2E_ADMIN_HASLO");
   test.describe.configure({ mode: "serial" });
 
   let page: Page;
   test.beforeAll(async ({ browser }, info) => {
+    // Sesja powstaje w konto.setup.ts (po zebraniu testów) — bez niej konto admina się nie loguje.
+    test.skip(!existsSync(SESJA_ADMINA), "Konto testowe admina nie loguje się");
     const kontekst = await browser.newContext({ ...info.project.use, storageState: SESJA_ADMINA });
     page = await kontekst.newPage();
   });
-  test.afterAll(async () => page.context().close());
+  test.afterAll(async () => page?.context().close());
 
   test("produkty: lista, szukanie i filtr", async ({}, info) => {
     await page.goto("/admin/produkty");
@@ -128,6 +130,7 @@ test.describe("panel admina — admin", () => {
       .getByRole("link", { name: /Szczegóły/ })
       .first()
       .click();
+    await page.waitForURL(/admin.zamowienia.KV-/, { timeout: 30_000 });
     await expect(page.getByRole("heading", { name: /^Zamówienie #KV-\d+\./ })).toBeVisible();
     await expect(page.getByLabel("Link do śledzenia")).toBeVisible();
     expect(await naruszeniaDostepnosci(page)).toEqual([]);

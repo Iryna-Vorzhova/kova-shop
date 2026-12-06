@@ -49,7 +49,11 @@ export function ListaProduktow({ wiersze }: { wiersze: WierszProduktu[] }) {
             pierwsze="Produkty."
             drugie={podsumowanieListy(wiersze.length, ukryte)}
           />
-          <ButtonSplit href="/admin/produkty/nowy" className="max-md:w-full" pelnaSzerokosc>
+          <ButtonSplit
+            href="/admin/produkty/nowy"
+            className="md:inline-flex md:w-auto md:shrink-0"
+            pelnaSzerokosc
+          >
             Dodaj produkt
           </ButtonSplit>
         </div>
@@ -91,7 +95,7 @@ export function ListaProduktow({ wiersze }: { wiersze: WierszProduktu[] }) {
             Nic nie pasuje do wyszukiwania.
           </p>
         ) : (
-          <ul className="flex flex-col">
+          <ul className="flex flex-col gap-l">
             {widoczne.map((w) => (
               <Wiersz key={w.id} w={w} />
             ))}
