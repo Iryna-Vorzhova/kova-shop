@@ -54,3 +54,4 @@ export async function zrzut(page: Page, nazwa: string, projekt: string) {
 
 /** Sesja konta testowego (e2e/konto.setup.ts), wspólna dla projektów desktop i mobile. */
 export const SESJA_KONTA = "test-results/.sesja-konta.json";
+export const SESJA_ADMINA = "test-results/.sesja-admina.json";
