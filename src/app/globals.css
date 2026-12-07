@@ -74,3 +74,32 @@
 .overflow-hidden:has(.paralaksa) {
   overflow: clip;
 }
+
+/* Wejście elementów przy przewijaniu (komponent Wejscie). Przy ograniczonym ruchu — bez ukrywania. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-wejscie] {
+    transition:
+      opacity 500ms ease-out,
+      translate 500ms ease-out;
+  }
+  [data-wejscie="nie"] {
+    opacity: 0;
+    translate: 0 var(--wejscie-y);
+  }
+}
+
+/* Hero „karty odjeżdżają”: scale 1 → 0.98, od góry hero na górze ekranu do jego dołu na górze ekranu. */
+@keyframes kova-odjazd {
+  to {
+    scale: 0.98;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-odjazd {
+      animation: kova-odjazd linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing;
+    }
+  }
+}

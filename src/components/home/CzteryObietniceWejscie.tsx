@@ -1,7 +1,5 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { Wejscie } from "@/components/ui/Wejscie";
 
 // Karta obietnicy przy wejściu w viewport: translateY 48 → 0, opacity 0 → 1, 500 ms ease-out, raz.
 // Reduced-motion → karta widoczna od razu.
@@ -13,16 +11,9 @@ export function CzteryObietniceWejscie({
   children: ReactNode;
   className?: string;
 }) {
-  const bezRuchu = useReducedMotion();
   return (
-    <motion.li
-      className={className}
-      initial={bezRuchu ? false : { opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-    >
+    <Wejscie jako="li" przesuniecie={48} prog={0.3} className={className}>
       {children}
-    </motion.li>
+    </Wejscie>
   );
 }
