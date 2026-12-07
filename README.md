@@ -5,7 +5,7 @@ z płatnością testową, konto klienta i panel admina.
 
 - **Produkcja:** https://kova-shop-one.vercel.app (płatności w trybie testowym — karta `4242 4242 4242 4242`)
 - **Zasady pracy:** [CLAUDE.md](CLAUDE.md) · **decyzje:** [docs/decyzje.md](docs/decyzje.md) ·
-  **inwentarz Figmy:** [docs/inwentarz.md](docs/inwentarz.md) · **Lighthouse:** [docs/lighthouse.md](docs/lighthouse.md) ·
+  **inwentarz Figmy:** [docs/inwentarz.md](docs/inwentarz.md) · **Lighthouse:** [docs/lighthouse.md](docs/lighthouse.md) · **produkcja:** [docs/produkcja.md](docs/produkcja.md) ·
   **portfolio:** [docs/portfolio.md](docs/portfolio.md)
 
 ## Stack
