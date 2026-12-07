@@ -17,7 +17,7 @@ export const miejscaHome = {
   miejsca: [
     {
       src: "/zdjecia/home/miejsca-pole-mokotowskie.webp",
-      alt: "Dwie osoby trenują z kettlebellem na trawie w parku",
+      alt: "Dłoń chwyta kettlebell stojący na trawie",
       podpis: "16 kg · 18:20",
       miejsce: "Pole Mokotowskie",
       zdanie: "Sobota rano. Jeden kettle, cała trawa.",
