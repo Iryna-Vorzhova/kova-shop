@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Dostawa i zwroty",
   description:
     "Wszystko o tym, jak kettlebell do ciebie dojedzie — i co zrobić, jeśli waga nie pasuje.",
+  alternates: { canonical: "C:/Program Files/Git/pomoc/dostawa" },
 };
 
 const FAKTY: { ikona: NazwaIkony; wartosc: string; opis: string }[] = [

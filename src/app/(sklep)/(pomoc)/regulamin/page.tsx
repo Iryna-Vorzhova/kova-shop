@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Regulamin",
   description:
     "Zasady zakupów w KOVA: zamówienia, płatności, dostawa, zwrot, wymiana i reklamacje.",
+  alternates: { canonical: "C:/Program Files/Git/regulamin" },
 };
 
 export default function StronaRegulaminu() {
