@@ -18,6 +18,10 @@ import { pobierzKafle, pobierzWykonczenia } from "@/lib/katalog";
 // Filtry i sortowanie w adresie (src/components/sklep/filtry.ts) — adres można skopiować i wkleić.
 // searchParams jest dynamiczne (cacheComponents): kafel tytułu z h1 to statyczna powłoka,
 // liczba produktów, filtry i siatka strumieniują się w <Suspense>.
+// Zastępstwem siatki jest widok domyślny (bez filtrów, z katalogu w cache) — trafia do statycznej
+// powłoki, więc pierwsze zdjęcie (LCP) jest w pierwszej porcji HTML. Adres z parametrami (filtry,
+// sortowanie): skrypt w powłoce ukrywa ten widok przed pierwszym malowaniem — bez mignięcia pełnej
+// listy, zanim przyjdzie przefiltrowana.
 
 export const metadata: Metadata = {
   title: "Sklep",
@@ -28,7 +32,9 @@ export const metadata: Metadata = {
 
 type Parametry = Promise<Record<string, string | string[] | undefined>>;
 
-async function dane(searchParams: Parametry) {
+type Dane = Awaited<ReturnType<typeof dane>>;
+
+async function dane(searchParams: Parametry | Record<string, never>) {
   const [parametry, kafle, wykonczenia] = await Promise.all([
     searchParams,
     pobierzKafle(),
@@ -45,7 +51,25 @@ async function LiczbaProduktow({ searchParams }: { searchParams: Parametry }) {
 }
 
 async function Tresc({ searchParams }: { searchParams: Parametry }) {
-  const { kafle, wykonczenia, wagi, stan, wyniki } = await dane(searchParams);
+  return <Widok {...await dane(searchParams)} />;
+}
+
+const UKRYJ_PRZY_FILTRACH =
+  "if(location.search.length>1)document.currentScript.previousElementSibling.style.visibility='hidden'";
+
+/** Widok bez filtrów — zastępstwo w statycznej powłoce (dane z cache, bez searchParams). */
+async function WidokDomyslny() {
+  return (
+    <>
+      <div className="sklep-domyslny contents">
+        <Widok {...await dane({})} />
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: UKRYJ_PRZY_FILTRACH }} />
+    </>
+  );
+}
+
+function Widok({ kafle, wykonczenia, wagi, stan, wyniki }: Dane) {
   return (
     <>
       <FiltrySklepu
@@ -91,7 +115,7 @@ export default function StronaSklepu({ searchParams }: PageProps<"/sklep">) {
         </p>
       </header>
 
-      <Suspense fallback={<div className="min-h-screen" aria-hidden />}>
+      <Suspense fallback={<WidokDomyslny />}>
         <Tresc searchParams={searchParams} />
       </Suspense>
     </div>

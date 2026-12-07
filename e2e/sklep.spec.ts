@@ -20,8 +20,14 @@ async function nazwyProduktow(page: Page) {
 /** Wejście na adres i czekanie na strumieniowaną siatkę (licznik albo stan pusty). */
 async function otworz(page: Page, adres: string) {
   const odpowiedz = await page.goto(adres);
+  await poPodmianie(page);
   await expect(page.getByText(/Wyświetlono \d+ z \d+|0 wyników/)).toBeVisible({ timeout: 15_000 });
   return odpowiedz;
+}
+
+/** Widok domyślny z powłoki (zastępstwo Suspense) zniknął — w DOM jest już właściwa siatka. */
+async function poPodmianie(page: Page) {
+  await expect(page.locator(".sklep-domyslny")).toHaveCount(0, { timeout: 15_000 });
 }
 
 /** Ceny w groszach z „Kettlebell 16 kg, 519 zł”. */
@@ -37,6 +43,7 @@ test.describe("sklep", () => {
   test("status, h1, okruszki i dostępność", async ({ page }) => {
     const odpowiedz = await page.goto("/sklep");
     expect(odpowiedz?.status()).toBe(200);
+    await poPodmianie(page);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toContainText("Sklep.");
     await expect(page).toHaveTitle(/Sklep/);
