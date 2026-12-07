@@ -65,7 +65,7 @@ export function Quiz() {
         {/* Zdjęcie: desktop zawsze, mobile tylko na Wstępie (Figma). */}
         <div
           className={cn(
-            "relative shrink-0 flex-col justify-end overflow-clip rounded-tile p-l md:flex md:min-h-[640px] md:w-[472px]",
+            "relative shrink-0 flex-col justify-end overflow-clip rounded-tile p-l md:flex md:min-h-[640px] md:w-2/5",
             krok === 0 && !trwa ? "flex h-[230px] md:h-auto" : "hidden",
           )}
         >
@@ -75,7 +75,7 @@ export function Quiz() {
             alt=""
             fill
             priority
-            sizes="(min-width: 768px) 472px, 100vw"
+            sizes="(min-width: 768px) 40vw, 100vw"
             className="object-cover"
           />
           <PodpisZdjecia className="relative max-w-full">{zdjecie.podpis}</PodpisZdjecia>

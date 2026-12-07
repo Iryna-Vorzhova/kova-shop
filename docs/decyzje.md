@@ -278,3 +278,10 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Nowe zdjęcia (1169:29374)** — zastępują powtórki: hero klipy 2 i 3, Dobór wagi (pytania 2 i 3, ładowanie),
   Home (Pole Mokotowskie, kafel Plan). Zdjęcia z górami i morzem nieużyte (podpisy mówią o Warszawie).
   Nowe nazwy plików, żeby pamięć podręczna obrazów nie pokazywała starych.
+- **Hero (poprawka)** — klip 2: garaż („16 kg · Garaż · 19:00”, jak w „Miejscach”), klip 3: plank na macie w górach
+  („Mata KOVA · Góry · 7:00”). „Rysy są w cenie”: podpis „12 kg · Boisko w parku · 6:40” (zdjęcie to boisko, nie balkon).
+- **Zobacz z bliska** — kafel na desktopie ma wysokość ekranu (100svh − 16 px, min. 600, maks. 1000), żeby wszystkie
+  punkty były widoczne naraz; pozycje punktów wg nowych współrzędnych z Figmy.
+- **Dobór wagi** — zdjęcie zajmuje 40% szerokości (było stałe 472 px), pytania 60%.
+- **Koszyk, kasa, potwierdzenie zamówienia** — szerokość maks. 1440 px (jak ramki Figmy), wyśrodkowana. Na szerszych
+  ekranach układ wygląda jak w Figmie (lista 944 px + podsumowanie 472 px), pola formularza się nie rozciągają.

@@ -16,9 +16,9 @@ import { RysySaWCenieWejscie } from "./RysySaWCenieWejscie";
 
 const ZDJECIE = {
   src: "/zdjecia/home/rysy-okno.webp",
-  // Alt z kartki 957:2268.
-  alt: "Mężczyzna robi swing kettlebellem 12 kg na balkonie, wieczorem",
-  podpis: "12 kg · Balkon, 9. piętro · 6:40",
+  // Podpis i alt zmienione 7.12.2026 (zdjęcie pokazuje boisko w parku, nie balkon).
+  alt: "Mężczyzna trzyma kettlebell 12 kg na boisku w parku",
+  podpis: "12 kg · Boisko w parku · 6:40",
 };
 const ETYKIETA = "Filozofia KOVA";
 const GORNE = "Żeliwo w jednym kawałku.";

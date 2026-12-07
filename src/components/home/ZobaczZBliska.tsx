@@ -62,7 +62,7 @@ export function ZobaczZBliska({
   return (
     <section id={id} aria-labelledby={`${id}-naglowek`} className={cn("px-s pb-s", className)}>
       <div
-        className="group/scena relative isolate h-120 overflow-hidden rounded-tile bg-surface-inverse [--skala:1.12] motion-reduce:[--skala:1] md:h-250"
+        className="group/scena relative isolate h-120 overflow-hidden rounded-tile bg-surface-inverse [--skala:1.12] motion-reduce:[--skala:1] md:h-[calc(100svh-2*var(--spacing-s))] md:max-h-250 md:min-h-150"
         style={
           {
             containerType: "size",

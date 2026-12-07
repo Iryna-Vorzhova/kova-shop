@@ -40,7 +40,7 @@ async function Tresc({ params }: Props) {
   if (z.status === "oczekuje_na_platnosc" || z.status === "anulowane") {
     const anulowane = z.status === "anulowane";
     return (
-      <div className="px-s pb-s">
+      <div className="mx-auto w-full max-w-360 px-s pb-s">
         <section className="flex flex-col gap-l rounded-tile bg-surface-card p-l md:p-2xl">
           <h1 className="type-h2 text-text-primary">Zamówienie #{z.numer}</h1>
           <Komunikat
@@ -67,7 +67,7 @@ async function Tresc({ params }: Props) {
 
 function Szkielet() {
   return (
-    <div className="flex flex-col gap-s px-s pb-s" aria-busy>
+    <div className="mx-auto flex w-full max-w-360 flex-col gap-s px-s pb-s" aria-busy>
       <div className="h-120 rounded-tile bg-surface-card" />
       <div className="h-180 rounded-tile bg-surface-card" />
     </div>
