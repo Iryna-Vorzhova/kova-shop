@@ -11,8 +11,9 @@ import { StrzalkaPrzesuwana } from "./StrzalkaPrzesuwana";
 export type WariantPrzycisku = "primary" | "secondary" | "ciemny";
 
 const naHover = {
+  // Biały tekst na primary-hover: ciemny (#111) daje tylko 3,7:1, biały 5,1:1 (WCAG AA, decyzja w docs/decyzje.md).
   primary:
-    "group-hover:bg-action-primary-hover group-focus-visible:bg-action-primary-hover group-active:bg-action-primary-hover",
+    "group-hover:bg-action-primary-hover group-focus-visible:bg-action-primary-hover group-active:bg-action-primary-hover group-hover:text-text-on-image group-focus-visible:text-text-on-image group-active:text-text-on-image",
   secondary:
     "group-hover:bg-surface-page group-focus-visible:bg-surface-page group-active:bg-surface-page",
 };
