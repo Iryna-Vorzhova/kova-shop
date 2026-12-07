@@ -8,7 +8,7 @@ import { usePoZaladowaniu } from "@/components/ui/usePoZaladowaniu";
 // Zamiast pliku wideo: 3 ujęcia po 3 s (park → balkon → salon), przenikanie 0,6 s, powolny zoom
 // 1 → 1.08, podpis miejsca zmienia się razem z ujęciem. Klatki kluczowe 1:1 z animacji w Figmie.
 // prefers-reduced-motion → pierwsze ujęcie i pierwszy podpis, bez ruchu.
-// Ujęcia 2 i 3 (widać je od 2,4 s) ładują się po zdarzeniu load — nie spowalniają pierwszego.
+// Ujęcia 2 i 3 (widać je od 2,4 s) ładują się 1 s po zdarzeniu load — nie spowalniają pierwszego.
 
 export type KlipHero = { src: string; alt: string; podpis: string };
 
@@ -83,7 +83,7 @@ const podpisy: Klatki[] = [
 
 export function HeroKlipy({ klipy }: { klipy: KlipHero[] }) {
   const bezRuchu = useReducedMotion();
-  const reszta = usePoZaladowaniu();
+  const reszta = usePoZaladowaniu(1000);
 
   return (
     <figure className="relative isolate h-120 overflow-hidden rounded-tile bg-surface-inverse md:h-full">

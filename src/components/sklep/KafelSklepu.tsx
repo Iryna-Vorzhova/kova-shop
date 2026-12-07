@@ -26,10 +26,18 @@ type Props = {
   malyMobile?: boolean;
   poziom?: "h2" | "h3";
   sizes: string;
+  priorytet?: boolean;
   className?: string;
 };
 
-export function KafelSklepu({ dane, malyMobile = false, poziom, sizes, className }: Props) {
+export function KafelSklepu({
+  dane,
+  malyMobile = false,
+  poziom,
+  sizes,
+  priorytet,
+  className,
+}: Props) {
   const zestaw = dane.rodzaj === "zestaw";
   return (
     <KafelProduktu
@@ -50,6 +58,7 @@ export function KafelSklepu({ dane, malyMobile = false, poziom, sizes, className
       poziom={poziom}
       paralaksa
       sizes={sizes}
+      priorytet={priorytet}
       className={className}
     />
   );

@@ -74,6 +74,7 @@ function Siatka({
               dane={el.dane}
               malyMobile={malyMobile}
               poziom={zestaw ? "h3" : "h2"}
+              priorytet={pierwszaSekcja && i === 0}
               sizes={`(min-width: 768px) ${Math.round((d.szerokosc / 3) * 100)}vw, ${m.szerokosc === 1 ? 50 : 100}vw`}
               className={cn(wysokosc, wysokoscMd)}
             />
