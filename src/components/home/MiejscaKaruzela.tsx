@@ -125,18 +125,18 @@ export function MiejscaKaruzela({
             aria-label="Poprzednie miejsce"
             disabled={!mozeWstecz}
             onClick={() => przesun(-1)}
-            className="group cursor-pointer rounded-control disabled:cursor-default disabled:opacity-40"
+            className="group cursor-pointer rounded-control disabled:cursor-default"
           >
-            <StrzalkaKafla styl="ciemny" className="rotate-180" />
+            <StrzalkaKafla styl="ciemny" wylaczona={!mozeWstecz} className="rotate-180" />
           </button>
           <button
             type="button"
             aria-label="Następne miejsce"
             disabled={!mozeDalej}
             onClick={() => przesun(1)}
-            className="group cursor-pointer rounded-control disabled:cursor-default disabled:opacity-40"
+            className="group cursor-pointer rounded-control disabled:cursor-default"
           >
-            <StrzalkaKafla styl="ciemny" />
+            <StrzalkaKafla styl="ciemny" wylaczona={!mozeDalej} />
           </button>
         </div>
       </div>

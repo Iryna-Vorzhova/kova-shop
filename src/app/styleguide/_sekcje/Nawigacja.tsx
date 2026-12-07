@@ -90,7 +90,7 @@ export function Nawigacja() {
       <Komponent
         nazwa="Strzałka kafla"
         figma="963:3603"
-        opis="Strzałka w rogu kafla bento, 40×40, promień 4, ikona arrow_forward 16. Nie jest osobnym przyciskiem — linkiem jest cały kafel; hover kafla: tło Iskra, strzałka przejeżdża w prawo. Ciemny — na jasnych kaflach (na Iskrze jasna strzałka), Przezroczysty (szkło) — na zdjęciach (na Iskrze ciemna strzałka)."
+        opis="Strzałka w rogu kafla bento, 40×40, promień 4, ikona arrow_forward 16. Nie jest osobnym przyciskiem — linkiem jest cały kafel; hover kafla: tło Iskra, strzałka przejeżdża w prawo. Ciemny — na jasnych kaflach (na Iskrze jasna strzałka), Przezroczysty (szkło) — na zdjęciach (na Iskrze ciemna strzałka). Disabled (np. koniec karuzeli): szare tło, strzałka stoi."
       >
         <Wariant nazwa="Ciemny · najedź na kafel">
           <Link
@@ -109,6 +109,16 @@ export function Nawigacja() {
             <span className="sr-only">Przykładowy kafel</span>
             <StrzalkaKafla styl="przezroczysty" />
           </Link>
+        </Wariant>
+        <Wariant nazwa="Disabled · bez hover i ruchu">
+          <button
+            type="button"
+            disabled
+            className="group flex h-32 w-48 items-end justify-end rounded-tile bg-surface-card p-m"
+          >
+            <span className="sr-only">Przykładowy przycisk wyłączony</span>
+            <StrzalkaKafla wylaczona />
+          </button>
         </Wariant>
       </Komponent>
 
