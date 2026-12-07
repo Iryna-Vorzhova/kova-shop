@@ -110,7 +110,7 @@ export function Podstawy() {
       <Komponent
         nazwa="Button — split"
         figma="953:3577"
-        opis="Przycisk dzielony: etykieta + kwadrat ze strzałką, wysokość 40. Hover: strzałka skręca w górę, etykieta się wydłuża. Pressed: oba elementy w kolorze hover."
+        opis="Przycisk dzielony: etykieta + kwadrat ze strzałką, wysokość 40. Hover i Pressed: strzałka przejeżdża w prawo; Primary — oba elementy w primary-hover, Secondary — oba na tle strony (kwadrat bez obramowania), Ciemny bez zmiany koloru."
       >
         {(["primary", "secondary", "ciemny"] as const).map((w) => (
           <div key={w} className="flex flex-wrap gap-l">

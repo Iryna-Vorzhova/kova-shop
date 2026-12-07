@@ -1,27 +1,39 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { Ikona } from "@/components/ikony/Ikona";
 import { cn } from "@/lib/cn";
+import { StrzalkaPrzesuwana } from "./StrzalkaPrzesuwana";
 
 // Figma: 📒UI KIT → „Button — split” (953:3577).
-// Etykieta + kwadrat ze strzałką, wysokość 40. Hover: strzałka skręca w górę.
-// Pressed: oba elementy w kolorze hover. Disabled: tło action/disabled, tekst muted.
+// Etykieta + kwadrat ze strzałką, wysokość 40. Hover/Pressed: strzałka przejeżdża w prawo;
+// primary — oba elementy w action/primary-hover, secondary — oba na surface/page (kwadrat bez
+// obramowania), ciemny bez zmiany koloru. Disabled: tło action/disabled, tekst muted, strzałka stoi.
 
 export type WariantPrzycisku = "primary" | "secondary" | "ciemny";
 
+const naHover = {
+  primary:
+    "group-hover:bg-action-primary-hover group-focus-visible:bg-action-primary-hover group-active:bg-action-primary-hover",
+  secondary:
+    "group-hover:bg-surface-page group-focus-visible:bg-surface-page group-active:bg-surface-page",
+};
+
 const etykieta: Record<WariantPrzycisku, string> = {
-  primary: "bg-action-primary text-text-on-accent",
-  secondary: "bg-surface-card text-text-primary border border-border-on-accent",
+  primary: cn("bg-action-primary text-text-on-accent", naHover.primary),
+  secondary: cn(
+    "bg-surface-card text-text-primary border border-border-on-accent",
+    naHover.secondary,
+  ),
   ciemny: "bg-surface-inverse text-text-inverse",
 };
 
 const kwadrat: Record<WariantPrzycisku, string> = {
-  primary:
-    "bg-action-primary text-text-on-accent group-hover:bg-action-primary-hover group-active:bg-action-primary-hover",
-  secondary:
-    "bg-surface-card text-text-primary border border-border-on-accent group-hover:border-transparent group-hover:bg-action-primary group-hover:text-text-on-accent",
-  ciemny:
-    "bg-surface-inverse text-text-inverse group-hover:bg-action-primary group-hover:text-text-on-accent",
+  primary: cn("bg-action-primary text-text-on-accent", naHover.primary),
+  secondary: cn(
+    "bg-surface-card text-text-primary border border-border-on-accent",
+    naHover.secondary,
+    "group-hover:border-transparent group-focus-visible:border-transparent group-active:border-transparent",
+  ),
+  ciemny: "bg-surface-inverse text-text-inverse",
 };
 
 const wylaczony = {
@@ -58,7 +70,7 @@ function Srodek({
     <>
       <span
         className={cn(
-          "flex h-(--size-control) items-center justify-center rounded-control px-m type-label whitespace-nowrap",
+          "flex h-(--size-control) items-center justify-center rounded-control px-m type-label whitespace-nowrap transition-colors duration-200",
           pelnaSzerokosc && "flex-1",
           disabled ? wylaczony.etykieta : etykieta[wariant],
         )}
@@ -68,23 +80,12 @@ function Srodek({
       <span
         aria-hidden
         className={cn(
-          "relative flex size-(--size-control) shrink-0 items-center justify-center rounded-control transition-colors duration-200",
+          "relative flex size-(--size-control) shrink-0 items-center justify-center overflow-hidden rounded-control transition-colors duration-200",
           disabled ? wylaczony.kwadrat : kwadrat[wariant],
           disabled && (wariant === "ciemny" ? "text-text-inverse" : "text-text-primary"),
         )}
       >
-        <Ikona
-          nazwa="arrow-right"
-          rozmiar={16}
-          className={cn(!disabled && "transition-opacity duration-200 group-hover:opacity-0")}
-        />
-        {!disabled && (
-          <Ikona
-            nazwa="arrow-top-right"
-            rozmiar={16}
-            className="absolute opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-active:scale-[0.875]"
-          />
-        )}
+        <StrzalkaPrzesuwana aktywna={!disabled} />
       </span>
     </>
   );
