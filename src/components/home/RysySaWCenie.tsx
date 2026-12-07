@@ -53,7 +53,7 @@ export async function RysySaWCenie() {
       href: "/konto/plan",
       tytul: "Plan „Pierwsze 30 dni”",
       opis: "12 treningów po 20 min",
-      src: "/zdjecia/home/rysy-plan.webp",
+      src: "/zdjecia/home/rysy-plan-pompki.webp",
       alt: "",
     },
   ];

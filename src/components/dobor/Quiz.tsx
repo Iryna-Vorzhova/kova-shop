@@ -21,9 +21,9 @@ type Krok = 0 | 1 | 2 | 3;
 const ZDJECIA: Record<Krok | "ladowanie", { src: string; podpis: string }> = {
   0: { src: "/zdjecia/dobor/wstep.webp", podpis: "2 × 24 kg · Park Skaryszewski · 7:15" },
   1: { src: "/zdjecia/dobor/pytanie-1.webp", podpis: "16 kg · Pole Mokotowskie · 18:20" },
-  2: { src: "/zdjecia/dobor/pytanie-2.webp", podpis: "12 kg · Balkon, 9. piętro · 6:40" },
-  3: { src: "/zdjecia/dobor/pytanie-3.webp", podpis: "8 kg · Salon · 21:30" },
-  ladowanie: { src: "/zdjecia/dobor/ladowanie.webp", podpis: "2 × 16 kg · Mieszkanie · 19:00" },
+  2: { src: "/zdjecia/dobor/pytanie-2-balkon.webp", podpis: "12 kg · Balkon, 9. piętro · 6:40" },
+  3: { src: "/zdjecia/dobor/pytanie-3-salon.webp", podpis: "8 kg · Salon · 21:30" },
+  ladowanie: { src: "/zdjecia/dobor/ladowanie-dwa-kettlebelle.webp", podpis: "2 × 16 kg · Mieszkanie · 19:00" },
 };
 
 type Odpowiedzi = Record<IdPytania, string | null>;
