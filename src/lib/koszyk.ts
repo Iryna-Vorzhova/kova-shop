@@ -5,13 +5,16 @@ import { z } from "zod";
 // Licznik w nawigacji czyta jawne ciasteczko „kova_koszyk_liczba” (sama liczba sztuk), żeby
 // układ sklepu mógł zostać statyczny. Ten moduł: czyste funkcje (bez next/headers), testowane.
 
-export const CIASTECZKO_KOSZYKA = "kova_koszyk";
-export const CIASTECZKO_LICZBY = "kova_koszyk_liczba";
-export const ZDARZENIE_KOSZYKA = "kova:koszyk";
+import { MAKS_POZYCJI, MAKS_SZTUK } from "./koszyk-licznik";
 
-/** Najwięcej sztuk jednego wariantu i najwięcej różnych pozycji. */
-export const MAKS_SZTUK = 10;
-export const MAKS_POZYCJI = 20;
+export {
+  CIASTECZKO_KOSZYKA,
+  CIASTECZKO_LICZBY,
+  MAKS_POZYCJI,
+  MAKS_SZTUK,
+  ZDARZENIE_KOSZYKA,
+  odczytajLiczbe,
+} from "./koszyk-licznik";
 
 export const pozycjaKoszyka = z.object({
   wariant: z.uuid(),
@@ -60,15 +63,4 @@ export function dodajPozycje(
 
 export function liczbaSztuk(koszyk: PozycjaKoszyka[]): number {
   return koszyk.reduce((s, p) => s + p.ilosc, 0);
-}
-
-/** Liczba sztuk z jawnego ciasteczka (po stronie przeglądarki). */
-export function odczytajLiczbe(ciasteczka: string): number {
-  const wartosc = ciasteczka
-    .split(";")
-    .map((c) => c.trim())
-    .find((c) => c.startsWith(`${CIASTECZKO_LICZBY}=`))
-    ?.slice(CIASTECZKO_LICZBY.length + 1);
-  const n = Number(wartosc);
-  return Number.isInteger(n) && n > 0 ? n : 0;
 }
