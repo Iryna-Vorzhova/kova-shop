@@ -46,7 +46,7 @@ async function Krok() {
       <Komunikat
         typ="info"
         tytul="To sklep demonstracyjny."
-        opis="Nie pobieramy prawdziwych płatności. Użyj karty testowej 4242 4242 4242 4242."
+        opis="Nie pobieramy prawdziwych płatności. Użyj karty testowej 4242 4242 4242 4242, data 12/30, CVC 123"
       />
       <FormularzPlatnosci
         razem={widok.suma + koszt.cena}
