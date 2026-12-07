@@ -19,14 +19,14 @@ const KLIPY: KlipHero[] = [
     podpis: "2 × 24 kg · Park Skaryszewski · 7:15",
   },
   {
-    src: "/zdjecia/home/hero-balkon-swing.webp",
+    src: "/zdjecia/home/hero-garaz.webp",
     alt: "",
-    podpis: "12 kg · Balkon, 9. piętro · 6:40",
+    podpis: "16 kg · Garaż · 19:00",
   },
   {
-    src: "/zdjecia/home/hero-dom-bialy-kettlebell.webp",
+    src: "/zdjecia/home/hero-gory-plank.webp",
     alt: "",
-    podpis: "16 kg · Salon · 21:30",
+    podpis: "Mata KOVA · Góry · 7:00",
   },
 ];
 

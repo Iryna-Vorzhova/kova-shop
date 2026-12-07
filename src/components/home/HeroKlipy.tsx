@@ -5,7 +5,7 @@ import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { usePoZaladowaniu } from "@/components/ui/usePoZaladowaniu";
 
 // Figma: „Hero — bento (Kalstore)” → „Kafel — wideo (pętla 9 s)” (933:2589 / 1041:3246).
-// Zamiast pliku wideo: 3 ujęcia po 3 s (park → balkon → salon), przenikanie 0,6 s, powolny zoom
+// Zamiast pliku wideo: 3 ujęcia po 3 s (park → garaż → góry), przenikanie 0,6 s, powolny zoom
 // 1 → 1.08, podpis miejsca zmienia się razem z ujęciem. Klatki kluczowe 1:1 z animacji w Figmie.
 // prefers-reduced-motion → pierwsze ujęcie i pierwszy podpis, bez ruchu.
 // Ujęcia 2 i 3 (widać je od 2,4 s) ładują się 1 s po zdarzeniu load — nie spowalniają pierwszego.
