@@ -285,3 +285,7 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Dobór wagi** — zdjęcie zajmuje 40% szerokości (było stałe 472 px), pytania 60%.
 - **Koszyk, kasa, potwierdzenie zamówienia** — szerokość maks. 1440 px (jak ramki Figmy), wyśrodkowana. Na szerszych
   ekranach układ wygląda jak w Figmie (lista 944 px + podsumowanie 472 px), pola formularza się nie rozciągają.
+- **Miejsca** — zdjęcie salonu (wygenerowane przez AI) usunięte z projektu; kafel „Góry”: kobieta z matą
+  (1169:29392), podpis „Mata KOVA · 7:00”, zdanie „Mata pod pachą, cały szlak przed tobą.”
+- **Strzałka kafla — Disabled (967:3582)** — tło `action/disabled`, strzałka `text/muted`, bez hover i bez ruchu.
+  Używana w przyciskach „Poprzednie / Następne miejsce” karuzeli Miejsc (zamiast przezroczystości 40%).

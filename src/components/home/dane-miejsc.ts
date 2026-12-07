@@ -32,11 +32,11 @@ export const miejscaHome = {
       szerokosc: 440,
     },
     {
-      src: "/zdjecia/home/miejsca-salon.webp",
-      alt: "Dwie osoby trenują z kettlebellami w salonie",
-      podpis: "2 × 8 kg · 21:30",
-      miejsce: "Salon",
-      zdanie: "Między pracą a kolacją.",
+      src: "/zdjecia/home/miejsca-gory-mata.webp",
+      alt: "Kobieta z matą pod pachą, w tle góry",
+      podpis: "Mata KOVA · 7:00",
+      miejsce: "Góry",
+      zdanie: "Mata pod pachą, cały szlak przed tobą.",
       szerokosc: 560,
     },
     {
