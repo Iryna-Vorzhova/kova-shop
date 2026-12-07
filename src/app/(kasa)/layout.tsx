@@ -3,6 +3,7 @@ import { NaglowekKasy } from "@/components/procesy/NaglowekKasy";
 
 // Układ kasy (Figma: „Kasa — 1 Dane / 2 Dostawa / 3 Płatność”, 1079:6957 …): skrócony nagłówek
 // zamiast nawigacji sklepu i jedna linia stopki. Bez banera cookie — kasa nie używa analityki.
+// Szerokość maks. 1440 (jak ramki Figmy), wyśrodkowana — na szerszych ekranach formularz się nie rozciąga.
 
 const LINKI = [
   { etykieta: "Regulamin", href: "/regulamin" },
@@ -12,7 +13,7 @@ const LINKI = [
 
 export default function UkladKasy({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col gap-s p-s">
+    <div className="mx-auto flex min-h-dvh w-full max-w-360 flex-col gap-s p-s">
       <a
         href="#tresc"
         className="sr-only z-50 rounded-control bg-surface-card px-m py-s type-label focus:not-sr-only focus:fixed focus:top-s focus:left-s"

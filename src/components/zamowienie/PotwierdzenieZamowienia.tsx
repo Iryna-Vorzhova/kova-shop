@@ -46,7 +46,7 @@ export function PotwierdzenieZamowienia({
   ];
 
   return (
-    <div className="flex flex-col gap-s px-s pb-s">
+    <div className="mx-auto flex w-full max-w-360 flex-col gap-s px-s pb-s">
       {/* Bento — dziękujemy */}
       <div className="flex flex-col gap-s md:flex-row">
         <section className="flex flex-1 flex-col justify-end gap-l rounded-tile bg-surface-card px-l pt-2xl pb-xl md:px-2xl md:pt-40 md:pb-2xl">

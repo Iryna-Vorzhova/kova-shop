@@ -29,7 +29,7 @@ export async function StronaKoszyka() {
   const tytulDopisek = `${liczbaProduktow(widok.produkty)}, ${formatujCene(widok.suma)}.`;
 
   return (
-    <div className="flex flex-col gap-s px-s pb-s">
+    <div className="mx-auto flex w-full max-w-360 flex-col gap-s px-s pb-s">
       <header className="flex flex-col gap-m rounded-tile bg-surface-card px-xl pt-28 pb-xl md:px-2xl md:pt-32 md:pb-2xl">
         <Okruszki sciezka={[{ etykieta: "Strona główna", href: "/" }]} biezaca="Koszyk" />
         <h1 className="type-h2 text-text-primary">
@@ -117,7 +117,7 @@ async function polecane() {
 export async function PustyKoszyk() {
   const produkty = await polecane();
   return (
-    <div className="flex flex-col gap-s px-s pb-s">
+    <div className="mx-auto flex w-full max-w-360 flex-col gap-s px-s pb-s">
       <section className="flex flex-col items-center gap-l rounded-tile bg-surface-card px-l pt-32 pb-2xl text-center md:pt-40 md:pb-3xl">
         <span className="flex size-12 items-center justify-center rounded-control border border-border-default text-text-primary">
           <Ikona nazwa="cart-outline" rozmiar={20} />
