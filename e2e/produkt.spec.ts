@@ -28,7 +28,8 @@ test.describe("strona produktu", () => {
       const odpowiedz = await page.goto(s.adres);
       expect(odpowiedz?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+      // Product + BreadcrumbList (faza 9).
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       expect(await naruszeniaDostepnosci(page)).toEqual([]);
     });
 
@@ -102,8 +103,14 @@ test.describe("strona produktu", () => {
   test("pasek zakupu pojawia się po przewinięciu za przycisk", async ({ page }) => {
     await page.goto("/zestaw/performance");
     const pasek = page.getByRole("region", { name: /Pasek zakupu/, includeHidden: true });
+    // Przez chwilę po załadowaniu w DOM jest też kopia ze strumienia (przed podmianą Suspense).
+    await expect(pasek).toHaveCount(1);
     await expect(pasek).toHaveAttribute("inert", "");
-    await page.evaluate(() => window.scrollTo(0, 2400));
+    // Tuż za przycisk w hero (nie stała wysokość — niżej sekcje dochodzą strumieniem,
+    // a nad stopką pasek się chowa).
+    const przycisk = page.getByRole("button", { name: "Dodaj zestaw" }).first();
+    const dol = await przycisk.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y + 200), dol);
     await expect(pasek).not.toHaveAttribute("inert");
     await expect(
       pasek
