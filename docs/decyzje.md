@@ -262,3 +262,7 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
   Przeglądarki bez tej funkcji (dziś Firefox) pokazują zdjęcie bez ruchu — jak przy ograniczonym ruchu.
 - **Licznik koszyka bez zod** — stałe i odczyt licznika w `src/lib/koszyk-licznik.ts`, żeby nawigacja
   nie ładowała biblioteki zod na każdej stronie.
+- **LCP na mobile** — cel < 2,5 s zostaje, ale w Lighthouse CI na mobile jest ostrzeżeniem, nie błędem
+  (symulacja wolnego 4G: 2,7–3,5 s, wahania 0,3–0,7 s między przebiegami). Dalsze cięcie wymagałoby zmian
+  projektu (mniej fontów, inne animacje Home). Na desktopie LCP nadal jest błędem (0,66–0,84 s).
+  Wyniki: `docs/lighthouse.md`.

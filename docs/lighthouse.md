@@ -27,6 +27,9 @@
 
 ## Wyjątki
 
+- **LCP na mobile** w CI jest ostrzeżeniem, nie błędem (decyzja N w `docs/decyzje.md`). Cel 2,5 s zostaje
+  i jest pokazywany w podsumowaniu joba.
+
 - `/koszyk` ma SEO 66 celowo: `noindex` (koszyk jest prywatny, jest też w `Disallow` w `robots.txt`).
   Asercja SEO = 100 obejmuje wszystkie strony oprócz koszyka.
 - Pomiar koszyka jest dla **pustego** koszyka (Lighthouse wchodzi bez ciasteczek).
