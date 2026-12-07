@@ -15,7 +15,20 @@ export async function adresKlienta(): Promise<string> {
  * przez awarię licznika), ale zapisuje błąd w logach.
  */
 export async function wLimicie(nazwa: string, limit: number, oknoSekund: number): Promise<boolean> {
-  const klucz = `${nazwa}:${await adresKlienta()}`;
+  return wLimicieKlucza(`${nazwa}:${await adresKlienta()}`, limit, oknoSekund);
+}
+
+/** Limit dla konkretnej osoby (np. szkice AI w panelu: na konto admina, nie na adres IP). */
+export async function wLimicieKonta(
+  nazwa: string,
+  idKonta: string,
+  limit: number,
+  oknoSekund: number,
+): Promise<boolean> {
+  return wLimicieKlucza(`${nazwa}:konto:${idKonta}`, limit, oknoSekund);
+}
+
+async function wLimicieKlucza(klucz: string, limit: number, oknoSekund: number): Promise<boolean> {
   try {
     const { data, error } = await klientAdmina().rpc("rate_limit_hit", {
       p_key: klucz,

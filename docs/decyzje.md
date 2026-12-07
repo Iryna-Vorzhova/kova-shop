@@ -231,3 +231,19 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
   dołączają do konta. Przed potwierdzeniem nic się nie łączy.
 - **Zakres** — w fazie 7 także „Wymiana wagi” (formularz klienta) i „Mój plan 30 dni”.
   Obsługa wymian w panelu admina — faza 8.
+
+## M. Decyzje fazy 8 (6.12.2026)
+
+- **Lista produktów** — jeden wiersz na wariant (jak w Figmie: „16 kg · Czarny mat”). „Edytuj” otwiera wariant.
+  Nazwa, slug i opis są wspólne dla wszystkich wykończeń produktu — formularz to mówi. Waga i Kategoria
+  istniejącego produktu tylko do odczytu.
+- **Brakujące ekrany** — „Szczegóły zamówienia (admin)” i „Dodaj produkt” według propozycji z sekcji C.
+  Teksty robocze, do akceptacji w PR.
+- **Link do śledzenia** — pole w Szczegółach zamówienia. Zmiana na „Wysłane” bez linku działa, z podpowiedzią.
+- **Wymiany** — „Oznacz nową jako wysłaną” (Figma) oraz w Szczegółach „Zakończ wymianę” i „Anuluj wymianę”,
+  każda zmiana z mailem do klienta. Dopłata / zwrot różnicy tylko jako informacja dla admina, bez płatności.
+- **Konto admina** — rolę `admin` nadaje polecenie SQL na bazie produkcyjnej (za zgodą, dla konta właścicielki).
+  Do testów E2E osobne konto `e2e-admin@kova.test` (hasło tylko w `.env.local`).
+- **Usuwanie produktów** — nie ma; tylko „Ukryty” (produkty są w historii zamówień).
+- **Wykończenie „Grafit”** — pominięte; lista wykończeń w formularzu z bazy.
+- **Szkic z AI** — ten sam model co Dobór wagi (`ANTHROPIC_MODEL`), limit 10 szkiców na godzinę na admina.
