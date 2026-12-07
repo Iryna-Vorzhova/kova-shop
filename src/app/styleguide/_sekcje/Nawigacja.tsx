@@ -90,7 +90,7 @@ export function Nawigacja() {
       <Komponent
         nazwa="Strzałka kafla"
         figma="963:3603"
-        opis="Strzałka w rogu kafla bento, 40×40, promień 4, ikona arrow_forward 16. Nie jest osobnym przyciskiem — linkiem jest cały kafel; hover kafla przełącza strzałkę na Iskrę. Ciemny — na jasnych kaflach, Przezroczysty (szkło) — na zdjęciach."
+        opis="Strzałka w rogu kafla bento, 40×40, promień 4, ikona arrow_forward 16. Nie jest osobnym przyciskiem — linkiem jest cały kafel; hover kafla: tło Iskra, strzałka przejeżdża w prawo. Ciemny — na jasnych kaflach (na Iskrze jasna strzałka), Przezroczysty (szkło) — na zdjęciach (na Iskrze ciemna strzałka)."
       >
         <Wariant nazwa="Ciemny · najedź na kafel">
           <Link

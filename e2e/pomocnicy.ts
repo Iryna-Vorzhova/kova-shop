@@ -3,6 +3,12 @@ import type { Page } from "@playwright/test";
 
 /** Naruszenia WCAG 2.2 AA (axe). Wyjątków nie ma (decyzja N, kontrast). */
 export async function naruszeniaDostepnosci(page: Page): Promise<string[]> {
+  // Kontrast mierzony w połowie przejścia kolorów (np. „Dalej” z wyłączonego na aktywny) byłby fałszywym błędem.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => !(a instanceof CSSTransition) || a.playState !== "running"),
+  );
   const wynik = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();

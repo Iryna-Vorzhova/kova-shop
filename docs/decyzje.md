@@ -266,3 +266,15 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
   (symulacja wolnego 4G: 2,7–3,5 s, wahania 0,3–0,7 s między przebiegami). Dalsze cięcie wymagałoby zmian
   projektu (mniej fontów, inne animacje Home). Na desktopie LCP nadal jest błędem (0,66–0,84 s).
   Wyniki: `docs/lighthouse.md`.
+
+## O. Zmiany UI po fazie 10 (7.12.2026)
+
+- **Button — split (953:3577)** — hover/pressed według nowych wariantów: strzałka przejeżdża w prawo (opis komponentu
+  w Figmie o „skręcie w górę” jest nieaktualny). **Wyjątek od Figmy:** primary na `action/primary-hover` (#cc3700)
+  ma biały tekst i strzałkę zamiast `text/on-accent` (#111) — ciemny tekst daje 3,7:1, biały 5,1:1 (WCAG AA).
+- **Strzałka kafla (963:3603)** — ta sama animacja; na Iskrze jasna strzałka (ciemny) albo ciemna (szkło).
+- **Przycisk ikony (1013:2073)** zostaje: to osobny przycisk z `aria-label` i ikoną 24 px (np. × w quizie),
+  a Strzałka kafla jest tylko ozdobą w klikalnym kaflu.
+- **Nowe zdjęcia (1169:29374)** — zastępują powtórki: hero klipy 2 i 3, Dobór wagi (pytania 2 i 3, ładowanie),
+  Home (Pole Mokotowskie, kafel Plan). Zdjęcia z górami i morzem nieużyte (podpisy mówią o Warszawie).
+  Nowe nazwy plików, żeby pamięć podręczna obrazów nie pokazywała starych.
