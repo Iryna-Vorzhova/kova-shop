@@ -247,3 +247,13 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Usuwanie produktów** — nie ma; tylko „Ukryty” (produkty są w historii zamówień).
 - **Wykończenie „Grafit”** — pominięte; lista wykończeń w formularzu z bazy.
 - **Szkic z AI** — ten sam model co Dobór wagi (`ANTHROPIC_MODEL`), limit 10 szkiców na godzinę na admina.
+
+## N. Decyzje fazy 9 (7.12.2026)
+
+- **Kontrast (E1)** — w miejscach z małym tekstem `text/muted` zamienione na `text/secondary` (Asfalt): stara cena,
+  Segment wagi — Niedostępny (z przekreśleniem), Trening — Zablokowany, Etap zamówienia — Przed, nagłówki kolumn
+  w Moim koncie i panelu admina, druga część powitania. `feedback/error/text` = `color/Red/700` (#99291a).
+  Lista wyjątków w testach axe usunięta.
+- **Analityka** — w tej fazie żadnej. Zgoda z banera cookie jest zapisywana; gdy przyjdzie czas, Vercel Web Analytics
+  ładowana dopiero po zgodzie.
+- **404 nieznanego produktu (I1)** — zostaje jak jest (strona 404 z `noindex`, status 200), bez sprawdzania w Proxy.

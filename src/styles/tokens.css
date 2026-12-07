@@ -85,7 +85,7 @@
   --color-action-disabled: var(--color-gray-600);
   --color-progress-done: var(--color-orange-500);
   --color-progress-track: var(--color-gray-600);
-  --color-feedback-error-text: var(--color-red-600);
+  --color-feedback-error-text: var(--color-red-700);
   --color-feedback-error-surface: var(--color-red-100);
   --color-feedback-error-border: var(--color-red-500);
   --color-feedback-success-text: var(--color-green-800);

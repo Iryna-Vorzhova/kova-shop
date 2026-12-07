@@ -27,7 +27,7 @@ export function TreningKafel({ tytul, stan, href, className }: Props) {
     "flex w-full flex-col items-start gap-m rounded-tile p-m",
     stan === "ukonczony" && "bg-surface-card text-text-primary",
     stan === "dzis" && "bg-surface-inverse text-text-inverse",
-    stan === "zablokowany" && "border border-border-default text-text-muted",
+    stan === "zablokowany" && "border border-border-default text-text-secondary",
     className,
   );
   const tresc = (

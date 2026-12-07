@@ -51,7 +51,7 @@ export function Powitanie({
       <div className="flex min-w-0 flex-col">
         <p className="type-h4 text-text-primary">
           {dane.imie ? `Cześć, ${dane.imie}.` : "Cześć."}
-          {pytanie && <span className="text-text-muted"> {pytanie}</span>}
+          {pytanie && <span className="text-text-secondary"> {pytanie}</span>}
         </p>
         <p className="truncate type-body-s text-text-secondary">{dane.email}</p>
       </div>

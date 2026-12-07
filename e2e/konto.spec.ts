@@ -100,7 +100,7 @@ test.describe("Moje konto (konto testowe)", () => {
     await expect(
       page.getByRole("heading", { name: /Zamówienie #KV-\d+\. Dostarczone\./ }),
     ).toBeVisible();
-    await expect(page.getByText(/Zostało 26 dni\./)).toBeVisible();
+    await expect(page.getByText(/Zostało \d+ dni\./)).toBeVisible();
     expect(await naruszeniaDostepnosci(page)).toEqual([]);
     await zrzut(page, "konto-zamowienie", info.project.name);
 

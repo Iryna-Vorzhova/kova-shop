@@ -101,7 +101,7 @@ export function ZamowieniaKonta({ zamowienia }: { zamowienia: ZamowienieNaLiscie
         <div>
           <div
             aria-hidden
-            className="hidden gap-m pb-s type-label text-text-muted md:grid md:grid-cols-[minmax(0,200px)_minmax(0,160px)_minmax(0,180px)_minmax(0,120px)_1fr]"
+            className="hidden gap-m pb-s type-label text-text-secondary md:grid md:grid-cols-[minmax(0,200px)_minmax(0,160px)_minmax(0,180px)_minmax(0,120px)_1fr]"
           >
             <span>Zamówienie</span>
             <span>Data</span>

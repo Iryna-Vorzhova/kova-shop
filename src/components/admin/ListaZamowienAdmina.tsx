@@ -79,7 +79,7 @@ export function ListaZamowienAdmina({
         aria-label="Lista zamówień"
         className="flex flex-col rounded-tile bg-surface-card px-l py-m md:px-xl"
       >
-        <div aria-hidden className="flex gap-m pt-s pb-l type-label text-text-muted max-md:hidden">
+        <div aria-hidden className="flex gap-m pt-s pb-l type-label text-text-secondary max-md:hidden">
           <span className="w-31">Zamówienie</span>
           <span className="w-48">Klient</span>
           <span className="w-31">Data</span>
