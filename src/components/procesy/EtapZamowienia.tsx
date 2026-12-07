@@ -31,7 +31,7 @@ export function EtapZamowienia({
       <span
         className={cn(
           "type-label [overflow-wrap:anywhere]",
-          stan === "przed" ? "text-text-muted" : "text-text-primary",
+          stan === "przed" ? "text-text-secondary" : "text-text-primary",
         )}
       >
         {etykieta}

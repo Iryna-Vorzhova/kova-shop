@@ -56,7 +56,7 @@ export function ZestawOpis({
         <p className="flex items-baseline gap-s whitespace-nowrap">
           <span className="type-h3 text-text-primary">{formatujCene(cena)}</span>
           {cenaPrzed !== undefined && (
-            <del className="type-body text-text-muted">{formatujCene(cenaPrzed)}</del>
+            <del className="type-body text-text-secondary">{formatujCene(cenaPrzed)}</del>
           )}
         </p>
         <ButtonSplit href={href}>{przycisk}</ButtonSplit>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Ikona } from "@/components/ikony/Ikona";
+import { usePoZaladowaniu } from "@/components/ui/usePoZaladowaniu";
 import { cn } from "@/lib/cn";
 
 // Figma: PDP — „Kolumna galerii (sticky: top 8 px, wys. 100vh − 16 px)” (1117:14819),
@@ -71,6 +72,8 @@ function PrzyciskStrzalki({
 export function Galeria({ zdjecia, nazwa }: { zdjecia: ZdjecieGalerii[]; nazwa: string }) {
   const [aktywne, ustawAktywne] = useState(0);
   const [powiekszone, ustawPowiekszone] = useState(false);
+  // Mobile: kolejne zdjęcia przewijaka po zdarzeniu load (pierwsze = LCP ładuje się samo).
+  const reszta = usePoZaladowaniu();
   const miniatury = useRef<HTMLDivElement>(null);
   const przewijak = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -239,14 +242,17 @@ export function Galeria({ zdjecia, nazwa }: { zdjecia: ZdjecieGalerii[]; nazwa: 
               aria-label={`Powiększ: ${z.alt}`}
               className="relative h-full w-full shrink-0 snap-center"
             >
-              <Image
-                src={z.src}
-                alt={z.alt}
-                fill
-                sizes={ROZMIARY}
-                preload={i === 0}
-                className="object-cover"
-              />
+              {(i === 0 || reszta) && (
+                <Image
+                  src={z.src}
+                  alt={z.alt}
+                  fill
+                  sizes={ROZMIARY}
+                  preload={i === 0}
+                  loading={i === 0 ? undefined : "eager"}
+                  className="object-cover"
+                />
+              )}
             </button>
           ))}
         </div>

@@ -1,13 +1,14 @@
 import type { Produkt } from "@/lib/produkt";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ADRES_STRONY, daneOkruszkow } from "@/lib/seo";
 import { nazwaPelna } from "./formaty";
+import { sciezkaProduktu } from "./OkruszkiProduktu";
 
 // JSON-LD „Product” (brief fazy 4): nazwa, zdjęcia, oferty (cena w PLN z groszy, dostępność ze stanu),
-// aggregateRating tylko gdy produkt ma opinie.
-
-const ADRES = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// aggregateRating tylko gdy produkt ma opinie. Do tego BreadcrumbList jak okruszki na stronie.
 
 export function JsonLdProduktu({ produkt: p }: { produkt: Produkt }) {
-  const url = new URL(p.href, ADRES).toString();
+  const url = new URL(p.href, ADRES_STRONY).toString();
   const dane = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -34,11 +35,14 @@ export function JsonLdProduktu({ produkt: p }: { produkt: Produkt }) {
           }
         : undefined,
   };
+  const okruszki = daneOkruszkow(sciezkaProduktu(p.rodzaj), {
+    etykieta: nazwaPelna(p),
+    href: p.href,
+  });
   return (
-    <script
-      type="application/ld+json"
-      // Dane z bazy; „<” zamieniony, żeby tekst nie zamknął znacznika <script>.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(dane).replace(/</g, "\\u003c") }}
-    />
+    <>
+      <JsonLd dane={dane} />
+      <JsonLd dane={okruszki} />
+    </>
   );
 }

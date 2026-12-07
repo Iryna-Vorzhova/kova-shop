@@ -9,6 +9,7 @@ import { ButtonSplit } from "@/components/ui/ButtonSplit";
 export const metadata: Metadata = {
   title: "Gwarancja",
   description: "Żeliwo nie ma daty ważności. Dlatego gwarancja na odlew też jej nie ma.",
+  alternates: { canonical: "/pomoc/gwarancja" },
 };
 
 export default function StronaGwarancji() {

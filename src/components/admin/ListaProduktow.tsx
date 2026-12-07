@@ -80,7 +80,7 @@ export function ListaProduktow({ wiersze }: { wiersze: WierszProduktu[] }) {
         aria-label="Lista produktów"
         className="flex flex-col gap-l rounded-tile bg-surface-card px-l py-m md:px-xl"
       >
-        <div aria-hidden className="flex gap-m py-s type-label text-text-muted max-md:hidden">
+        <div aria-hidden className="flex gap-m py-s type-label text-text-secondary max-md:hidden">
           <span className="w-12" />
           <span className="w-75">Produkt</span>
           <span className="w-30">Cena</span>

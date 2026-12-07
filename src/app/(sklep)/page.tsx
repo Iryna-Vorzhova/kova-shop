@@ -8,6 +8,8 @@ import { ZacznijTutaj } from "@/components/home/ZacznijTutaj";
 import { Zestawy } from "@/components/home/Zestawy";
 import { ZobaczZBliska } from "@/components/home/ZobaczZBliska";
 import { zobaczZBliskaHome } from "@/components/home/dane-hotspotow";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { daneOrganizacji } from "@/lib/seo";
 
 // Figma: 🎨UI → „Home — Desktop — Ślady” i „Home — Mobile — Ślady”, sekcje w kolejności z ramki.
 // Dane produktów i opinii z Supabase („use cache”), więc cała strona trafia do statycznej powłoki.
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <JsonLd dane={daneOrganizacji()} />
       <Hero />
       <RysySaWCenie />
       <CzteryObietnice />

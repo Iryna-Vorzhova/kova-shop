@@ -149,7 +149,7 @@ export async function PustyKoszyk() {
             Najczęściej wybierane. <span className="text-text-muted">Na dobry start.</span>
           </h2>
           <ul className="grid gap-s md:grid-cols-3">
-            {produkty.map((k) => {
+            {produkty.map((k, i) => {
               const zestaw = k.rodzaj === "zestaw";
               const oszczednosc = k.cenaPrzed ? k.cenaPrzed - k.cena : 0;
               return (
@@ -168,6 +168,7 @@ export async function PustyKoszyk() {
                     ocena={zestaw ? null : k.ocena}
                     cena={k.cena}
                     sizes="(min-width: 768px) 472px, 100vw"
+                    priorytet={i === 0}
                     className="h-110! md:h-92!"
                   />
                 </li>

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Kontakt",
   description:
     "Pytanie o wagę, zamówienie albo cokolwiek innego. Odpowiadamy w ciągu jednego dnia roboczego.",
+  alternates: { canonical: "/kontakt" },
 };
 
 // TODO(Figma): adresy profili social media — brak w Figmie i w Mapie nawigacji (jak w Stopce).

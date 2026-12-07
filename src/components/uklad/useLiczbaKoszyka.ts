@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { ZDARZENIE_KOSZYKA, odczytajLiczbe } from "@/lib/koszyk";
+import { ZDARZENIE_KOSZYKA, odczytajLiczbe } from "@/lib/koszyk-licznik";
 
 // Liczba sztuk w koszyku dla nawigacji — z jawnego ciasteczka „kova_koszyk_liczba”.
 // Po dodaniu produktu komponent wysyła zdarzenie „kova:koszyk” (ogloszZmianeKoszyka).

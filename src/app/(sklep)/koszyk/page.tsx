@@ -10,12 +10,14 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+// Szkielet sięga poza dolną krawędź ekranu: pusty i pełny koszyk są wyższe niż ekran,
+// więc stopka nie mignie na ekranie przed podmianą treści (CLS, faza 9).
 function Szkielet() {
   return (
-    <div className="flex flex-col gap-s px-s pb-s" aria-busy>
+    <div className="flex min-h-dvh flex-col gap-s px-s pb-s" aria-busy>
       <div className="h-64 rounded-tile bg-surface-card md:h-72" />
       <div className="flex flex-col gap-s md:flex-row">
-        <div className="h-96 flex-1 rounded-tile bg-surface-card" />
+        <div className="h-96 rounded-tile bg-surface-card md:flex-1" />
         <div className="h-96 rounded-tile bg-surface-card md:w-118" />
       </div>
     </div>

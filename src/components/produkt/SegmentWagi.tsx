@@ -83,7 +83,7 @@ export function WyborWagi({
               zaznaczona
                 ? "border-surface-inverse bg-surface-inverse text-text-inverse"
                 : "border-border-default hover:border-border-strong hover:bg-surface-page",
-              !zaznaczona && (niedostepna ? "text-text-muted" : "text-text-primary"),
+              !zaznaczona && (niedostepna ? "text-text-secondary" : "text-text-primary"),
               niedostepna && "line-through",
             )}
           >

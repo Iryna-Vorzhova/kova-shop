@@ -8,6 +8,7 @@ import { pobierzFaqStrony } from "@/lib/faq";
 export const metadata: Metadata = {
   title: "FAQ",
   description: "Najczęstsze pytania o zamówienia, dostawę, zwroty, produkt i konto.",
+  alternates: { canonical: "/pomoc/faq" },
 };
 
 export default async function StronaFaq() {

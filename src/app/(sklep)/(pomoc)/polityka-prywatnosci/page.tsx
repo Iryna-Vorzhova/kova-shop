@@ -8,6 +8,7 @@ import { NaglowekPomocy } from "@/components/pomoc/NaglowekPomocy";
 export const metadata: Metadata = {
   title: "Polityka prywatności",
   description: "Jakie dane zbieramy, po co i jak długo je trzymamy.",
+  alternates: { canonical: "/polityka-prywatnosci" },
 };
 
 export default function StronaPolityki() {

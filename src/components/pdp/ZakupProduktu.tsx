@@ -154,7 +154,7 @@ export function ZakupProduktu({
             <p className="flex flex-wrap items-center gap-x-s gap-y-xs">
               <span className="type-h3 text-text-primary">{formatujCene(wariant.cena)}</span>
               {cenaPrzed !== null && (
-                <span className="type-body-l text-text-muted">
+                <span className="type-body-l text-text-secondary">
                   <del>{formatujCene(cenaPrzed)}</del>
                   {zestaw && ` ${ZESTAW.osobno}`}
                 </span>

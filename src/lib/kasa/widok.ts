@@ -1,6 +1,6 @@
 import { formatujCene } from "@/lib/cena";
 import type { PozycjaKoszyka } from "@/lib/koszyk";
-import { MAKS_SZTUK } from "@/lib/koszyk";
+import { MAKS_SZTUK } from "@/lib/koszyk-licznik";
 import { dostepnoscDostaw, metodaDostawy, type IdDostawy } from "./dostawa";
 import type { KatalogKoszyka, WariantKoszyka } from "./katalog-koszyka";
 

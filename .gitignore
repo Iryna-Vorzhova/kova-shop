@@ -46,3 +46,7 @@ next-env.d.ts
 /test-results/
 .lighthouseci/
 /zrzuty/
+
+# Raporty Lighthouse CI
+/lighthouse/
+/.lighthouseci/

@@ -104,7 +104,7 @@ export function CenaIDlaKogo({
             ))}
             <div className="flex items-baseline justify-between gap-m pt-m">
               <dt className="type-body text-text-secondary">{ZESTAW.razem}</dt>
-              <dd className="type-h4 whitespace-nowrap text-text-muted">
+              <dd className="type-h4 whitespace-nowrap text-text-secondary">
                 <del>{formatujCene(sumaOsobno)}</del>
               </dd>
             </div>

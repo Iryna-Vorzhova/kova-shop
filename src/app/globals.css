@@ -36,3 +36,70 @@
   border: var(--border-width-default) solid var(--glass-border);
   backdrop-filter: blur(var(--glass-blur));
 }
+
+/* Paralaksa zdjęć (Figma: „Zasada: paralaksa zdjęć”) — animacja przewijania w CSS, bez JS.
+   Obraz scale 1.12, przesunięcie −6% → +6% liniowo, gdy kontener przechodzi przez ekran
+   (mobile ±3%). Bez wsparcia animation-timeline (np. Firefox) albo przy ograniczonym ruchu:
+   zdjęcie stoi, scale 1. Kontener ma overflow: clip (nie hidden), żeby nie był kontenerem
+   przewijania — inaczej view() liczyłby postęp względem niego, a nie okna. */
+@keyframes kova-paralaksa {
+  from {
+    translate: 0 calc(var(--paralaksa-sila) * -1);
+  }
+  to {
+    translate: 0 var(--paralaksa-sila);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .paralaksa {
+      --paralaksa-sila: var(--paralaksa-desktop);
+      scale: 1.12;
+      will-change: translate;
+      animation: kova-paralaksa linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    @media (width < 48rem) {
+      .paralaksa {
+        --paralaksa-sila: calc(var(--paralaksa-desktop) / 2);
+      }
+    }
+  }
+}
+
+/* Kafle przycinają zdjęcie (overflow-hidden), ale hidden tworzy kontener przewijania i przejąłby
+   oś czasu view(). clip przycina tak samo (z zaokrągleniem), bez kontenera przewijania. */
+.overflow-hidden:has(.paralaksa) {
+  overflow: clip;
+}
+
+/* Wejście elementów przy przewijaniu (komponent Wejscie). Przy ograniczonym ruchu — bez ukrywania. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-wejscie] {
+    transition:
+      opacity 500ms ease-out,
+      translate 500ms ease-out;
+  }
+  [data-wejscie="nie"] {
+    opacity: 0;
+    translate: 0 var(--wejscie-y);
+  }
+}
+
+/* Hero „karty odjeżdżają”: scale 1 → 0.98, od góry hero na górze ekranu do jego dołu na górze ekranu. */
+@keyframes kova-odjazd {
+  to {
+    scale: 0.98;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-odjazd {
+      animation: kova-odjazd linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing;
+    }
+  }
+}

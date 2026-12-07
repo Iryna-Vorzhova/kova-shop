@@ -58,3 +58,35 @@ jobs:
             zrzuty/
             test-results/
           retention-days: 7
+
+  lighthouse:
+    name: Lighthouse (${{ matrix.tryb }})
+    runs-on: ubuntu-latest
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        tryb: [mobile, desktop]
+    env:
+      LHCI_DESKTOP: ${{ matrix.tryb == 'desktop' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx lhci collect
+      - run: npx lhci upload
+        if: always()
+      - name: Podsumowanie
+        if: always()
+        run: node scripts/lighthouse-podsumowanie.mjs --audyty >> "$GITHUB_STEP_SUMMARY"
+      - run: npx lhci assert
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.tryb }}
+          path: lighthouse/
+          retention-days: 14

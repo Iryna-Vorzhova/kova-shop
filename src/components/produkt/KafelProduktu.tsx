@@ -39,6 +39,8 @@ type Props = {
   paralaksa?: boolean;
   /** Atrybut sizes dla next/image. */
   sizes?: string;
+  /** Zdjęcie od razu i z wysokim priorytetem (pierwszy kafel na ekranie — LCP). */
+  priorytet?: boolean;
   className?: string;
 };
 
@@ -61,8 +63,10 @@ export function KafelProduktu({
   poziom: Naglowek = "h3",
   paralaksa = false,
   sizes = "(min-width: 768px) 472px, 100vw",
+  priorytet = false,
   className,
 }: Props) {
+  const ladowanie = priorytet ? ({ loading: "eager", fetchPriority: "high" } as const) : {};
   const meta = [
     material,
     ocena !== null && ocena !== undefined ? `★ ${formatOceny.format(ocena)}` : null,
@@ -85,10 +89,17 @@ export function KafelProduktu({
             aria-hidden
             className="absolute inset-0 -z-10 transition-transform duration-600 ease-out group-hover:scale-104 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           >
-            <ParallaxImage src={src} alt={alt} sizes={sizes} className="size-full" />
+            <ParallaxImage src={src} alt={alt} sizes={sizes} className="size-full" {...ladowanie} />
           </div>
         ) : (
-          <Image src={src} alt={alt} fill sizes={sizes} className="-z-10 object-cover" />
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            className="-z-10 object-cover"
+            {...ladowanie}
+          />
         ))}
       <span aria-hidden className="absolute inset-0 -z-10 bg-(image:--gradient-przyciemnienie)" />
       <p
