@@ -50,7 +50,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: zrzuty-i-raport
@@ -84,7 +84,7 @@ jobs:
         if: always()
         run: node scripts/lighthouse-podsumowanie.mjs --audyty >> "$GITHUB_STEP_SUMMARY"
       - run: npx lhci assert
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-${{ matrix.tryb }}
