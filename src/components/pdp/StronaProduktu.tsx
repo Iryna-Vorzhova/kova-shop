@@ -21,13 +21,14 @@ import {
   wierszeSpecyfikacji,
   zakresWagi,
 } from "./formaty";
-import { Galeria } from "./Galeria";
+import { Galeria, type ZdjecieGalerii } from "./Galeria";
 import { JsonLdProduktu } from "./JsonLdProduktu";
 import { sciezkaProduktu } from "./OkruszkiProduktu";
 import { OpinieProduktu } from "./OpinieProduktu";
 import { KtoraWaga, Porownanie, Pytania, Specyfikacja, Upsell } from "./Sekcje";
 import { CenaIDlaKogo, CoWZestawie } from "./SekcjeZestawu";
 import { ZakupProduktu, type DaneZakupu } from "./ZakupProduktu";
+import { ZDJECIA_ZASTAPIONE, zdjeciaWykonczen } from "./zdjecia-wykonczen";
 
 // Strona produktu (PDP) i PDP zestawu — wspólny układ z Figmy:
 // hero (galeria sticky + kafel zakupu), Zobacz z bliska, sekcje treści, Opinie, Pytania, upsell.
@@ -36,17 +37,33 @@ import { ZakupProduktu, type DaneZakupu } from "./ZakupProduktu";
 // wykończeniem (bez skoku układu).
 
 /** Kolejność zdjęć: galeria, a zdjęcie z kafla Sklepu na końcu (Figma zaczyna od zdjęcia 1 z 5). */
-function zdjeciaGalerii(p: Produkt) {
+function zdjeciaGalerii(p: Produkt): ZdjecieGalerii[] {
   const reszta = p.zdjecia.filter((z) => !z.src.includes("/kafel-"));
   const kafel = p.zdjecia.filter((z) => z.src.includes("/kafel-"));
-  return [...reszta, ...kafel].map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+  const bazowe = [...reszta, ...kafel].map(({ src, alt, width, height }) => ({
+    src,
+    alt,
+    width,
+    height,
+  }));
+  // Kettlebell: najpierw ta sama scena w każdym wykończeniu (zmiana próbki = zmiana zdjęcia),
+  // potem zdjęcia z bazy, które nie powtarzają tych ujęć.
+  const wykonczenia = zdjeciaWykonczen(
+    p.rodzaj === "kettlebell" ? wagaProduktu(p) : null,
+    p.wykonczenia.map((w) => w.id),
+  );
+  if (wykonczenia.length === 0) return bazowe;
+  return [
+    ...wykonczenia,
+    ...bazowe.filter((z) => !ZDJECIA_ZASTAPIONE.some((h) => z.src.includes(h))),
+  ];
 }
 
 async function daneZakupu(p: Produkt): Promise<DaneZakupu> {
   const kafle = await pobierzKafle();
   const wagi = kafle
     .filter((k) => k.rodzaj === "kettlebell" && k.wagi.length === 1)
-    .map((k) => ({ waga: k.wagi[0]!, href: k.href }))
+    .map((k) => ({ waga: k.wagi[0]!, href: k.href, naStanie: k.naStanie }))
     .sort((a, b) => a.waga - b.waga);
   const waga = wagaProduktu(p);
   const zestaw = p.rodzaj === "zestaw";
@@ -125,7 +142,11 @@ export async function StronaProduktu({
       <JsonLdProduktu produkt={p} />
       <div className="flex flex-col gap-s p-s md:flex-row">
         <div className="min-w-0 md:flex-1">
-          <Galeria zdjecia={zdjeciaGalerii(p)} nazwa={`Zdjęcia: ${nazwaPelna(p)}`} />
+          <Galeria
+            zdjecia={zdjeciaGalerii(p)}
+            nazwa={`Zdjęcia: ${nazwaPelna(p)}`}
+            domyslneWykonczenie={p.warianty[0]?.wykonczenie ?? null}
+          />
         </div>
         <Suspense fallback={<ZakupProduktu dane={dane} />}>
           <Zakup dane={dane} wykonczenie={wykonczenie} />

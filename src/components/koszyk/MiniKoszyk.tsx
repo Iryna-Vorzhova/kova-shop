@@ -151,7 +151,7 @@ function Tresc({ podglad, zamknij }: { podglad: PodgladDodania; zamknij: () => v
             </ButtonSplit>
           </div>
           <p className="type-body-s text-text-secondary">
-            Darmowa dostawa i zwrot · Wymiana wagi gratis w 30 dni
+            Bez zakładania konta · Darmowa dostawa i zwrot · Wymiana wagi gratis w 30 dni
           </p>
         </div>
       </div>

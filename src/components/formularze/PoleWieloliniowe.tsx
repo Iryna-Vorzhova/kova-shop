@@ -1,5 +1,8 @@
+"use client";
+
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useBladPola } from "./useBladPola";
 import { Etykieta, KomunikatPola, klasyRamki, klasyTekstu, opisPola } from "./wspolne";
 
 // Figma: 📒UI KIT → „Pole wieloliniowe” (1105:645).
@@ -12,8 +15,17 @@ type Props = Omit<ComponentProps<"textarea">, "children"> & {
   blad?: ReactNode;
 };
 
-export function PoleWieloliniowe({ label, podpowiedz, blad, id, className, ...poleProps }: Props) {
+export function PoleWieloliniowe({
+  label,
+  podpowiedz,
+  blad: bladZProps,
+  id,
+  onChange,
+  className,
+  ...poleProps
+}: Props) {
   const autoId = useId();
+  const { blad, onChange: przyZmianie } = useBladPola<HTMLTextAreaElement>(bladZProps, onChange);
   const poleId = id ?? autoId;
   const { idPodpowiedzi, idBledu, describedBy } = opisPola(poleId, podpowiedz, blad);
 
@@ -22,6 +34,7 @@ export function PoleWieloliniowe({ label, podpowiedz, blad, id, className, ...po
       <Etykieta htmlFor={poleId}>{label}</Etykieta>
       <textarea
         {...poleProps}
+        onChange={przyZmianie}
         id={poleId}
         aria-invalid={blad ? true : undefined}
         aria-describedby={describedBy}

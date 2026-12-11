@@ -289,3 +289,25 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
   (1169:29392), podpis „Mata KOVA · 7:00”, zdanie „Mata pod pachą, cały szlak przed tobą.”
 - **Strzałka kafla — Disabled (967:3582)** — tło `action/disabled`, strzałka `text/muted`, bez hover i bez ruchu.
   Używana w przyciskach „Poprzednie / Następne miejsce” karuzeli Miejsc (zamiast przezroczystości 40%).
+
+## P. Poprawki po testach z użytkownikami (11.12.2026)
+
+- **Galeria a wykończenie** — każdy kettlebell ma zdjęcie tej samej sceny w trzech wykończeniach
+  (📒UI KIT → „Dyrekcja artystyczna contentu”: Matte Black 1258:60157, Raw Steel 1258:60156, Chalk White
+  1258:60155), pliki w `public/zdjecia/wykonczenia/`. Próbka koloru przełącza zdjęcie w galerii, miniatura
+  koloru w galerii przełącza próbkę. Przy zmianie wagi zostaje to samo wykończenie i układ — zmienia się tylko
+  kettlebell. Wybór trzyma kontekst w `src/app/(sklep)/produkt/layout.tsx`.
+- **Brak w magazynie** — przycisk „Brak w magazynie” (zamiast nieczynnego „Powiadom o dostępności”), komunikat
+  „24 kg · Czarny mat — chwilowo brak. Tego wariantu nie dodasz teraz do koszyka.” z linkami do dostępnych
+  wykończeń albo najbliższej wagi. Wagi i próbki bez towaru są przekreślone (czytnik: „chwilowo brak”).
+  **Wyjątek od Figmy** — teksty robocze, do dopisania w Figmie.
+- **Dodaj do koszyka** — zapytania akcji idą równolegle (było ~1,5 s), przycisk od razu pokazuje
+  „Dodaję do koszyka…” z kręciołkiem (`ButtonSplit` → `laduje`).
+- **Pasek zakupu** zostaje do samego dołu strony (nie chowa się nad stopką); strona dostaje dolny odstęp.
+- **Formularze** — błąd pola znika, gdy zaczynasz je poprawiać (`useBladPola` w polach z UI KIT).
+- **Zakup bez konta** — dopiski w koszyku, mini-koszyku i nad formularzem kasy, że to nie rejestracja.
+- **Potwierdzenie zamówienia** — zielony komunikat „Płatność przyjęta — 609 zł. Zamówienie #… jest opłacone.”
+- **Dobór wagi** — pytania 1–2 przechodzą dalej od razu po kliknięciu odpowiedzi (strzałki z klawiatury tylko
+  zaznaczają). Na telefonie pytanie 3 mieści się bez przewijania: notatka zwinięta pod linkiem, bez powtórki
+  „Pytanie X z 3”. Przy × napis „Wyjdź”.
+- **Menu mobile** — ciaśniejsze odstępy, całe menu mieści się na ekranie 390 × 664 bez przewijania.

@@ -19,6 +19,11 @@ type Props = {
   wartosc?: string | null;
   domyslnaWartosc?: string | null;
   onZmiana?: (wartosc: string) => void;
+  /**
+   * Świadomy wybór: klik / dotyk albo Enter / spacja (nie strzałki, które tylko przesuwają wybór).
+   * Quiz przechodzi wtedy od razu do następnego pytania.
+   */
+  onWybor?: (wartosc: string) => void;
   /** Nazwa pola w formularzu (ukryty input z wybraną wartością). */
   name?: string;
   className?: string;
@@ -31,6 +36,7 @@ export function OdpowiedziQuizu({
   wartosc: wartoscZewn,
   domyslnaWartosc = null,
   onZmiana,
+  onWybor,
   name,
   className,
 }: Props) {
@@ -64,6 +70,7 @@ export function OdpowiedziQuizu({
       case "Enter":
         e.preventDefault();
         wybierz(i);
+        onWybor?.(opcje[i].wartosc);
         break;
     }
   }
@@ -84,7 +91,10 @@ export function OdpowiedziQuizu({
           tekst={opcja.tekst}
           wybrana={opcja.wartosc === wartosc}
           tabIndex={i === indeksTab ? 0 : -1}
-          onClick={() => wybierz(i)}
+          onClick={() => {
+            wybierz(i);
+            onWybor?.(opcja.wartosc);
+          }}
           onKeyDown={(e) => klawisz(e, i)}
         />
       ))}
@@ -118,7 +128,7 @@ export function OdpowiedzQuizu({
       onClick={onClick}
       onKeyDown={onKeyDown}
       className={cn(
-        "group flex min-h-16 w-full cursor-pointer items-center gap-m rounded-tile border px-l py-[20px] transition-colors duration-200 select-none",
+        "group flex min-h-14 w-full cursor-pointer items-center gap-m rounded-tile border px-l py-m transition-colors duration-200 select-none md:min-h-16 md:py-[20px]",
         wybrana
           ? "border-surface-inverse bg-surface-card ring-1 ring-surface-inverse ring-inset"
           : "border-border-default bg-surface-card hover:border-border-strong hover:bg-surface-page",

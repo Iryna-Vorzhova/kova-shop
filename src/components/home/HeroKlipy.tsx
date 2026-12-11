@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, type Transition } from "motion/react";
+import { useReducedMotion, type Transition } from "motion/react";
+import * as m from "motion/react-m";
+import { LeniwyRuch } from "@/components/ui/LeniwyRuch";
 import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { usePoZaladowaniu } from "@/components/ui/usePoZaladowaniu";
 
@@ -86,44 +88,46 @@ export function HeroKlipy({ klipy }: { klipy: KlipHero[] }) {
   const reszta = usePoZaladowaniu(1000);
 
   return (
-    <figure className="relative isolate h-120 overflow-hidden rounded-tile bg-surface-inverse md:h-full">
-      {klipy.map((k, i) => (
-        <motion.div
-          key={k.src}
-          aria-hidden={i > 0 || undefined}
-          className="absolute inset-0"
-          initial={{ opacity: i === 0 ? 1 : 0, scale: 1 }}
-          animate={bezRuchu ? undefined : ujecia[i]?.animate}
-          transition={bezRuchu ? undefined : ujecia[i]?.transition}
-        >
-          {(i === 0 || (reszta && !bezRuchu)) && (
-            <ParallaxImage
-              src={k.src}
-              alt={i === 0 ? k.alt : ""}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              preload={i === 0}
-              loading={i === 0 ? undefined : "eager"}
-              fetchPriority={i === 0 ? "high" : undefined}
-              className="size-full"
-            />
-          )}
-        </motion.div>
-      ))}
-      <figcaption className="absolute bottom-l left-m md:left-l">
+    <LeniwyRuch>
+      <figure className="relative isolate h-120 overflow-hidden rounded-tile bg-surface-inverse md:h-full">
         {klipy.map((k, i) => (
-          <motion.span
-            key={k.podpis}
+          <m.div
+            key={k.src}
             aria-hidden={i > 0 || undefined}
-            className="absolute bottom-0 left-0 flex items-center gap-s rounded-pill px-m py-s type-label whitespace-nowrap text-text-on-image glass"
-            initial={{ opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 8 }}
-            animate={bezRuchu ? undefined : podpisy[i]?.animate}
-            transition={bezRuchu ? undefined : podpisy[i]?.transition}
+            className="absolute inset-0"
+            initial={{ opacity: i === 0 ? 1 : 0, scale: 1 }}
+            animate={bezRuchu ? undefined : ujecia[i]?.animate}
+            transition={bezRuchu ? undefined : ujecia[i]?.transition}
           >
-            <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-action-primary" />
-            {k.podpis}
-          </motion.span>
+            {(i === 0 || (reszta && !bezRuchu)) && (
+              <ParallaxImage
+                src={k.src}
+                alt={i === 0 ? k.alt : ""}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                preload={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+                fetchPriority={i === 0 ? "high" : undefined}
+                className="size-full"
+              />
+            )}
+          </m.div>
         ))}
-      </figcaption>
-    </figure>
+        <figcaption className="absolute bottom-l left-m md:left-l">
+          {klipy.map((k, i) => (
+            <m.span
+              key={k.podpis}
+              aria-hidden={i > 0 || undefined}
+              className="absolute bottom-0 left-0 flex items-center gap-s rounded-pill px-m py-s type-label whitespace-nowrap text-text-on-image glass"
+              initial={{ opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 8 }}
+              animate={bezRuchu ? undefined : podpisy[i]?.animate}
+              transition={bezRuchu ? undefined : podpisy[i]?.transition}
+            >
+              <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-action-primary" />
+              {k.podpis}
+            </m.span>
+          ))}
+        </figcaption>
+      </figure>
+    </LeniwyRuch>
   );
 }

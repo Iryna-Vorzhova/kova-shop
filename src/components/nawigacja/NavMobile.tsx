@@ -12,6 +12,7 @@ import { Logo } from "./Logo";
 // Pigułka (8 px od krawędzi): logo 24, torba z licznikiem, menu.
 // Otwarte: panel na całą wysokość ekranu (natywny <dialog> modalny — pułapka fokusu),
 // skróty Sklepu, linki i karta quizu. Esc / × zamyka, body bez scrolla, fokus wraca na „Menu”.
+// Odstępy ciaśniejsze niż w Figmie (uwagi z testów): całe menu mieści się na ekranie telefonu.
 
 export type KartaQuizuMobile = {
   href: string;
@@ -90,7 +91,7 @@ function Panel({
 }) {
   const { sklep } = dane;
   return (
-    <div className="flex flex-col gap-xl border-t border-border-default px-l pt-l pb-xl">
+    <div className="flex flex-col gap-l border-t border-border-default px-l pt-m pb-l">
       <section aria-label={sklep.etykieta} className="flex flex-col">
         <p aria-hidden className="pb-s type-label text-text-secondary">
           {sklep.etykieta}
@@ -100,7 +101,7 @@ function Panel({
             <li key={k.href}>
               <Link
                 href={k.href}
-                className="flex items-center justify-between border-b border-border-default py-m text-text-primary"
+                className="flex items-center justify-between border-b border-border-default py-3 text-text-primary"
               >
                 <span className="type-h3">{k.etykieta}</span>
                 <Ikona nazwa="arrow-right" rozmiar={20} className="text-text-secondary" />
@@ -116,7 +117,7 @@ function Panel({
       <ul className="flex flex-col">
         {linkiMenu.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="flex py-3 type-body text-text-primary">
+            <Link href={l.href} className="flex py-2 type-body text-text-primary">
               {l.etykieta}
             </Link>
           </li>
@@ -125,7 +126,7 @@ function Panel({
 
       <Link
         href={kartaQuizu.href}
-        className="flex flex-col gap-s rounded-tile bg-surface-page p-l text-text-primary"
+        className="flex flex-col gap-xs rounded-tile bg-surface-page p-m text-text-primary"
       >
         <span className="type-body">{kartaQuizu.tekst}</span>
         <span className="type-label text-text-accent">{kartaQuizu.cta}</span>

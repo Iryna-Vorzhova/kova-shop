@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { Ikona } from "@/components/ikony/Ikona";
 import { cn } from "@/lib/cn";
+import { useBladPola } from "./useBladPola";
 import { Etykieta, KomunikatPola, klasyRamki, klasyTekstu, opisPola } from "./wspolne";
 
 // Figma: 📒UI KIT → „Pole hasła” (1092:646).
@@ -24,15 +25,17 @@ type Props = Omit<ComponentProps<"input">, "children" | "type"> & {
 export function PoleHasla({
   label,
   podpowiedz,
-  blad,
+  blad: bladZProps,
   linkPrzypomnienia,
   etykietaPokaz = "Pokaż hasło",
   id,
+  onChange,
   className,
   disabled,
   ...inputProps
 }: Props) {
   const autoId = useId();
+  const { blad, onChange: przyZmianie } = useBladPola<HTMLInputElement>(bladZProps, onChange);
   const poleId = id ?? autoId;
   const { idPodpowiedzi, idBledu, describedBy } = opisPola(poleId, podpowiedz, blad);
   const [widoczne, setWidoczne] = useState(false);
@@ -58,6 +61,7 @@ export function PoleHasla({
       >
         <input
           {...inputProps}
+          onChange={przyZmianie}
           id={poleId}
           type={widoczne ? "text" : "password"}
           disabled={disabled}

@@ -32,6 +32,7 @@ function kafel(
     cenaPrzed: null,
     wykonczenia: idWykonczen.length,
     idWykonczen,
+    naStanie: idWykonczen,
     kolejnosc,
     wagi,
     sklad: null,

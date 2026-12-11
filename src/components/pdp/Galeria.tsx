@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import { Ikona } from "@/components/ikony/Ikona";
 import { usePoZaladowaniu } from "@/components/ui/usePoZaladowaniu";
 import { cn } from "@/lib/cn";
+import { useWybraneWykonczenie } from "./WybraneWykonczenie";
 
 // Figma: PDP — „Kolumna galerii (sticky: top 8 px, wys. 100vh − 16 px)” (1117:14819),
 // mobile „Kafel — galeria (przewijana w bok)” (1062:3877), stany 1119:14819 / 14880 / 14941 / 14950,
@@ -16,7 +17,14 @@ import { cn } from "@/lib/cn";
 //    z wygaszeniem, 08 strzałki bez pętli, rząd miniatur sam się przesuwa, 09 mobile: do 6 — kropki, od 7 — licznik.
 // Packshoty PDP bez paralaksy (wyjątek z kartki „Zasada: paralaksa zdjęć”).
 
-export type ZdjecieGalerii = { src: string; alt: string; width: number; height: number };
+export type ZdjecieGalerii = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Zdjęcie konkretnego wykończenia (kettlebell) — galeria przełącza się razem z próbką. */
+  wykonczenie?: string;
+};
 
 const ROZMIARY = "(min-width: 768px) 66vw, 100vw";
 
@@ -69,8 +77,32 @@ function PrzyciskStrzalki({
   );
 }
 
-export function Galeria({ zdjecia, nazwa }: { zdjecia: ZdjecieGalerii[]; nazwa: string }) {
-  const [aktywne, ustawAktywne] = useState(0);
+export function Galeria({
+  zdjecia,
+  nazwa,
+  domyslneWykonczenie = null,
+}: {
+  zdjecia: ZdjecieGalerii[];
+  nazwa: string;
+  domyslneWykonczenie?: string | null;
+}) {
+  // Wybrane wykończenie (wspólne z kaflem zakupu): aktywne jest zdjęcie tego koloru.
+  const wspolne = useWybraneWykonczenie();
+  const wybrane = wspolne?.wykonczenie ?? domyslneWykonczenie;
+  const indeksWykonczenia = (w: string | null) => {
+    const i = w ? zdjecia.findIndex((z) => z.wykonczenie === w) : -1;
+    return i === -1 ? 0 : i;
+  };
+  const [aktywne, ustawAktywne] = useState(() => indeksWykonczenia(wybrane));
+  const indeksWykonczeniaRef = useRef(indeksWykonczenia);
+  useEffect(() => {
+    indeksWykonczeniaRef.current = indeksWykonczenia;
+  });
+  const [poprzednie, ustawPoprzednie] = useState(wybrane);
+  if (poprzednie !== wybrane) {
+    ustawPoprzednie(wybrane);
+    ustawAktywne(indeksWykonczenia(wybrane));
+  }
   const [powiekszone, ustawPowiekszone] = useState(false);
   // Mobile: kolejne zdjęcia przewijaka po zdarzeniu load (pierwsze = LCP ładuje się samo).
   const reszta = usePoZaladowaniu();
@@ -82,7 +114,20 @@ export function Galeria({ zdjecia, nazwa }: { zdjecia: ZdjecieGalerii[]; nazwa: 
   const wiele = ile > 1;
   const zdjecie = zdjecia[aktywne] ?? zdjecia[0];
 
-  const idz = useCallback((i: number) => ustawAktywne(Math.max(0, Math.min(ile - 1, i))), [ile]);
+  const ustawWspolne = wspolne?.ustaw;
+  const idz = useCallback(
+    (i: number) => {
+      const n = Math.max(0, Math.min(ile - 1, i));
+      ustawAktywne(n);
+      // Miniatura innego koloru = wybór tego wykończenia (kafel zakupu i adres idą za nią).
+      const w = zdjecia[n]?.wykonczenie;
+      if (w && ustawWspolne) {
+        ustawPoprzednie(w);
+        ustawWspolne(w);
+      }
+    },
+    [ile, zdjecia, ustawWspolne],
+  );
 
   // Rząd miniatur dosuwa aktywną do widoku (bez przewijania strony).
   useEffect(() => {
@@ -94,6 +139,14 @@ export function Galeria({ zdjecia, nazwa }: { zdjecia: ZdjecieGalerii[]; nazwa: 
     else if (lewo + el.offsetWidth > rzad.scrollLeft + rzad.clientWidth)
       rzad.scrollTo({ left: lewo + el.offsetWidth - rzad.clientWidth, behavior: "smooth" });
   }, [aktywne]);
+
+  // Mobile: po zmianie wykończenia przewijak pokazuje zdjęcie tego koloru.
+  useEffect(() => {
+    const p = przewijak.current;
+    if (!p) return;
+    const i = indeksWykonczeniaRef.current(wybrane);
+    if (Math.round(p.scrollLeft / p.clientWidth) !== i) p.scrollTo({ left: i * p.clientWidth });
+  }, [wybrane]);
 
   // Pełny ekran: natywny <dialog> (pułapka fokusu, Esc zamyka).
   useEffect(() => {
@@ -242,7 +295,7 @@ export function Galeria({ zdjecia, nazwa }: { zdjecia: ZdjecieGalerii[]; nazwa: 
               aria-label={`Powiększ: ${z.alt}`}
               className="relative h-full w-full shrink-0 snap-center"
             >
-              {(i === 0 || reszta) && (
+              {(i === 0 || i === aktywne || reszta) && (
                 <Image
                   src={z.src}
                   alt={z.alt}

@@ -51,22 +51,28 @@ export async function dodajDoKoszyka(
     ilosc: form.get("ilosc") ?? undefined,
   });
   if (!wejscie.success) return { status: "blad", komunikat: "Wybierz wariant." };
-  if (!(await wLimicie("koszyk", 60, 60))) {
+
+  // Limit, stan na żywo, koszyk z ciasteczka i katalog (cache) — równolegle, nie po kolei.
+  // Wcześniej cztery zapytania szły jedno po drugim i „Dodaj do koszyka” czekało ~1,5 s.
+  const [wLimit, { data: wariant, error }, pozycje, katalog] = await Promise.all([
+    wLimicie("koszyk", 60, 60),
+    klientPubliczny()
+      .from("variants")
+      .select("id, stock, product:products!inner (is_active)")
+      .eq("id", wejscie.data.wariant)
+      .eq("is_active", true)
+      .maybeSingle(),
+    pozycjeKoszyka(),
+    pobierzKatalogKoszyka(),
+  ]);
+  if (!wLimit) {
     return { status: "blad", komunikat: "Za dużo prób. Spróbuj za chwilę." };
   }
-
-  // Stan na żywo (katalog koszyka jest w cache na kilka minut).
-  const { data: wariant, error } = await klientPubliczny()
-    .from("variants")
-    .select("id, stock, product:products!inner (is_active)")
-    .eq("id", wejscie.data.wariant)
-    .eq("is_active", true)
-    .maybeSingle();
   if (error || !wariant || !wariant.product.is_active) {
     return { status: "blad", komunikat: "Tego wariantu nie ma już w sprzedaży." };
   }
 
-  const wynik = dodajPozycje(await pozycjeKoszyka(), wariant.id, wejscie.data.ilosc, wariant.stock);
+  const wynik = dodajPozycje(pozycje, wariant.id, wejscie.data.ilosc, wariant.stock);
   if (!wynik.ok) {
     return {
       status: "blad",
@@ -78,7 +84,6 @@ export async function dodajDoKoszyka(
   }
   await zapiszKoszyk(wynik.koszyk);
 
-  const katalog = await pobierzKatalogKoszyka();
   const widok = widokKoszyka(wynik.koszyk, katalog);
   const w = katalog.warianty[wariant.id];
   const mataWKoszyku = widok.linie.some((l) => l.id === katalog.mata?.id);

@@ -4,17 +4,16 @@ import { useEffect, useState, type RefObject } from "react";
 
 /**
  * Widoczność paska zakupu na PDP (Figma 1060:465): pasek pojawia się, gdy przycisk „Dodaj do koszyka”
- * w hero zniknie z ekranu W GÓRĘ (po przewinięciu za niego), i chowa się, gdy na ekranie jest stopka.
- * Różnica względem usePasekZakupu: na mobile przycisk jest na starcie pod krawędzią ekranu —
- * wtedy pasek ma się nie pokazywać.
+ * w hero zniknie z ekranu W GÓRĘ (po przewinięciu za niego), i zostaje do samego dołu strony —
+ * także nad stopką (uwagi z testów: „pasek znika na dole, a mógłby zostać”). Na mobile przycisk
+ * jest na starcie pod krawędzią ekranu — wtedy pasek się nie pokazuje.
  *
- * Przycisk: pozycja przy przewijaniu (passive + requestAnimationFrame), nie IntersectionObserver —
- * ten nie zgłasza skoku „spod ekranu nad ekran” (kotwica, szybkie przewinięcie na mobile), bo stan
- * „niewidoczny” się nie zmienia. Stopka: IntersectionObserver (do niej nie da się przeskoczyć).
+ * Pozycja przy przewijaniu (passive + requestAnimationFrame), nie IntersectionObserver — ten nie
+ * zgłasza skoku „spod ekranu nad ekran” (kotwica, szybkie przewinięcie na mobile).
+ * Gdy pasek jest widoczny, strona dostaje dolny odstęp, żeby nie zasłaniał końca stopki.
  */
 export function usePasekPoPrzewinieciu(przyciskHero: RefObject<Element | null>) {
   const [zaPrzyciskiem, ustawZaPrzyciskiem] = useState(false);
-  const [stopkaWidoczna, ustawStopkaWidoczna] = useState(false);
 
   useEffect(() => {
     const hero = przyciskHero.current;
@@ -37,13 +36,14 @@ export function usePasekPoPrzewinieciu(przyciskHero: RefObject<Element | null>) 
     };
   }, [przyciskHero]);
 
+  // Odstęp pod stopką = wysokość paska + margines (mobile 64 + 16, desktop 72 + 24) + 8.
   useEffect(() => {
-    const stopka = document.querySelector("footer");
-    if (!stopka) return;
-    const obserwator = new IntersectionObserver(([w]) => ustawStopkaWidoczna(w.isIntersecting));
-    obserwator.observe(stopka);
-    return () => obserwator.disconnect();
-  }, []);
+    if (!zaPrzyciskiem) return;
+    document.body.style.paddingBottom = "var(--odstep-paska-zakupu, 104px)";
+    return () => {
+      document.body.style.paddingBottom = "";
+    };
+  }, [zaPrzyciskiem]);
 
-  return zaPrzyciskiem && !stopkaWidoczna;
+  return zaPrzyciskiem;
 }
