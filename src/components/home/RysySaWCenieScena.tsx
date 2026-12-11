@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
+import { LeniwyRuch } from "@/components/ui/LeniwyRuch";
 import { useLayoutEffect, useRef, useState } from "react";
 
 // Figma: „Kartka dla Claude Code / Scroll story „Rysy są w cenie”” (957:2268) + Storyboard (956:2295).
@@ -71,49 +73,51 @@ export function RysySaWCenieScena({ src, alt, podpis, etykieta, gorne, dolne }: 
   const koniec = bezRuchu;
 
   return (
-    <div ref={tor} className={koniec ? undefined : "h-[250vh]"}>
-      <div
-        ref={kafel}
-        className="sticky top-s isolate flex h-[calc(100svh-16px)] min-h-140 flex-col items-center justify-center gap-xl overflow-hidden rounded-tile bg-surface-inverse p-4xl text-center"
-      >
-        <motion.div
-          className="flex flex-col items-center gap-xl"
-          style={koniec ? { opacity: 0 } : { y: yGora, opacity: tekst }}
+    <LeniwyRuch>
+      <div ref={tor} className={koniec ? undefined : "h-[250vh]"}>
+        <div
+          ref={kafel}
+          className="sticky top-s isolate flex h-[calc(100svh-16px)] min-h-140 flex-col items-center justify-center gap-xl overflow-hidden rounded-tile bg-surface-inverse p-4xl text-center"
         >
-          <p className="type-label text-text-inverse-muted">{etykieta}</p>
-          <h2 className="type-h1 text-text-inverse">{gorne}</h2>
-        </motion.div>
-
-        {/* Miejsce okna w układzie (zdjęcie leży niżej, przycięte clip-path). */}
-        <div ref={okno} aria-hidden className="h-54 w-96 shrink-0" />
-
-        <motion.h2
-          className="type-h1 text-text-inverse-muted"
-          style={koniec ? { opacity: 0 } : { y: yDol, opacity: tekst }}
-        >
-          {dolne}
-        </motion.h2>
-
-        <motion.figure
-          className="absolute inset-0 -z-10 m-0"
-          style={{
-            clipPath: koniec ? undefined : clipPath,
-            // Do pierwszego pomiaru — okno tylko w miejscu ramki (bez błysku całego zdjęcia).
-            visibility: start || koniec ? "visible" : "hidden",
-          }}
-        >
-          <motion.div className="absolute inset-0" style={koniec ? undefined : { scale: zoom }}>
-            <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" />
-          </motion.div>
-          <motion.figcaption
-            className="absolute bottom-l left-l flex items-center gap-s rounded-pill px-m py-s type-label whitespace-nowrap text-text-on-image glass"
-            style={koniec ? undefined : { opacity: podpisWidoczny }}
+          <m.div
+            className="flex flex-col items-center gap-xl"
+            style={koniec ? { opacity: 0 } : { y: yGora, opacity: tekst }}
           >
-            <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-action-primary" />
-            {podpis}
-          </motion.figcaption>
-        </motion.figure>
+            <p className="type-label text-text-inverse-muted">{etykieta}</p>
+            <h2 className="type-h1 text-text-inverse">{gorne}</h2>
+          </m.div>
+
+          {/* Miejsce okna w układzie (zdjęcie leży niżej, przycięte clip-path). */}
+          <div ref={okno} aria-hidden className="h-54 w-96 shrink-0" />
+
+          <m.h2
+            className="type-h1 text-text-inverse-muted"
+            style={koniec ? { opacity: 0 } : { y: yDol, opacity: tekst }}
+          >
+            {dolne}
+          </m.h2>
+
+          <m.figure
+            className="absolute inset-0 -z-10 m-0"
+            style={{
+              clipPath: koniec ? undefined : clipPath,
+              // Do pierwszego pomiaru — okno tylko w miejscu ramki (bez błysku całego zdjęcia).
+              visibility: start || koniec ? "visible" : "hidden",
+            }}
+          >
+            <m.div className="absolute inset-0" style={koniec ? undefined : { scale: zoom }}>
+              <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" />
+            </m.div>
+            <m.figcaption
+              className="absolute bottom-l left-l flex items-center gap-s rounded-pill px-m py-s type-label whitespace-nowrap text-text-on-image glass"
+              style={koniec ? undefined : { opacity: podpisWidoczny }}
+            >
+              <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-action-primary" />
+              {podpis}
+            </m.figcaption>
+          </m.figure>
+        </div>
       </div>
-    </div>
+    </LeniwyRuch>
   );
 }
