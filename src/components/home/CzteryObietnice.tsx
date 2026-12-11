@@ -6,7 +6,8 @@ import { cn } from "@/lib/cn";
 import { CzteryObietniceWejscie } from "./CzteryObietniceWejscie";
 
 // Figma: 🎨UI → „Bento — Cztery obietnice (sticky + karty)” (desktop 959:2268, mobile 1041:3314),
-// kartka 959:2327. Desktop: lewy kafel sticky (top 8), w prawym kaflu zdjęcie przypięte (sticky)
+// kartka 959:2327. Desktop: lewy kafel sticky (top 88 = pod przyklejoną nawigacją, decyzja
+// w docs/decyzje.md; Figma: top 8), w prawym kaflu zdjęcie przypięte (sticky)
 // i 4 karty przewijające się nad nim na przemian przy lewej i prawej krawędzi.
 // Mobile: bez sticky — tytuł na górze, karty w kolumnie na zdjęciu (jak w ramce mobile).
 // Treść obietnic na sztywno (rzadko się zmienia — kartka).
@@ -41,7 +42,7 @@ export function CzteryObietnice() {
       className="flex flex-col gap-s px-s pb-s md:grid md:grid-cols-2 md:items-start xl:grid-cols-[640px_1fr]"
     >
       {/* Kafel — tytuł (sticky) */}
-      <div className="flex flex-col items-start gap-xl rounded-tile bg-surface-card p-3xl md:sticky md:top-s md:h-[calc(100svh-16px)]">
+      <div className="flex flex-col items-start gap-xl rounded-tile bg-surface-card p-3xl md:sticky md:top-22 md:h-[calc(100svh-96px)]">
         <p className="type-label text-text-secondary">Co dostajesz w cenie</p>
         <h2 id="obietnice-tytul" className="flex flex-col type-h1">
           <span className="text-text-primary">Kupujesz raz.</span>
@@ -58,7 +59,7 @@ export function CzteryObietnice() {
 
       {/* Kafel — zdjęcie + karty (overflow-clip, żeby sticky w środku działało) */}
       <div className="relative isolate overflow-clip rounded-tile bg-surface-inverse">
-        <div className="absolute inset-0 -z-10 md:sticky md:inset-auto md:top-s md:h-[calc(100svh-16px)]">
+        <div className="absolute inset-0 -z-10 md:sticky md:inset-auto md:top-22 md:h-[calc(100svh-96px)]">
           <ParallaxImage
             src="/zdjecia/home/obietnice-zeliwo.webp"
             alt="Żeliwny kettlebell 16 kg z bliska, napis 16 kg na odlewie"

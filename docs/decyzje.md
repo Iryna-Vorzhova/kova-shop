@@ -314,3 +314,14 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
   przycisk „Pokaż moją wagę” jest tylko na pytaniu 3, bo tam jest jeszcze pole notatki. Na telefonie pytanie 3 mieści się bez przewijania: notatka zwinięta pod linkiem, bez powtórki
   „Pytanie X z 3”. Przy × napis „Wyjdź”.
 - **Menu mobile** — ciaśniejsze odstępy, całe menu mieści się na ekranie 390 × 664 bez przewijania.
+
+## R. Przyklejona nawigacja (11.12.2026)
+
+- **Nawigacja przyklejona przy przewijaniu** na wszystkich stronach sklepu (desktop i mobile), także nad stopką.
+  Wg Figmy („PDP — po przewinięciu”, 1061:4093 / 1062:4169): pasek informacyjny odjeżdża z treścią, pigułka
+  zostaje 24 px (desktop) / 16 px (mobile) od góry okna, bez zmiany wyglądu. Kasa i quiz mają własne nagłówki.
+- **Kotwice i fokus** zatrzymują się 8 px pod nawigacją (`scroll-padding-top`: 82 px mobile, 88 px desktop).
+- **Kafle sticky na desktopie zaczynają się pod nawigacją** (decyzja właścicielki projektu): top 88 px
+  (24 + 56 + 8), wysokość 100vh − 96 px — „Cztery obietnice” (tytuł i zdjęcie), „Rysy są w cenie”,
+  galeria PDP. Figma ma top 8 / 100vh − 16, ale przy szer. 768–1217 px pigułka zasłaniała wtedy etykietę
+  „Co dostajesz w cenie”.
