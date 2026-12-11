@@ -38,9 +38,10 @@ function zostaloSztuk(n: number) {
   return `Zostało ${n} sztuk`;
 }
 
-/** Stan magazynu wariantu — teksty z wariantów komponentu „Stan magazynu” (1068:520). */
+/** Stan magazynu wariantu — teksty z wariantów komponentu „Stan magazynu” (1068:520). Bez „· powiadomimy cię”
+ * przy braku: powiadomień nie ma (decyzje P). */
 export function stanMagazynu(stan: number): { stan: Dostepnosc; tekst: string } {
-  if (stan <= 0) return { stan: "niedostepny", tekst: "Chwilowo brak · powiadomimy cię" };
+  if (stan <= 0) return { stan: "niedostepny", tekst: "Chwilowo brak" };
   if (stan <= PROG_NISKIEGO_STANU)
     return { stan: "niski", tekst: `${zostaloSztuk(stan)} · wysyłka jutro` };
   return { stan: "dostepny", tekst: "W magazynie · wysyłka jutro" };

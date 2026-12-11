@@ -300,10 +300,12 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Brak w magazynie** — przycisk „Brak w magazynie” (zamiast nieczynnego „Powiadom o dostępności”), komunikat
   „24 kg · Czarny mat — chwilowo brak. Tego wariantu nie dodasz teraz do koszyka.” z linkami do dostępnych
   wykończeń albo najbliższej wagi. Wagi i próbki bez towaru są przekreślone (czytnik: „chwilowo brak”).
-  **Wyjątek od Figmy** — teksty robocze, do dopisania w Figmie.
+  **Wyjątek od Figmy** — teksty robocze, do dopisania w Figmie. Stan magazynu przy braku to samo „Chwilowo brak”
+  (bez „· powiadomimy cię” z komponentu 1068:520 — powiadomień nie ma).
 - **Dodaj do koszyka** — zapytania akcji idą równolegle (było ~1,5 s), przycisk od razu pokazuje
   „Dodaję do koszyka…” z kręciołkiem (`ButtonSplit` → `laduje`).
-- **Pasek zakupu** zostaje do samego dołu strony (nie chowa się nad stopką); strona dostaje dolny odstęp.
+- **Pasek zakupu** zostaje do samego dołu strony (nie chowa się nad stopką); strona z paskiem ma stały dolny
+  odstęp od wejścia (wcześniej dopiero po pokazaniu paska — przy skoku klawiszem End pasek zasłaniał koniec stopki).
 - **Formularze** — błąd pola znika, gdy zaczynasz je poprawiać (`useBladPola` w polach z UI KIT).
 - **Zakup bez konta** — dopiski w koszyku, mini-koszyku i nad formularzem kasy, że to nie rejestracja.
 - **Potwierdzenie zamówienia** — zielony komunikat „Płatność przyjęta — 609 zł. Zamówienie #… jest opłacone.”
