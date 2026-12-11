@@ -310,6 +310,7 @@ Figma pokazuje przy zestawie „Najniższa cena z 30 dni przed obniżką: 1128 z
 - **Zakup bez konta** — dopiski w koszyku, mini-koszyku i nad formularzem kasy, że to nie rejestracja.
 - **Potwierdzenie zamówienia** — zielony komunikat „Płatność przyjęta — 609 zł. Zamówienie #… jest opłacone.”
 - **Dobór wagi** — pytania 1–2 przechodzą dalej od razu po kliknięciu odpowiedzi (strzałki z klawiatury tylko
-  zaznaczają). Na telefonie pytanie 3 mieści się bez przewijania: notatka zwinięta pod linkiem, bez powtórki
+  zaznaczają, Spacja/Enter wybiera i przechodzi dalej). Pytania 1–2 nie mają przycisku „Dalej” (Figma 1065:4235) —
+  przycisk „Pokaż moją wagę” jest tylko na pytaniu 3, bo tam jest jeszcze pole notatki. Na telefonie pytanie 3 mieści się bez przewijania: notatka zwinięta pod linkiem, bez powtórki
   „Pytanie X z 3”. Przy × napis „Wyjdź”.
 - **Menu mobile** — ciaśniejsze odstępy, całe menu mieści się na ekranie 390 × 664 bez przewijania.

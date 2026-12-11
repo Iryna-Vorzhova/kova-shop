@@ -191,8 +191,10 @@ export function Quiz() {
                 </p>
               )}
 
-              <div className="flex items-center justify-between gap-m">
-                {krok > 1 ? (
+              {/* Pytania 1–2 bez przycisku „Dalej” — klik w odpowiedź (albo Spacja/Enter) przechodzi
+                  dalej. Przycisk zostaje tylko na pytaniu 3, gdzie jest jeszcze notatka (Figma 1065:4235). */}
+              {krok > 1 && (
+                <div className="flex items-center justify-between gap-m">
                   <button
                     type="button"
                     onClick={() => setKrok((k) => (k - 1) as Krok)}
@@ -200,13 +202,13 @@ export function Quiz() {
                   >
                     ← Wstecz
                   </button>
-                ) : (
-                  <span />
-                )}
-                <ButtonSplit type="submit" disabled={!wybrana}>
-                  {krok === 3 ? "Pokaż moją wagę" : "Dalej"}
-                </ButtonSplit>
-              </div>
+                  {krok === 3 && (
+                    <ButtonSplit type="submit" disabled={!wybrana}>
+                      Pokaż moją wagę
+                    </ButtonSplit>
+                  )}
+                </div>
+              )}
             </form>
           )}
         </div>
