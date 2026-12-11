@@ -10,7 +10,7 @@ import { useEffect, useState, type RefObject } from "react";
  *
  * Pozycja przy przewijaniu (passive + requestAnimationFrame), nie IntersectionObserver — ten nie
  * zgłasza skoku „spod ekranu nad ekran” (kotwica, szybkie przewinięcie na mobile).
- * Gdy pasek jest widoczny, strona dostaje dolny odstęp, żeby nie zasłaniał końca stopki.
+ * Strona z paskiem ma stały dolny odstęp, żeby pasek nie zasłaniał końca stopki.
  */
 export function usePasekPoPrzewinieciu(przyciskHero: RefObject<Element | null>) {
   const [zaPrzyciskiem, ustawZaPrzyciskiem] = useState(false);
@@ -37,13 +37,15 @@ export function usePasekPoPrzewinieciu(przyciskHero: RefObject<Element | null>) 
   }, [przyciskHero]);
 
   // Odstęp pod stopką = wysokość paska + margines (mobile 64 + 16, desktop 72 + 24) + 8.
+  // Od razu po wejściu na stronę, nie dopiero przy pokazaniu paska: przy skoku na sam dół (End)
+  // pasek pojawiał się przed odstępem i na chwilę zasłaniał koniec stopki.
   useEffect(() => {
-    if (!zaPrzyciskiem) return;
+    if (!przyciskHero.current) return;
     document.body.style.paddingBottom = "var(--odstep-paska-zakupu, 104px)";
     return () => {
       document.body.style.paddingBottom = "";
     };
-  }, [zaPrzyciskiem]);
+  }, [przyciskHero]);
 
   return zaPrzyciskiem;
 }

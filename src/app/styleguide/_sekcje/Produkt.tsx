@@ -143,7 +143,7 @@ export function Produkt() {
           <StanMagazynu stan="niski">Zostały 3 sztuki · wysyłka jutro</StanMagazynu>
         </Wariant>
         <Wariant nazwa="Niedostępny">
-          <StanMagazynu stan="niedostepny">Chwilowo brak · powiadomimy cię</StanMagazynu>
+          <StanMagazynu stan="niedostepny">Chwilowo brak</StanMagazynu>
         </Wariant>
       </Komponent>
 
