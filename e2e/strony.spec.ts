@@ -69,4 +69,19 @@ test.describe("nawigacja", () => {
     await page.mouse.click(10, 700);
     await expect(sklep).toHaveAttribute("aria-expanded", "false");
   });
+
+  test("przy przewijaniu zostaje u góry okna, pasek informacyjny odjeżdża", async ({
+    page,
+  }, testInfo) => {
+    // Figma: „PDP — po przewinięciu” — pigułka 24 px (desktop) / 16 px (mobile) od góry okna.
+    const odGory = testInfo.project.name === "desktop" ? 24 : 16;
+    await page.goto("/o-marce");
+    const nawigacja = page.getByRole("navigation", { name: "Główna" }).locator("visible=true");
+    // Przed przewinięciem: pod paskiem informacyjnym (32 px).
+    expect((await nawigacja.boundingBox())?.y).toBeCloseTo(32 + odGory, 0);
+    // Na samym dole (nad stopką) wciąż widoczna, przy górnej krawędzi okna.
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(nawigacja).toBeInViewport();
+    await expect.poll(async () => (await nawigacja.boundingBox())?.y).toBeCloseTo(odGory, 0);
+  });
 });

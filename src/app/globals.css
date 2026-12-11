@@ -9,6 +9,12 @@
     font-size: var(--type-body-size);
     line-height: var(--type-body-leading);
     -webkit-font-smoothing: antialiased;
+    /* Przyklejona nawigacja (mobile: 16 + 58 px, desktop: 24 + 56 px) nie zasłania celu kotwicy
+       ani pola z fokusem — przewijanie zatrzymuje się 8 px pod nią. */
+    scroll-padding-top: 82px;
+    @media (width >= 48rem) {
+      scroll-padding-top: 88px;
+    }
   }
 
   /* Fokus z klawiatury: obrys Iskra 2 px, odstęp 2 px (Figma: Ślady/border/focus). */

@@ -10,7 +10,8 @@ import { useWybraneWykonczenie } from "./WybraneWykonczenie";
 // Figma: PDP — „Kolumna galerii (sticky: top 8 px, wys. 100vh − 16 px)” (1117:14819),
 // mobile „Kafel — galeria (przewijana w bok)” (1062:3877), stany 1119:14819 / 14880 / 14941 / 14950,
 // „Notatki UX — Galeria” (1116:14819):
-// 01 sticky na desktopie (100vh − 16 px, min. 720, maks. 960), 02 bez autoplay,
+// 01 sticky na desktopie (top 88, 100vh − 96 px: pod przyklejoną nawigacją, decyzja w
+// docs/decyzje.md; Figma: top 8, 100vh − 16 px; min. 720, maks. 960), 02 bez autoplay,
 // 03 miniatury, strzałki ← → (także klawiatura, gdy galeria ma fokus), przewijanie w bok gładzikiem;
 //    mobile: swipe + kropki, 04 aktywna miniatura z obrysem Iskry + licznik „1 / 5”, „←” nieaktywna na 1.,
 // 05 klik w zdjęcie albo lupę → pełny ekran, Esc zamyka, 07 > 5 zdjęć: 5 miniatur + 6. wystaje do połowy
@@ -183,7 +184,7 @@ export function Galeria({
       aria-roledescription="galeria"
       aria-label={nazwa}
       onKeyDown={klawisz}
-      className="flex min-w-0 flex-col gap-s md:sticky md:top-s md:h-[clamp(720px,calc(100vh-16px),960px)]"
+      className="flex min-w-0 flex-col gap-s md:sticky md:top-22 md:h-[clamp(720px,calc(100vh-96px),960px)]"
     >
       {/* Desktop: zdjęcie główne + kafel miniatur */}
       <div

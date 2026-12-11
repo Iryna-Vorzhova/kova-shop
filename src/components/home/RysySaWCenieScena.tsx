@@ -7,7 +7,8 @@ import { LeniwyRuch } from "@/components/ui/LeniwyRuch";
 import { useLayoutEffect, useRef, useState } from "react";
 
 // Figma: „Kartka dla Claude Code / Scroll story „Rysy są w cenie”” (957:2268) + Storyboard (956:2295).
-// Tylko desktop (≥ 768 px). Tor ok. 250vh, w nim kafel sticky (top 8, 100vh − 16).
+// Tylko desktop (≥ 768 px). Tor ok. 250vh, w nim kafel sticky (top 88, 100vh − 96: pod przyklejoną
+// nawigacją, decyzja w docs/decyzje.md; Figma: top 8, 100vh − 16).
 // Progress 0 → 1 w obrębie toru:
 //   0–0.6  okno rośnie z 384×216 do całego kafla (clip-path: inset(… round 8px)), zoom 1.1 → 1;
 //   0–0.3  górne zdanie w górę i znika (y −40, opacity 0), dolne w dół;
@@ -77,7 +78,7 @@ export function RysySaWCenieScena({ src, alt, podpis, etykieta, gorne, dolne }: 
       <div ref={tor} className={koniec ? undefined : "h-[250vh]"}>
         <div
           ref={kafel}
-          className="sticky top-s isolate flex h-[calc(100svh-16px)] min-h-140 flex-col items-center justify-center gap-xl overflow-hidden rounded-tile bg-surface-inverse p-4xl text-center"
+          className="sticky top-22 isolate flex h-[calc(100svh-96px)] min-h-140 flex-col items-center justify-center gap-xl overflow-hidden rounded-tile bg-surface-inverse p-4xl text-center"
         >
           <m.div
             className="flex flex-col items-center gap-xl"

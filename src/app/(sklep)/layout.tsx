@@ -5,7 +5,8 @@ import { Naglowek } from "@/components/uklad/Naglowek";
 import { NewsletterStopki } from "@/components/uklad/NewsletterStopki";
 import { daneStopki } from "@/lib/nawigacja";
 
-// Układ sklepu (Figma, ramki „— Ślady”): pasek informacyjny, pływająca nawigacja nad treścią,
+// Układ sklepu (Figma, ramki „— Ślady”): pasek informacyjny, pływająca nawigacja nad treścią
+// (przyklejona przy przewijaniu; leży bezpośrednio w <body>, żeby trzymała się do końca strony),
 // treść z marginesem 8 px, stopka bento. Kasa ma osobny, skrócony układ (faza 6).
 
 export default function UkladSklepu({ children }: LayoutProps<"/">) {
@@ -20,12 +21,10 @@ export default function UkladSklepu({ children }: LayoutProps<"/">) {
       <PasekInformacyjny
         teksty={["Darmowa dostawa w całej UE", "Dożywotnia gwarancja na każdy odlew"]}
       />
-      <div className="relative flex flex-1 flex-col">
-        <Naglowek />
-        <main id="tresc" className="flex flex-1 flex-col">
-          {children}
-        </main>
-      </div>
+      <Naglowek />
+      <main id="tresc" className="flex flex-1 flex-col">
+        {children}
+      </main>
       <Stopka dane={daneStopki} newsletter={<NewsletterStopki />} />
       <BanerCookie />
     </>

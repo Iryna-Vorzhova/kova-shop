@@ -12,6 +12,11 @@ const SEKCJA_SKLEPU = ["/sklep", "/produkt", "/zestaw"];
 /**
  * Pływająca nawigacja nad treścią (Figma: desktop 24 px pod paskiem informacyjnym, wyśrodkowana;
  * mobile 16 px pod paskiem, 8 px od krawędzi). Aktywny link wynika z adresu.
+ *
+ * Przyklejona przy przewijaniu (Figma: „PDP — po przewinięciu”, 1061:4093 / 1062:4169): pasek
+ * informacyjny odjeżdża z treścią, a pigułka zostaje 24 px (desktop) / 16 px (mobile) od góry okna,
+ * bez zmiany wyglądu. Kotwica to sticky o wysokości 0 bezpośrednio w <body>: nie zabiera miejsca,
+ * stoi pod paskiem informacyjnym i trzyma się góry okna do końca strony (także nad stopką).
  */
 export function Naglowek() {
   const sciezka = usePathname();
@@ -28,13 +33,13 @@ export function Naglowek() {
     zalogowany,
   };
   return (
-    <>
-      <div className="pointer-events-none absolute inset-x-0 top-6 z-40 hidden justify-center md:flex [&>nav]:pointer-events-auto">
+    <div className="sticky top-0 z-40 h-0">
+      <div className="pointer-events-none absolute inset-x-0 top-6 hidden justify-center md:flex [&>nav]:pointer-events-auto">
         <NavBarB dane={dane} kartaQuizu={kartaQuizu} wymiana={wymiana} />
       </div>
-      <div className="absolute inset-x-s top-4 z-40 md:hidden">
+      <div className="absolute inset-x-s top-4 md:hidden">
         <NavMobile dane={dane} pomoc={pomoc} kartaQuizu={kartaQuizuMobile} />
       </div>
-    </>
+    </div>
   );
 }
