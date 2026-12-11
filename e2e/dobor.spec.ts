@@ -28,25 +28,28 @@ test.describe("dobór wagi", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
     const dalej = page.getByRole("button", { name: "Dalej" });
     await expect(dalej).toBeDisabled();
-    await page.getByRole("radio", { name: "2–3 razy w tygodniu" }).click();
-    await expect(page.getByRole("radio", { name: "2–3 razy w tygodniu" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
     await sprawdzKrok(page, "dobor-2-pytanie-1", projekt);
-    await dalej.click();
+    // Pytania 1–2: klik w odpowiedź od razu przechodzi dalej (poprawki po testach, decyzje P).
+    await page.getByRole("radio", { name: "2–3 razy w tygodniu" }).click();
 
-    // Pytanie 2: wybór strzałkami (radiogroup), „← Wstecz” wraca z zachowaną odpowiedzią.
+    // Pytanie 2: strzałki tylko zaznaczają (radiogroup), „← Wstecz” wraca z zachowaną odpowiedzią.
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Jakie masz doświadczenie z kettlebellem?",
     );
-    await page.getByRole("radio", { name: "Żadne" }).click();
+    await page.getByRole("radio", { name: "Żadne" }).focus();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("radio", { name: "Kilka prób" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
     await page.keyboard.press("ArrowUp");
+    await expect(page.getByRole("radio", { name: "Żadne" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Jakie masz doświadczenie z kettlebellem?",
+    );
     await sprawdzKrok(page, "dobor-3-pytanie-2", projekt);
     await page.getByRole("button", { name: "← Wstecz" }).click();
     await expect(page.getByRole("radio", { name: "2–3 razy w tygodniu" })).toHaveAttribute(
@@ -60,11 +63,12 @@ test.describe("dobór wagi", () => {
     );
     await page.getByRole("button", { name: "Dalej" }).click();
 
-    // Pytanie 3 z polem na notatkę.
+    // Pytanie 3 z polem na notatkę (zwinięte pod linkiem, żeby pytanie mieściło się na telefonie).
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Na czym zależy ci najbardziej?",
     );
     await page.getByRole("radio", { name: "Więcej siły" }).click();
+    await page.getByRole("button", { name: "+ Coś, o czym warto wiedzieć? (opcjonalnie)" }).click();
     await page.getByLabel("Coś, o czym warto wiedzieć? (opcjonalnie)").fill("bolące kolano");
     await sprawdzKrok(page, "dobor-4-pytanie-3", projekt);
     await page.getByRole("button", { name: "Pokaż moją wagę" }).click();
