@@ -23,11 +23,10 @@ test.describe("dobór wagi", () => {
 
     await page.getByRole("button", { name: "Zaczynamy" }).click();
 
-    // Pytanie 1: „Dalej” nieaktywne do wyboru; fokus na nagłówku pytania.
+    // Pytanie 1: bez przycisku „Dalej” (Figma 1065:4235); fokus na nagłówku pytania.
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Jak często teraz trenujesz?");
     await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
-    const dalej = page.getByRole("button", { name: "Dalej" });
-    await expect(dalej).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
     await sprawdzKrok(page, "dobor-2-pytanie-1", projekt);
     // Pytania 1–2: klik w odpowiedź od razu przechodzi dalej (poprawki po testach, decyzje P).
     await page.getByRole("radio", { name: "2–3 razy w tygodniu" }).click();
@@ -50,18 +49,21 @@ test.describe("dobór wagi", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Jakie masz doświadczenie z kettlebellem?",
     );
+    await expect(page.getByRole("button", { name: "Dalej" })).toHaveCount(0);
     await sprawdzKrok(page, "dobor-3-pytanie-2", projekt);
     await page.getByRole("button", { name: "← Wstecz" }).click();
     await expect(page.getByRole("radio", { name: "2–3 razy w tygodniu" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
-    await page.getByRole("button", { name: "Dalej" }).click();
+    // Klik w zaznaczoną odpowiedź też przechodzi dalej (z zachowaną odpowiedzią w pytaniu 2).
+    await page.getByRole("radio", { name: "2–3 razy w tygodniu" }).click();
     await expect(page.getByRole("radio", { name: "Żadne" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
-    await page.getByRole("button", { name: "Dalej" }).click();
+    // Klawiatura: Enter na odpowiedzi przechodzi dalej.
+    await page.getByRole("radio", { name: "Żadne" }).press("Enter");
 
     // Pytanie 3 z polem na notatkę (zwinięte pod linkiem, żeby pytanie mieściło się na telefonie).
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
