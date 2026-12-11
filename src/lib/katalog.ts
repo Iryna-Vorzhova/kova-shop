@@ -26,6 +26,8 @@ export type KafelProduktuDane = {
   wykonczenia: number;
   /** Id wykończeń w sprzedaży (filtr Sklepu). */
   idWykonczen: string[];
+  /** Id wykończeń, które są teraz w magazynie (stan > 0). Mata: [""] gdy jest na stanie. */
+  naStanie: string[];
   /** Kolejność z panelu (sort_order) — sortowanie „Najpopularniejsze”. */
   kolejnosc: number;
   /** Wagi w kg (kettlebell: jedna, zestaw: składowe). */
@@ -65,7 +67,7 @@ export async function pobierzKafle(): Promise<KafelProduktuDane[]> {
     .from("products")
     .select(
       `slug, kind, name, short_name, tagline, badge, rating, review_count, sort_order,
-       variants (price_grosze, compare_at_grosze, finish_id, is_active),
+       variants (price_grosze, compare_at_grosze, finish_id, is_active, stock),
        product_images (storage_path, alt, width, height, is_tile),
        set_items!set_items_set_id_fkey (sort_order, component:products!set_items_product_id_fkey (kind, short_name))`,
     )
@@ -102,6 +104,7 @@ export async function pobierzKafle(): Promise<KafelProduktuDane[]> {
       cenaPrzed: najtanszy?.compare_at_grosze ?? null,
       wykonczenia: idWykonczen.length,
       idWykonczen,
+      naStanie: [...new Set(warianty.filter((v) => v.stock > 0).map((v) => v.finish_id ?? ""))],
       kolejnosc: p.sort_order,
       wagi: p.kind === "zestaw" ? wagiZestawu : w ? [w] : [],
       sklad: p.kind === "zestaw" ? `${wagiZestawu.join(" + ")} kg${zMata ? " + mata" : ""}` : null,

@@ -1,6 +1,9 @@
+"use client";
+
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Ikona } from "@/components/ikony/Ikona";
 import { cn } from "@/lib/cn";
+import { useBladPola } from "./useBladPola";
 import { Etykieta, KomunikatPola, klasyRamki, opisPola } from "./wspolne";
 
 // Figma: 📒UI KIT → „Lista rozwijana” (1126:645).
@@ -16,13 +19,15 @@ type Props = ComponentProps<"select"> & {
 export function ListaRozwijana({
   label,
   podpowiedz,
-  blad,
+  blad: bladZProps,
   id,
+  onChange,
   className,
   children,
   ...selectProps
 }: Props) {
   const autoId = useId();
+  const { blad, onChange: przyZmianie } = useBladPola<HTMLSelectElement>(bladZProps, onChange);
   const poleId = id ?? autoId;
   const { idPodpowiedzi, idBledu, describedBy } = opisPola(poleId, podpowiedz, blad);
 
@@ -32,6 +37,7 @@ export function ListaRozwijana({
       <div className="group relative w-full">
         <select
           {...selectProps}
+          onChange={przyZmianie}
           id={poleId}
           aria-invalid={blad ? true : undefined}
           aria-describedby={describedBy}

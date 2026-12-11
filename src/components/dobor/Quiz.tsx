@@ -41,6 +41,9 @@ export function Quiz() {
   const [stan, wyslij, trwa] = useActionState(pokazWage, null);
   const naglowek = useRef<HTMLHeadingElement>(null);
   const pierwszyRender = useRef(true);
+  const dalej = useRef<number | undefined>(undefined);
+  const [notatka, ustawNotatke] = useState(false);
+  useEffect(() => () => window.clearTimeout(dalej.current), []);
 
   // Po zmianie kroku fokus na nagłówek — czytnik ekranu czyta nowe pytanie.
   useEffect(() => {
@@ -81,7 +84,7 @@ export function Quiz() {
           <PodpisZdjecia className="relative max-w-full">{zdjecie.podpis}</PodpisZdjecia>
         </div>
 
-        <div className="flex flex-1 flex-col items-center overflow-clip rounded-tile bg-surface-card px-l pt-xl pb-l md:justify-center md:p-l">
+        <div className="flex flex-1 flex-col items-center overflow-clip rounded-tile bg-surface-card px-l pt-l pb-l md:justify-center md:p-l">
           {trwa ? (
             <WskaznikLadowania
               tytul="Chwilę się zastanawiamy…"
@@ -117,7 +120,7 @@ export function Quiz() {
           {pytanie && (
             <form
               action={wyslij}
-              className={cn("flex w-full max-w-[560px] flex-col gap-xl", trwa && "hidden")}
+              className={cn("flex w-full max-w-[560px] flex-col gap-l md:gap-xl", trwa && "hidden")}
               onSubmit={(e) => {
                 if (krok < 3) {
                   e.preventDefault();
@@ -126,7 +129,8 @@ export function Quiz() {
               }}
             >
               <div className="flex flex-col gap-m">
-                <p className="type-label text-text-secondary">Pytanie {krok} z 3</p>
+                {/* Mobile: „Pytanie X z 3” jest już w pasku quizu — bez powtórki, żeby zmieścić ekran. */}
+                <p className="hidden type-label text-text-secondary md:block">Pytanie {krok} z 3</p>
                 <h1
                   ref={naglowek}
                   id="pytanie"
@@ -143,6 +147,16 @@ export function Quiz() {
                 opcje={pytanie.odpowiedzi.map((o) => ({ wartosc: o.id, tekst: o.tekst }))}
                 wartosc={wybrana}
                 onZmiana={(w) => setOdpowiedzi((o) => ({ ...o, [pytanie.id]: w }))}
+                onWybor={() => {
+                  // Pytania 1–2: po wyborze od razu dalej (uwagi z testów: „po 2 razy klikam”).
+                  // Krótka pauza, żeby było widać zaznaczenie. Pytanie 3 ma jeszcze notatkę i wynik.
+                  if (krok >= 3) return;
+                  window.clearTimeout(dalej.current);
+                  dalej.current = window.setTimeout(
+                    () => setKrok((k) => (k === krok ? ((k + 1) as Krok) : k)),
+                    250,
+                  );
+                }}
                 className="max-w-none"
               />
 
@@ -150,15 +164,26 @@ export function Quiz() {
                 <input key={p.id} type="hidden" name={p.id} value={odpowiedzi[p.id] ?? ""} />
               ))}
 
-              {krok === 3 && (
-                <PoleTekstowe
-                  name="notatka"
-                  label="Coś, o czym warto wiedzieć? (opcjonalnie)"
-                  placeholder="np. bolące kolano albo niedawna kontuzja"
-                  maxLength={MAKS_NOTATKI}
-                  autoComplete="off"
-                />
-              )}
+              {krok === 3 &&
+                (notatka ? (
+                  <PoleTekstowe
+                    name="notatka"
+                    label="Coś, o czym warto wiedzieć? (opcjonalnie)"
+                    placeholder="np. bolące kolano albo niedawna kontuzja"
+                    maxLength={MAKS_NOTATKI}
+                    autoComplete="off"
+                    autoFocus
+                  />
+                ) : (
+                  // Pole opcjonalne zwinięte — pytanie 3 mieści się na ekranie telefonu bez przewijania.
+                  <button
+                    type="button"
+                    onClick={() => ustawNotatke(true)}
+                    className="cursor-pointer self-start py-xs text-left type-body-s text-text-secondary underline underline-offset-4 transition-colors duration-200 hover:text-text-primary"
+                  >
+                    + Coś, o czym warto wiedzieć? (opcjonalnie)
+                  </button>
+                ))}
 
               {stan?.status === "blad" && (
                 <p role="alert" className="type-body-s text-feedback-error-text">

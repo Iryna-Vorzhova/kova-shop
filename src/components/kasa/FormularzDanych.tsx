@@ -50,7 +50,13 @@ export function FormularzDanych({
       )}
 
       <form action={wyslij} noValidate className="flex flex-col gap-l">
-        <h1 className="type-h3 text-text-primary">Dane i adres</h1>
+        <div className="flex flex-col gap-xs">
+          <h1 className="type-h3 text-text-primary">Dane i adres</h1>
+          {/* Uwagi z testów: formularz brano za rejestrację. */}
+          <p className="type-body-s text-text-secondary">
+            Tylko do wysyłki i potwierdzenia zamówienia — to nie jest zakładanie konta.
+          </p>
+        </div>
         <PoleTekstowe
           name="email"
           type="email"

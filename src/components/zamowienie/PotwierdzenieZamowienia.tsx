@@ -50,10 +50,32 @@ export function PotwierdzenieZamowienia({
       {/* Bento — dziękujemy */}
       <div className="flex flex-col gap-s md:flex-row">
         <section className="flex flex-1 flex-col justify-end gap-l rounded-tile bg-surface-card px-l pt-2xl pb-xl md:px-2xl md:pt-40 md:pb-2xl">
-          <p className="flex items-center gap-s type-label text-feedback-success-text">
-            <Ikona nazwa="check-circle-outline" />
-            {oplacone ? "Zapłacono" : "Czekamy na płatność"} · Zamówienie #{z.numer}
-          </p>
+          {/* Uwagi z testów: nie było jasne, że płatność przeszła. Wyraźny komunikat na samej górze. */}
+          {oplacone ? (
+            <div
+              role="status"
+              className="flex items-start gap-m rounded-control bg-feedback-success-surface p-m md:p-l"
+            >
+              <Ikona
+                nazwa="check-circle-outline"
+                rozmiar={32}
+                className="shrink-0 text-feedback-success-text"
+              />
+              <div className="flex flex-col gap-xs">
+                <p className="type-h4 text-text-primary">
+                  Płatność przyjęta — {formatujCene(z.razem)}.
+                </p>
+                <p className="type-body-s text-text-secondary">
+                  Zamówienie #{z.numer} jest opłacone. Nic więcej nie musisz robić.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <p className="flex items-center gap-s type-label text-feedback-warning-text">
+              <Ikona nazwa="error" />
+              Czekamy na płatność · Zamówienie #{z.numer}
+            </p>
+          )}
           <h1 className="type-h1 text-text-primary">
             Dzięki, {z.imie}. <span className="text-text-muted">Twój KOVA jest już w drodze.</span>
           </h1>

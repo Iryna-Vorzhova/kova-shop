@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, type MouseEvent } from "react";
+import { Komunikat } from "@/components/formularze/Komunikat";
 import { Ikona, type NazwaIkony } from "@/components/ikony/Ikona";
 import { LinkTekstowy } from "@/components/nawigacja/LinkTekstowy";
 import { ListaKorzysci } from "@/components/produkt/Korzysc";
@@ -20,6 +21,7 @@ import { formatujOcene, liczbaOpiniiTekst, stanMagazynu, wybierzWariant } from "
 import { OkruszkiProduktu, type Okruszek } from "./OkruszkiProduktu";
 import { SegmentyWag, type OpcjaWagiLink } from "./SegmentyWag";
 import { usePasekPoPrzewinieciu } from "./usePasekPoPrzewinieciu";
+import { useWybraneWykonczenie } from "./WybraneWykonczenie";
 
 // Figma: PDP „Kafel — zakup” (1061:3673, mobile 1062:3884), PDP zestawu (1112:14251, mobile 1112:14626)
 // i „Pasek zakupu” po przewinięciu (1061:4093 / 1062:4169, zestaw 1115:14870 / 1115:14954).
@@ -61,6 +63,13 @@ function Gwiazdki({ ocena, className }: { ocena: number; className?: string }) {
   );
 }
 
+function zapiszWAdresie(id: string, domyslne: string | undefined) {
+  const url = new URL(window.location.href);
+  if (id === domyslne) url.searchParams.delete("wykonczenie");
+  else url.searchParams.set("wykonczenie", id);
+  window.history.replaceState(window.history.state, "", url);
+}
+
 function hrefWykonczenia(adres: string, id: string, domyslne: string | undefined) {
   return id === domyslne ? adres : `${adres}?wykonczenie=${encodeURIComponent(id)}`;
 }
@@ -74,10 +83,32 @@ export function ZakupProduktu({
   wykonczenieStartowe?: string | null;
 }) {
   const domyslne = dane.warianty[0]?.wykonczenie ?? undefined;
-  const [wykonczenie, ustawWykonczenie] = useState(
-    () => wybierzWariant(dane.warianty, wykonczenieStartowe).wykonczenie,
+  // Wykończenie wspólne z galerią (kontekst z układu /produkt). Zastępczy kafel (bez adresu)
+  // bierze to, co już wybrano na poprzedniej wadze — bez mignięcia domyślnego koloru.
+  const wspolne = useWybraneWykonczenie();
+  const zAdresu = wykonczenieStartowe !== undefined;
+  const [lokalne, ustawLokalne] = useState(
+    () =>
+      wybierzWariant(dane.warianty, zAdresu ? wykonczenieStartowe : wspolne?.wykonczenie)
+        .wykonczenie,
   );
-  const wariant = wybierzWariant(dane.warianty, wykonczenie);
+  const zKontekstu =
+    wspolne?.wykonczenie && dane.warianty.some((w) => w.wykonczenie === wspolne.wykonczenie)
+      ? wspolne.wykonczenie
+      : null;
+  const wariant = wybierzWariant(dane.warianty, zKontekstu ?? lokalne);
+  const wykonczenie = wariant.wykonczenie;
+  const ustawWspolne = wspolne?.ustaw;
+
+  // Kafel z adresu ogłasza swoje wykończenie galerii (wejście z linku z ?wykonczenie=).
+  useEffect(() => {
+    if (zAdresu && lokalne) ustawWspolne?.(lokalne);
+  }, [zAdresu, lokalne, ustawWspolne]);
+
+  // Wybór w galerii (miniatura innego koloru) zmienia też adres — link do skopiowania.
+  useEffect(() => {
+    if (zAdresu && wykonczenie) zapiszWAdresie(wykonczenie, domyslne);
+  }, [zAdresu, wykonczenie, domyslne]);
   const nazwaWykonczenia = dane.wykonczenia.find((w) => w.id === wariant.wykonczenie)?.nazwa;
   const stan = stanMagazynu(wariant.stan);
   const zestaw = dane.rodzaj === "zestaw";
@@ -100,19 +131,36 @@ export function ZakupProduktu({
   function wybierzWykonczenie(e: MouseEvent<HTMLAnchorElement>, id: string) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    ustawWykonczenie(id);
-    const url = new URL(window.location.href);
-    if (id === domyslne) url.searchParams.delete("wykonczenie");
-    else url.searchParams.set("wykonczenie", id);
-    window.history.replaceState(null, "", url);
+    ustawLokalne(id);
+    ustawWspolne?.(id);
+    zapiszWAdresie(id, domyslne);
   }
 
   const niedostepny = wariant.stan <= 0;
   const etykietaPrzycisku = niedostepny
-    ? "Powiadom o dostępności"
-    : zestaw
-      ? ZESTAW.przycisk
-      : `Dodaj do koszyka — ${formatujCene(wariant.cena)}`;
+    ? "Brak w magazynie"
+    : trwa
+      ? "Dodaję do koszyka…"
+      : zestaw
+        ? ZESTAW.przycisk
+        : `Dodaj do koszyka — ${formatujCene(wariant.cena)}`;
+
+  // Brak w magazynie: co jest dostępne zamiast (inne wykończenie tej wagi, najbliższa waga).
+  const inneWykonczenia = dane.warianty
+    .filter((v) => v.stan > 0 && v.wykonczenie && v.wykonczenie !== wariant.wykonczenie)
+    .map((v) => dane.wykonczenia.find((w) => w.id === v.wykonczenie))
+    .filter((w): w is Wykonczenie => Boolean(w));
+  const wykDoSprawdzenia = wariant.wykonczenie ?? "";
+  const najblizszaWaga =
+    dane.waga === null
+      ? undefined
+      : dane.wagi
+          .filter((o) => o.waga !== dane.waga && o.naStanie?.includes(wykDoSprawdzenia))
+          .sort((a, b) => Math.abs(a.waga - dane.waga!) - Math.abs(b.waga - dane.waga!))[0];
+  const tytulBraku =
+    dane.rodzaj === "kettlebell" && dane.waga !== null && nazwaWykonczenia
+      ? `${dane.waga} kg · ${nazwaWykonczenia} — chwilowo brak.`
+      : "Ten wariant jest chwilowo niedostępny.";
 
   // Cena przed: zestaw — suma osobno („1128 zł osobno”, decyzja H); inne — cena przed obniżką.
   const cenaPrzed = zestaw ? (wariant.cenaPrzed ?? dane.sumaOsobno) : wariant.cenaPrzed;
@@ -188,6 +236,7 @@ export function ZakupProduktu({
               opcje={dane.wagi}
               biezaca={dane.waga}
               wykonczenie={wykonczenie !== domyslne ? wykonczenie : null}
+              domyslne={domyslne}
             />
           </div>
         )}
@@ -217,22 +266,30 @@ export function ZakupProduktu({
           <div className="flex flex-col gap-s">
             <p className="type-label text-text-primary">
               {zestaw ? ZESTAW.wykonczenie : "Wykończenie"}: {nazwaWykonczenia}
+              {niedostepny && <span className="text-feedback-error-text"> · brak</span>}
             </p>
             <ul aria-label={zestaw ? ZESTAW.wykonczenie : "Wykończenie"} className="flex gap-s">
               {dane.wykonczenia.map((w) => {
                 const aktywna = w.id === wariant.wykonczenie;
+                const brakWyk = !dane.warianty.some((v) => v.wykonczenie === w.id && v.stan > 0);
                 return (
-                  <li key={w.id}>
+                  <li key={w.id} className="relative">
                     <Link
                       href={hrefWykonczenia(dane.adres, w.id, domyslne)}
                       replace
                       scroll={false}
-                      aria-label={w.nazwa}
+                      aria-label={brakWyk ? `${w.nazwa} — chwilowo brak` : w.nazwa}
                       aria-current={aktywna ? "true" : undefined}
                       onClick={(e) => wybierzWykonczenie(e, w.id)}
                       className="block rounded-control"
                     >
                       <ProbkaWykonczenia kolor={w.hex ?? "transparent"} aktywna={aktywna} />
+                      {brakWyk && (
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-0 rounded-control bg-[linear-gradient(to_top_right,transparent_calc(50%-1px),var(--color-feedback-error-text)_calc(50%-1px),var(--color-feedback-error-text)_calc(50%+1px),transparent_calc(50%+1px))]"
+                        />
+                      )}
                     </Link>
                   </li>
                 );
@@ -244,6 +301,55 @@ export function ZakupProduktu({
         {/* Zakup */}
         <div className="flex flex-col gap-m">
           <StanMagazynu stan={stan.stan}>{stan.tekst}</StanMagazynu>
+          {niedostepny && (
+            <Komunikat
+              typ="info"
+              tytul={tytulBraku}
+              opis={
+                <>
+                  Tego wariantu nie dodasz teraz do koszyka.
+                  {inneWykonczenia.length > 0 && (
+                    <>
+                      {" "}
+                      Jest w magazynie w:{" "}
+                      {inneWykonczenia.map((w, i) => (
+                        <span key={w.id}>
+                          {i > 0 && ", "}
+                          <Link
+                            href={hrefWykonczenia(dane.adres, w.id, domyslne)}
+                            replace
+                            scroll={false}
+                            onClick={(e) => wybierzWykonczenie(e, w.id)}
+                            className="text-text-primary underline underline-offset-2 hover:no-underline"
+                          >
+                            {w.nazwa}
+                          </Link>
+                        </span>
+                      ))}
+                      .
+                    </>
+                  )}
+                  {inneWykonczenia.length === 0 && najblizszaWaga && (
+                    <>
+                      {" "}
+                      <Link
+                        href={
+                          wykonczenie && wykonczenie !== domyslne
+                            ? `${najblizszaWaga.href}?wykonczenie=${encodeURIComponent(wykonczenie)}`
+                            : najblizszaWaga.href
+                        }
+                        scroll={false}
+                        className="text-text-primary underline underline-offset-2 hover:no-underline"
+                      >
+                        Zobacz {najblizszaWaga.waga} kg
+                      </Link>{" "}
+                      — ta waga jest w magazynie.
+                    </>
+                  )}
+                </>
+              }
+            />
+          )}
           <form action={dodaj} className="flex flex-col">
             {ukryte}
             <div ref={przyciskHero}>
@@ -251,7 +357,11 @@ export function ZakupProduktu({
                 type="submit"
                 pelnaSzerokosc
                 disabled={niedostepny}
+                laduje={trwa}
                 aria-disabled={trwa || undefined}
+                onClick={(e: { preventDefault: () => void }) => {
+                  if (trwa) e.preventDefault();
+                }}
               >
                 {etykietaPrzycisku}
               </ButtonSplit>
@@ -317,6 +427,7 @@ export function ZakupProduktu({
                 opcje={dane.wagi}
                 biezaca={dane.waga}
                 wykonczenie={wykonczenie !== domyslne ? wykonczenie : null}
+                domyslne={domyslne}
                 waskie
                 etykieta="Waga (pasek zakupu)"
               />
@@ -338,12 +449,14 @@ export function ZakupProduktu({
                   )
                 )}
               </div>
-              <ButtonSplit type="submit" disabled={niedostepny}>
+              <ButtonSplit type="submit" disabled={niedostepny} laduje={trwa}>
                 {niedostepny
-                  ? etykietaPrzycisku
-                  : zestaw
-                    ? ZESTAW.przyciskPaska
-                    : "Dodaj do koszyka"}
+                  ? "Brak w magazynie"
+                  : trwa
+                    ? "Dodaję…"
+                    : zestaw
+                      ? ZESTAW.przyciskPaska
+                      : "Dodaj do koszyka"}
               </ButtonSplit>
             </div>
           </div>
@@ -363,8 +476,8 @@ export function ZakupProduktu({
               <p className="type-h4 whitespace-nowrap text-text-primary">
                 {formatujCene(wariant.cena)}
               </p>
-              <ButtonSplit type="submit" disabled={niedostepny}>
-                Dodaj
+              <ButtonSplit type="submit" disabled={niedostepny} laduje={trwa}>
+                {niedostepny ? "Brak" : "Dodaj"}
               </ButtonSplit>
             </div>
           </div>

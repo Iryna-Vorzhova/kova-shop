@@ -1,5 +1,8 @@
+"use client";
+
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useBladPola } from "./useBladPola";
 import { Etykieta, KomunikatPola, klasyRamki, klasyTekstu, opisPola } from "./wspolne";
 
 // Figma: 📒UI KIT → „Pole tekstowe” (1068:487).
@@ -17,13 +20,15 @@ type Props = Omit<ComponentProps<"input">, "children"> & {
 export function PoleTekstowe({
   label,
   podpowiedz,
-  blad,
+  blad: bladZProps,
   id,
+  onChange,
   className,
   type = "text",
   ...inputProps
 }: Props) {
   const autoId = useId();
+  const { blad, onChange: przyZmianie } = useBladPola<HTMLInputElement>(bladZProps, onChange);
   const poleId = id ?? autoId;
   const { idPodpowiedzi, idBledu, describedBy } = opisPola(poleId, podpowiedz, blad);
 
@@ -32,6 +37,7 @@ export function PoleTekstowe({
       <Etykieta htmlFor={poleId}>{label}</Etykieta>
       <input
         {...inputProps}
+        onChange={przyZmianie}
         id={poleId}
         type={type}
         aria-invalid={blad ? true : undefined}

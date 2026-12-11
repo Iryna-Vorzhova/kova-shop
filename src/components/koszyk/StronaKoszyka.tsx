@@ -62,15 +62,21 @@ export async function StronaKoszyka() {
           </dl>
           <KodRabatowy />
           <Razem kwota={widok.suma} dopisek="Z VAT. Wysyłka jutro, dostawa w 1–2 dni robocze." />
-          {widok.gotowy ? (
-            <ButtonSplit href="/checkout" pelnaSzerokosc>
-              Przejdź do kasy
-            </ButtonSplit>
-          ) : (
-            <ButtonSplit disabled pelnaSzerokosc>
-              Przejdź do kasy
-            </ButtonSplit>
-          )}
+          <div className="flex flex-col gap-s">
+            {widok.gotowy ? (
+              <ButtonSplit href="/checkout" pelnaSzerokosc>
+                Przejdź do kasy
+              </ButtonSplit>
+            ) : (
+              <ButtonSplit disabled pelnaSzerokosc>
+                Przejdź do kasy
+              </ButtonSplit>
+            )}
+            {/* Uwagi z testów: „czy muszę mieć konto, żeby kupić?” */}
+            <p className="type-body-s text-text-secondary">
+              Kupujesz bez zakładania konta. Wystarczy e-mail i adres dostawy.
+            </p>
+          </div>
           <ListaKorzysci korzysci={KORZYSCI} />
           <Link
             href="/sklep"
