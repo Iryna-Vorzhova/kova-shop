@@ -58,6 +58,24 @@ test.describe("koszyk i kasa", () => {
     await expect(page.getByRole("button", { name: /^Dodaj do koszyka/ }).first()).toBeFocused();
   });
 
+  // Błąd z testów: po „Przejdź do kasy” mini-koszyk zostawał otwarty w ukrytej poprzedniej stronie
+  // i blokował kasę — w pola nie dało się pisać.
+  test("„Przejdź do kasy” z mini-koszyka: pola kasy przyjmują tekst", async ({ page }) => {
+    const mini = await dodaj16(page);
+    await mini.getByRole("link", { name: "Przejdź do kasy" }).click();
+    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(page.locator("dialog:modal")).toHaveCount(0);
+    const email = page.getByRole("main").getByLabel("E-mail", { exact: true });
+    await email.click();
+    await page.keyboard.type("test@example.com");
+    await expect(email).toHaveValue("test@example.com");
+
+    // Powrót na PDP: szuflada nie otwiera się sama.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/produkt\/kova-kettlebell-16/);
+    await expect(page.getByRole("dialog")).toBeHidden();
+  });
+
   test("koszyk, kasa w 3 krokach, walidacja", async ({ page }, testInfo) => {
     const projekt = testInfo.project.name;
     await dodaj16(page);
