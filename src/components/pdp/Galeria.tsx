@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Ikona } from "@/components/ikony/Ikona";
 import { usePoZaladowaniu } from "@/components/ui/usePoZaladowaniu";
+import { useZamknijOknoPrzyUkryciu } from "@/components/ui/useZamknijOknoPrzyUkryciu";
 import { cn } from "@/lib/cn";
 import { useWybraneWykonczenie } from "./WybraneWykonczenie";
 
@@ -156,6 +157,7 @@ export function Galeria({
     if (powiekszone && !d.open) d.showModal();
     if (!powiekszone && d.open) d.close();
   }, [powiekszone]);
+  useZamknijOknoPrzyUkryciu(dialog);
 
   function klawisz(e: KeyboardEvent) {
     if (!wiele) return;

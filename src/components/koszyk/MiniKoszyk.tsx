@@ -5,6 +5,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { Ikona } from "@/components/ikony/Ikona";
 import { PozycjaKoszyka } from "@/components/produkt/PozycjaKoszyka";
 import { ButtonSplit } from "@/components/ui/ButtonSplit";
+import { useZamknijOknoPrzyUkryciu } from "@/components/ui/useZamknijOknoPrzyUkryciu";
 import { ogloszZmianeKoszyka } from "@/components/uklad/useLiczbaKoszyka";
 import { dodajDoKoszyka, type PodgladDodania } from "@/lib/akcje/koszyk";
 import { formatujCene } from "@/lib/cena";
@@ -29,6 +30,7 @@ export function MiniKoszyk({
     if (podglad && !d.open) d.showModal();
     if (!podglad && d.open) d.close();
   }, [podglad]);
+  useZamknijOknoPrzyUkryciu(okno);
 
   return (
     <dialog
@@ -143,10 +145,10 @@ function Tresc({ podglad, zamknij }: { podglad: PodgladDodania; zamknij: () => v
             <span className="type-h3 text-text-primary">{formatujCene(p.razem)}</span>
           </p>
           <div className="flex flex-col gap-m">
-            <ButtonSplit href="/checkout" pelnaSzerokosc>
+            <ButtonSplit href="/checkout" pelnaSzerokosc onClick={zamknij}>
               Przejdź do kasy
             </ButtonSplit>
-            <ButtonSplit href="/koszyk" wariant="secondary" pelnaSzerokosc>
+            <ButtonSplit href="/koszyk" wariant="secondary" pelnaSzerokosc onClick={zamknij}>
               Zobacz koszyk
             </ButtonSplit>
           </div>

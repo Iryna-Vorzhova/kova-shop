@@ -6,6 +6,7 @@ import { PoleTekstowe } from "@/components/formularze/PoleTekstowe";
 import { LinkTekstowy } from "@/components/nawigacja/LinkTekstowy";
 import { Awatar } from "@/components/procesy/Awatar";
 import { ButtonSplit } from "@/components/ui/ButtonSplit";
+import { useZamknijOknoPrzyUkryciu } from "@/components/ui/useZamknijOknoPrzyUkryciu";
 import {
   type StanAkcji,
   ustawZdjecie,
@@ -115,6 +116,7 @@ function ZdjecieProfilowe({ dane }: { dane: Dane }) {
 function UsunKonto() {
   const okno = useRef<HTMLDialogElement>(null);
   const [stan, akcja, trwa] = useActionState(usunKonto, START_USUN);
+  useZamknijOknoPrzyUkryciu(okno);
   return (
     <div className="flex flex-col items-start gap-xs border-t border-border-default pt-l">
       <button

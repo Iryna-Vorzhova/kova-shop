@@ -176,6 +176,10 @@ export function NavMobile({
     d.addEventListener("close", poZamknieciu);
     return () => {
       d.removeEventListener("close", poZamknieciu);
+      // Strona ukryta albo odmontowana (zob. useZamknijOknoPrzyUkryciu): zamknij menu, żeby
+      // otwarty modal nie blokował następnej strony i nie otworzył się sam po powrocie.
+      if (d.open) d.close();
+      ustawOtwarty(false);
       document.documentElement.style.overflow = "";
     };
   }, []);
